@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TORQ — индустриальные масла</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --ink:#f2efe9; --mute:#8b8780; --line:rgba(242,239,233,.12);
+  --acc:#ff8a1f; --ease:cubic-bezier(.76,0,.24,1); --out:cubic-bezier(.25,1,.5,1);
+  --u:calc(100vw/1440);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--bg)}
+body{color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.cap{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.acc{color:var(--acc)}
+
+/* ---------- preloader: число едет по диагонали (Savoir Faire) ---------- */
+#pre{position:fixed;inset:0;z-index:100;background:#000;transition:clip-path 1.1s var(--ease)}
+#pre.done{clip-path:inset(0 0 100% 0)}
+#pre .row{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;color:var(--mute)}
+#pre .num{position:absolute;font:500 clamp(80px,14vw,220px)/1 Oswald;color:var(--ink);left:24px;bottom:24px;will-change:transform}
+#pre .num i{font-style:normal;color:var(--acc)}
+
+/* ---------- HUD по углам (Lifeworld / Hornet) ---------- */
+.hud{position:fixed;z-index:50;inset:0;pointer-events:none;mix-blend-mode:difference}
+.hud>*{position:absolute;pointer-events:auto}
+.hud .tl{top:22px;left:24px;font:700 22px/1 Oswald;letter-spacing:.04em}
+.hud .tr{top:24px;right:24px;display:flex;gap:22px}
+.hud .bl{bottom:22px;left:24px}
+.hud .br{bottom:22px;right:24px}
+.hud a{transition:opacity .3s}.hud a:hover{opacity:.5}
+
+/* ---------- нить прогресса со счётчиком % (Loket) ---------- */
+.thread{position:fixed;z-index:49;right:28px;top:90px;bottom:90px;width:1px;background:var(--line)}
+.thread b{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--acc);transform-origin:top;transform:scaleY(0)}
+.thread span{position:absolute;left:-34px;top:0;transform:translateY(-50%);color:var(--acc)}
+
+/* ---------- HERO: масло (WebGL) + капсулы ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#oil{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 60% 40%,#2a2016,#060606 60%)}
+.hero .inner{position:absolute;inset:0;display:grid;place-items:center}
+.caps{display:flex;align-items:center;gap:clamp(12px,3vw,48px);width:100%;justify-content:center;padding:0 24px}
+.pill{border:1px solid rgba(242,239,233,.55);border-radius:999px;padding:.12em .55em .08em;font:500 clamp(30px,5.4vw,96px)/1 Oswald;text-transform:uppercase;backdrop-filter:blur(6px);background:rgba(10,10,10,.18)}
+.drop{width:clamp(70px,9vw,140px);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 35% 30%,#fff8 0 6%,transparent 14%),radial-gradient(circle at 50% 50%,#ffb257,#ff8a1f 45%,#7a3300 100%);box-shadow:0 0 80px #ff8a1f55;flex:none}
+.hero .lead{position:absolute;left:24px;bottom:72px;max-width:420px;font-size:15px;color:#d8d3cb}
+.hero .lead strong{display:block;font:500 13px/1.4 "JetBrains Mono";color:var(--acc);margin-bottom:10px;letter-spacing:.06em}
+.hero .cta{position:absolute;right:72px;bottom:72px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#111;border-radius:999px;padding:16px 26px;font:600 15px Manrope;overflow:hidden;position:relative}
+.btn .t{display:grid;overflow:hidden;height:1.4em}
+.btn .t span{transition:transform .5s var(--ease)}
+.btn:hover .t span{transform:translateY(-100%)}
+.btn i{font-style:normal;transition:transform .5s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:var(--mute)}
+
+/* ---------- секция-манифест: текст проявляется серый→белый ---------- */
+.manifest{padding:22vh 24px 18vh;max-width:1180px;margin:0 auto}
+.manifest p{font:500 clamp(28px,4.2vw,64px)/1.08 Manrope;letter-spacing:-.02em}
+.manifest .w{color:#3a3834;transition:color .4s}
+.manifest .w.on{color:var(--ink)}
+.manifest .w.hl.on{color:var(--acc)}
+.tag{display:flex;gap:16px;color:var(--mute);margin-bottom:28px}
+
+/* ---------- объект-герой sticky + фичи вокруг + рентген (CØNCEPT / Q-Industrial) ---------- */
+.hero-obj{height:340vh;position:relative}
+.hero-obj .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.can{width:clamp(200px,24vw,360px);transition:filter .6s}
+.can .solid{transition:opacity .7s var(--ease)}
+.can .wire{opacity:0;transition:opacity .7s var(--ease)}
+.xray .can .solid{opacity:0}.xray .can .wire{opacity:1}
+.xray .grid-bg{opacity:1}
+.grid-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask:radial-gradient(circle at 50% 50%,#000 30%,transparent 70%)}
+.feat{position:absolute;width:min(300px,30vw);opacity:.18;transition:opacity .5s,transform .6s var(--out)}
+.feat.on{opacity:1}
+.feat h4{font:500 clamp(22px,2.2vw,32px)/1 Oswald;text-transform:uppercase;margin:10px 0 8px}
+.feat p{font-size:14px;color:var(--mute)}
+.feat .mono{color:var(--acc)}
+.feat::before{content:"";position:absolute;top:6px;width:clamp(40px,8vw,120px);height:1px;background:var(--acc);transform:scaleX(0);transition:transform .6s var(--ease)}
+.feat.on::before{transform:scaleX(1)}
+.f1{left:7vw;top:18vh}.f2{right:7vw;top:26vh;text-align:right}.f3{left:7vw;bottom:16vh}.f4{right:7vw;bottom:12vh;text-align:right}
+.f1::before,.f3::before{left:calc(100% + 16px);transform-origin:left}
+.f2::before,.f4::before{right:calc(100% + 16px);transform-origin:right}
+.mode{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px}
+.mode span{padding:6px 14px;border-radius:999px;color:var(--mute);transition:.4s}
+.mode span.on{background:var(--ink);color:#111}
+
+/* ---------- bento: одна гигантская цифра на карточку (Ultrahuman) ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 24px 16vh}
+.cell{background:#141414;border:1px solid var(--line);border-radius:22px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.cell.big{grid-column:span 2;background:linear-gradient(160deg,#1d1610,#111 60%)}
+.cell .n{font:300 clamp(64px,8vw,132px)/.9 Oswald;letter-spacing:-.02em}
+.cell .n sup{font-size:.32em;color:var(--acc);vertical-align:top;margin-left:6px}
+.cell p{color:var(--mute);font-size:14px;max-width:26ch}
+
+/* ---------- список-барабан с активной строкой (Clear Street / CRFTD) ---------- */
+.drum{height:300vh;position:relative}
+.drum .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:4vw;padding:0 24px;overflow:hidden}
+.drum h3{font:500 clamp(18px,1.4vw,22px) Manrope;color:var(--mute);max-width:28ch}
+.drum h3 b{display:block;font:500 clamp(48px,6vw,96px)/.9 Oswald;color:var(--ink);text-transform:uppercase;margin-bottom:22px}
+.list{position:relative;height:70vh;overflow:hidden;mask:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.list ul{list-style:none;position:absolute;left:0;right:0;top:50%;will-change:transform}
+.list li{display:flex;justify-content:space-between;align-items:baseline;font:500 clamp(40px,5.6vw,88px)/1.1 Oswald;text-transform:uppercase;color:#2c2a27;border-bottom:1px solid var(--line);transition:color .35s}
+.list li small{font:500 11px "JetBrains Mono";letter-spacing:.08em;color:transparent;transition:color .35s}
+.list li.on{color:var(--ink)}.list li.on small{color:var(--acc)}
+
+/* ---------- стопка карточек процесса (Radiance) ---------- */
+.stack{padding:10vh 24px 20vh;max-width:1100px;margin:0 auto}
+.stack>h3{font:500 clamp(48px,6vw,96px)/.9 Oswald;text-transform:uppercase;margin-bottom:8vh}
+.card{position:sticky;top:14vh;min-height:52vh;border-radius:26px;padding:clamp(24px,3.5vw,48px);margin-bottom:6vh;display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:end;transform-origin:50% 0;box-shadow:0 -20px 60px #0008}
+.card:nth-child(2){background:#171717;border:1px solid var(--line)}
+.card:nth-child(3){background:#ece7df;color:#111;top:17vh}
+.card:nth-child(4){background:var(--acc);color:#111;top:20vh}
+.card:nth-child(5){background:#2a1d12;top:23vh}
+.card .k{font:300 clamp(90px,12vw,190px)/.8 Oswald}
+.card h4{font:500 clamp(28px,3vw,44px)/1 Oswald;text-transform:uppercase;margin-bottom:12px}
+.card p{max-width:46ch;opacity:.75}
+
+/* ---------- финал: CTA + гигантский вордмарк ---------- */
+footer{padding:14vh 24px 24px;border-top:1px solid var(--line)}
+.fcta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:10vh}
+.fcta h3{font:500 clamp(40px,5vw,80px)/.95 Oswald;text-transform:uppercase;max-width:14ch}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;color:var(--mute);font-size:14px;margin-bottom:6vh}
+.cols b{display:block;color:var(--ink);font:500 11px "JetBrains Mono";letter-spacing:.08em;margin-bottom:10px}
+.word{font:700 clamp(120px,31vw,520px)/.78 Oswald;letter-spacing:-.03em;text-align:center;background:linear-gradient(180deg,var(--ink) 40%,#ff8a1f 140%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* reveal (только если есть JS — иначе всё видно) */
+.js .rv{opacity:0;transform:translateY(40px)}
+
+/* ---------- mobile ---------- */
+@media (max-width:820px){
+  .hud .tr a:not(:last-child){display:none}
+  .thread{display:none}
+  .caps{flex-direction:column;gap:10px}
+  .pill{font-size:clamp(28px,10vw,72px)}
+  .list li small{display:none}
+  .hero .lead{bottom:120px;right:24px}
+  .hero .cta{left:24px;right:auto;bottom:40px}
+  .scroll{display:none}
+  .feat{width:calc(50vw - 30px)}
+  .feat::before{display:none}
+  .f1,.f3{left:16px}.f2,.f4{right:16px}
+  .f1{top:15vh}.f2{top:15vh}.f3{bottom:9vh}.f4{bottom:9vh}
+  .feat p{display:none}
+  .can{width:52vw}
+  .bento{grid-template-columns:1fr 1fr}
+  .cell{min-height:200px;padding:20px}
+  .cell.big{grid-column:span 2}
+  .drum .stage{grid-template-columns:1fr;align-content:center}
+  .list{height:46vh}
+  .card{grid-template-columns:1fr;min-height:44vh}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="pre">
+  <div class="row mono"><span>TORQ / индустриальные масла</span><span>Сургут · с 2013</span><span>загрузка</span></div>
+  <div class="num"><span>00</span><i>%</i></div>
+</div>
+
+<div class="hud mono">
+  <a class="tl" href="#top">TORQ®</a>
+  <div class="tr"><a href="#product">Продукт</a><a href="#numbers">Цифры</a><a href="#process">Процесс</a><a href="#contact">Связаться</a></div>
+  <div class="bl" id="clock">Сургут 00:00:00</div>
+  <div class="br">−40°C … +180°C</div>
+</div>
+<div class="thread"><b></b><span class="mono">0%</span></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="oil"></canvas>
+  <div class="inner">
+    <div class="caps">
+      <span class="pill rv">Индустриальные</span>
+      <span class="drop rv"></span>
+      <span class="pill rv">масла</span>
+    </div>
+  </div>
+  <p class="lead rv"><strong>[01] TORQ HD-40 / HYDRA / GEAR</strong>Смазочные материалы для буровых, карьерной техники и трубопроводного транспорта. Работают там, где обычное масло густеет.</p>
+  <div class="cta rv"><a class="btn" href="#contact"><span class="t"><span>Подобрать масло</span><span>Подобрать масло</span></span><i>→</i></a></div>
+  <div class="scroll mono">листайте ↓</div>
+</section>
+
+<!-- MANIFEST -->
+<section class="manifest">
+  <div class="tag mono"><span>[02]</span><span>о компании</span></div>
+  <p id="mf">Мы делаем масло для машин, которые нельзя остановить. Буровая на Ямале в минус сорок, карьерный самосвал в пыли, насос магистрали без выходных — каждый литр TORQ проверяют в собственной лаборатории до отгрузки.</p>
+</section>
+
+<!-- STICKY OBJECT + XRAY -->
+<section class="hero-obj" id="product">
+  <div class="stage">
+    <div class="grid-bg"></div>
+    <div class="mode mono"><span class="on">Канистра</span><span>Рентген</span></div>
+    <svg class="can" viewBox="0 0 240 320" fill="none">
+      <defs>
+        <linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".35" stop-color="#4a4a4a"/><stop offset=".55" stop-color="#2a2a2a"/><stop offset="1" stop-color="#111"/></linearGradient>
+        <linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#c25a00"/><stop offset=".4" stop-color="#ffa13d"/><stop offset="1" stop-color="#a84a00"/></linearGradient>
+      </defs>
+      <g class="solid">
+        <rect x="150" y="10" width="44" height="34" rx="6" fill="url(#ga)"/>
+        <path d="M30 60 Q30 40 50 40 H190 Q210 40 210 60 V292 Q210 310 192 310 H48 Q30 310 30 292 Z" fill="url(#gm)"/>
+        <path d="M60 40 V20 Q60 12 70 12 H110 Q120 12 120 20 V40" stroke="#555" stroke-width="10" fill="none"/>
+        <rect x="30" y="120" width="180" height="110" fill="url(#ga)"/>
+        <text x="120" y="182" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="46" fill="#111">TORQ</text>
+        <text x="120" y="210" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#111">HD-40 · 20 L</text>
+        <path d="M44 70 V290" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>
+      </g>
+      <g class="wire" stroke="#ff8a1f" stroke-width="1.2">
+        <rect x="150" y="10" width="44" height="34" rx="6"/>
+        <path d="M30 60 Q30 40 50 40 H190 Q210 40 210 60 V292 Q210 310 192 310 H48 Q30 310 30 292 Z"/>
+        <path d="M60 40 V20 Q60 12 70 12 H110 Q120 12 120 20 V40"/>
+        <path d="M30 150 H210 M30 190 H210 M30 230 H210 M30 270 H210" stroke-dasharray="4 6" stroke-opacity=".6"/>
+        <path d="M70 40 V310 M120 40 V310 M170 40 V310" stroke-dasharray="4 6" stroke-opacity=".4"/>
+        <path d="M30 210 Q75 196 120 210 T210 210 V292 Q210 310 192 310 H48 Q30 310 30 292 Z" fill="#ff8a1f" fill-opacity=".18"/>
+        <circle cx="172" cy="27" r="9"/><text x="120" y="262" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#ff8a1f" stroke="none">уровень масла</text>
+      </g>
+    </svg>
+    <div class="feat f1"><span class="mono">+ вязкость</span><h4>SAE 10W-40</h4><p>Сохраняет текучесть до −40°C — запуск двигателя без прогрева.</p></div>
+    <div class="feat f2"><span class="mono">+ присадки</span><h4>Пакет ZDDP</h4><p>Противозадирная защита пар трения под ударной нагрузкой.</p></div>
+    <div class="feat f3"><span class="mono">+ ресурс</span><h4>до 1 000 моточасов</h4><p>Интервал замены вдвое длиннее минерального масла.</p></div>
+    <div class="feat f4"><span class="mono">+ тара</span><h4>20 л · 216 л · IBC</h4><p>Канистры, бочки и еврокубы — со склада в Сургуте.</p></div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="bento" id="numbers">
+  <div class="cell big rv"><span class="mono acc">[03] производство</span><div><div class="n" data-count="4200">0<sup>т/год</sup></div><p>Объём выпуска линии смешения в Сургуте.</p></div></div>
+  <div class="cell rv"><span class="mono">температура</span><div><div class="n">−40<sup>°C</sup></div><p>Нижний порог прокачиваемости.</p></div></div>
+  <div class="cell rv"><span class="mono">на рынке</span><div><div class="n" data-count="12">0<sup>лет</sup></div><p>Работаем с 2013 года.</p></div></div>
+  <div class="cell rv"><span class="mono">контроль</span><div><div class="n" data-count="100">0<sup>%</sup></div><p>Партий проходят лабораторный анализ.</p></div></div>
+  <div class="cell rv"><span class="mono">доставка</span><div><div class="n" data-count="48">0<sup>ч</sup></div><p>До объекта по ХМАО и ЯНАО.</p></div></div>
+  <div class="cell big rv"><span class="mono acc">клиенты</span><div><div class="n" data-count="180">0<sup>+</sup></div><p>Буровые подрядчики, карьеры, транспортные и сервисные компании.</p></div></div>
+</section>
+
+<!-- DRUM LIST -->
+<section class="drum">
+  <div class="stage">
+    <h3><b>Для кого</b>Одна линейка — шесть отраслей. Состав подбираем под технику и климат объекта.</h3>
+    <div class="list"><ul id="drum">
+      <li>Буровые<small>HD-40 · GEAR</small></li>
+      <li>Карьеры<small>HD-40 · HYDRA</small></li>
+      <li>Трубопроводы<small>HYDRA-46</small></li>
+      <li>Спецтехника<small>HD-30 · GEAR</small></li>
+      <li>Энергетика<small>TURBO-32</small></li>
+      <li>Логистика<small>HD-40</small></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="stack" id="process">
+  <h3 class="rv">Как мы работаем</h3>
+  <div class="card"><span class="k">01</span><div><h4>Аудит техники</h4><p>Выезжаем на объект, смотрим парк и условия эксплуатации, берём пробы отработки.</p></div></div>
+  <div class="card"><span class="k">02</span><div><h4>Подбор состава</h4><p>Лаборатория подбирает вязкость и пакет присадок. Даём сравнение с текущим маслом.</p></div></div>
+  <div class="card"><span class="k">03</span><div><h4>Пробная партия</h4><p>Отгружаем тестовый объём и сопровождаем первые 250 моточасов.</p></div></div>
+  <div class="card"><span class="k">04</span><div><h4>Поставки по графику</h4><p>Склад резервирует объём под ваш график — без простоев из-за масла.</p></div></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="fcta">
+    <h3 class="rv">Подберём масло под ваш парк за&nbsp;48&nbsp;часов</h3>
+    <a class="btn rv" href="mailto:sales@torq.example"><span class="t"><span>Оставить заявку</span><span>Оставить заявку</span></span><i>→</i></a>
+  </div>
+  <div class="cols">
+    <div><b>АДРЕС</b>Сургут, ул. Промышленная, 1<br>(демо-адрес)</div>
+    <div><b>ТЕЛЕФОН</b>+7 000 000-00-00</div>
+    <div><b>ПРОДУКТЫ</b>HD-40 · HYDRA · GEAR · TURBO</div>
+    <div><b>ДЕМО</b>Вымышленный бренд — витрина приёмов</div>
+  </div>
+  <div class="word">TORQ</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+
+/* ---- живые часы города ---- */
+const clock=$('#clock');
+const tick=()=>clock.textContent='Сургут '+new Date().toLocaleTimeString('ru-RU',{timeZone:'Asia/Yekaterinburg'});
+tick();setInterval(tick,1000);
+
+/* ---- WebGL: глянцевое масло (domain-warp fbm + блик) ---- */
+(function oil(){
+  const c=$('#oil'), gl=c.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+  if(!gl) return;
+  const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+  const fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+1.7;a*=.5;}return v;}
+  float H(vec2 p){vec2 q=vec2(fbm(p+t*.05),fbm(p+3.1-t*.04));vec2 w=vec2(fbm(p+2.*q+vec2(1.7,9.2)+t*.03),fbm(p+2.*q+vec2(8.3,2.8)));return fbm(p+2.5*w);}
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;uv+= (m-.5)*.08;vec2 p=uv*2.2;
+    float e=.003;float a=H(p),bx=H(p+vec2(e,0)),by=H(p+vec2(0,e));
+    vec3 N=normalize(vec3((a-bx)/e*.06,(a-by)/e*.06,1.));
+    vec3 L=normalize(vec3(.35+(m.x-.5),.6+(m.y-.5)*.6,.7));
+    float spec=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),60.);
+    float rim=pow(1.-N.z,1.5);
+    vec3 base=mix(vec3(.015,.013,.012),vec3(.09,.055,.025),a);
+    vec3 col=base+vec3(1.,.55,.15)*rim*.9+vec3(1.,.9,.8)*spec*1.4;
+    float vig=smoothstep(1.25,.25,length(uv));
+    gl_FragColor=vec4(col*vig,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  let mx=.5,my=.5,tx=.5,ty=.5,vis=true;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+  new IntersectionObserver(([en])=>vis=en.isIntersecting).observe(c);
+  const size=()=>{const d=Math.min(devicePixelRatio,1.5)*.6;c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height)};
+  size();addEventListener('resize',size);
+  const t0=performance.now();
+  (function loop(now){requestAnimationFrame(loop);if(!vis)return;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,RM?0:(now-t0)/1000);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3);})(t0);
+})();
+
+/* ---- манифест: разбиваем на слова ---- */
+const mf=$('#mf');
+const hl=['нельзя','остановить.','минус','сорок,','каждый','литр'];
+mf.innerHTML=mf.textContent.split(' ').map(w=>`<span class="w${hl.includes(w)?' hl':''}">${w}</span>`).join(' ');
+
+/* ---- прелоадер с fallback по таймеру ---- */
+let started=false;
+function start(){ if(started) return; started=true; $('#pre').classList.add('done'); intro(); }
+(function preload(){
+  const num=$('#pre .num'), span=num.firstElementChild; let v=0;
+  const step=()=>{ v=Math.min(100,v+Math.random()*9+3);
+    span.textContent=String(Math.floor(v)).padStart(2,'0');
+    const W=innerWidth-num.offsetWidth-48, Hh=innerHeight-num.offsetHeight-48;
+    num.style.transform=`translate(${W*v/100}px,${-Hh*v/100}px)`;
+    if(v<100) setTimeout(step,70); else setTimeout(start,350); };
+  RM?start():step();
+  setTimeout(start,4000);
+})();
+
+function intro(){
+  if(!window.gsap){ $$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
+  gsap.to('.hero .rv',{opacity:1,y:0,duration:1.2,ease:'power4.out',stagger:.08,delay:.4});
+}
+
+/* ---- скролл-сцены ---- */
+if(window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis && !RM){
+    const lenis=new Lenis({lerp:.09});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{duration:1.4})}));
+  }
+  // нить прогресса
+  const bar=$('.thread b'), pct=$('.thread span');
+  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{bar.style.transform=`scaleY(${s.progress})`;pct.style.top=s.progress*100+'%';pct.textContent=Math.round(s.progress*100)+'%'}});
+  // reveal
+  $$('.rv').filter(e=>!e.closest('.hero')).forEach(e=>gsap.to(e,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+  // манифест: слова загораются по скроллу
+  const words=$$('#mf .w');
+  ScrollTrigger.create({trigger:'.manifest',start:'top 70%',end:'bottom 60%',scrub:true,onUpdate:s=>{const k=Math.floor(s.progress*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<=k))}});
+  // объект-герой: фичи по очереди + рентген на второй половине
+  const feats=$$('.feat'), modes=$$('.mode span'), stage=$('.hero-obj .stage');
+  ScrollTrigger.create({trigger:'.hero-obj',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
+    const p=s.progress, k=Math.min(3,Math.floor(p*4.2));
+    feats.forEach((f,i)=>f.classList.toggle('on',i===k));
+    const x=p>.5; stage.classList.toggle('xray',x); modes[0].classList.toggle('on',!x); modes[1].classList.toggle('on',x);
+  }});
+  gsap.fromTo('.can',{rotate:-8,scale:.9},{rotate:6,scale:1.05,ease:'none',scrollTrigger:{trigger:'.hero-obj',start:'top top',end:'bottom bottom',scrub:1}});
+  // счётчики bento
+  $$('[data-count]').forEach(el=>{const to=+el.dataset.count,sup=el.querySelector('sup').outerHTML,o={v:0};
+    gsap.to(o,{v:to,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'},onUpdate:()=>el.innerHTML=Math.round(o.v).toLocaleString('ru-RU')+sup})});
+  // барабан
+  const items=$$('#drum li'), ul=$('#drum');
+  ScrollTrigger.create({trigger:'.drum',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
+    const f=s.progress*(items.length-1), k=Math.round(f), lh=items[0].offsetHeight;
+    ul.style.transform=`translateY(${-(f+.5)*lh}px)`; items.forEach((li,i)=>li.classList.toggle('on',i===k));}});
+  // стопка: предыдущие карточки уменьшаются
+  const cards=$$('.card');
+  cards.forEach((c,i)=>{ if(i===cards.length-1) return;
+    gsap.to(c,{scale:.92,filter:'brightness(.45)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 85%',end:'top 20%',scrub:true}}); });
+  // вордмарк в футере выезжает
+  gsap.from('.word',{yPercent:30,opacity:0,ease:'power3.out',duration:1.4,scrollTrigger:{trigger:'.word',start:'top 95%'}});
+} else {
+  $$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
+  $$('#mf .w').forEach(w=>w.classList.add('on'));
+  $$('.feat').forEach(f=>f.classList.add('on'));
+}
+</script>
+</body>
+</html>

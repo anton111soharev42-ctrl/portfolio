@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ru" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сибнефтетранс — АЗС 24/7 в Новокузнецке, СТО и шиномонтаж с онлайн-записью</title>
+<meta name="description" content="Сеть АЗС «Сибнефтетранс» в Новокузнецке: АИ-98, АИ-95, АИ-92 и дизель круглосуточно. Два СТО с онлайн-записью, калькулятор поездки, станции на карте.">
+<meta name="theme-color" content="#050a17">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css">
+<style>
+/* =================== Ночная трасса: токены =================== */
+:root{
+  --n0:#050a17; --n1:#0a1430; --n2:#111f45; --n3:#1a2b5c; --line:rgba(190,215,255,.12); --line2:rgba(190,215,255,.22);
+  --blue:#1c3d9c; --blue2:#2f5cf0; --neon:#38b6ff; --ice:#cfe6ff;
+  --snow:#f2f6fc; --mut:#8fa0c2; --mut2:#b8c6e3;
+  --f98:#e2231a; --f95:#1fa13a; --f92:#f2c500; --fdt:#0b0f19;
+  --m1:#29a9e1; --m2:#3aaa35; --m3:#f5d300; --m4:#f39200; --m5:#e30613; --m6:#8fd0f3;
+  --disp:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --text:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --u:min(calc(100vw / 1440), calc(100svh / 900));
+  --pad:max(18px, calc(44 * var(--u)));
+  --e:cubic-bezier(.25,1,.5,1); --eio:cubic-bezier(.76,0,.24,1);
+}
+@media (max-width:991px){ :root{ --u:calc(100vw / 390); --pad:16px; } }
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ background:var(--n0); color:var(--snow); -webkit-text-size-adjust:100%; overflow-x:clip; scroll-padding-top:80px; }
+body{ font-family:var(--text); font-size:16px; line-height:1.5; background:var(--n0); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+html.loading body{ overflow:hidden; }
+a{ color:inherit; text-decoration:none; } button,input,select,textarea{ font:inherit; color:inherit; }
+button{ background:none; border:0; cursor:pointer; } img,svg,canvas{ display:block; } ul,ol{ list-style:none; }
+:focus-visible{ outline:2px solid var(--neon); outline-offset:3px; border-radius:8px; }
+.vh{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.wrap{ max-width:1440px; margin:0 auto; padding:0 var(--pad); }
+.tnum{ font-variant-numeric:tabular-nums; }
+
+/* фон: сетка дорожной разметки и мягкое свечение */
+body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+   radial-gradient(60% 40% at 80% 0%, rgba(47,92,240,.22), transparent 70%),
+   radial-gradient(50% 40% at 0% 100%, rgba(56,182,255,.10), transparent 70%),
+   linear-gradient(rgba(190,215,255,.035) 1px, transparent 1px) 0 0/ 64px 64px,
+   linear-gradient(90deg, rgba(190,215,255,.035) 1px, transparent 1px) 0 0/ 64px 64px; }
+
+/* «жидкое стекло» (рецепт DE</HELPERS из motionsites) */
+.glass{ position:relative; background:linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.025) 45%, rgba(255,255,255,.015));
+  -webkit-backdrop-filter:blur(18px) saturate(1.4) brightness(1.05); backdrop-filter:blur(18px) saturate(1.4) brightness(1.05);
+  box-shadow:inset 0 0 14px rgba(255,255,255,.07), 0 30px 70px -35px rgba(0,0,0,.8); }
+.glass::before{ content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.06) 25%, rgba(255,255,255,.03) 70%, rgba(255,255,255,.16));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+
+.kicker{ display:inline-flex; align-items:center; gap:10px; font:600 12px/1 var(--text); letter-spacing:.16em; text-transform:uppercase; color:var(--mut2); }
+.kicker .sq{ display:inline-grid; grid-template-columns:repeat(3,6px); gap:2px; }
+.kicker .sq i{ width:6px; height:6px; border-radius:1px; }
+.kicker .sq i:nth-child(1){ background:var(--m1);} .kicker .sq i:nth-child(2){ background:var(--m3);} .kicker .sq i:nth-child(3){ background:var(--m5);}
+.h2{ font:600 clamp(30px, calc(64 * var(--u)), 68px)/1 var(--disp); letter-spacing:-.045em; text-transform:uppercase; margin-top:18px; }
+.h2 em{ font-style:normal; color:var(--neon); }
+.lead{ color:var(--mut2); font-size:clamp(15px, calc(17 * var(--u)), 18px); max-width:540px; margin-top:16px; text-wrap:pretty; }
+.sec{ position:relative; padding:clamp(80px, calc(130 * var(--u)), 140px) 0; }
+.ln{ display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; } .ln > span{ display:inline-block; }
+
+/* кнопки */
+.btn{ position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px; height:54px; padding:0 26px; border-radius:999px; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; isolation:isolate; }
+.btn .t{ display:block; position:relative; overflow:hidden; } .btn .t span{ display:block; transition:transform .5s var(--eio); }
+.btn .t span + span{ position:absolute; left:0; top:100%; } .btn:hover .t span{ transform:translateY(-100%); }
+.btn-p{ background:var(--neon); color:#021226; box-shadow:0 10px 40px -10px rgba(56,182,255,.6); }
+.btn-p::before{ content:""; position:absolute; inset:0; z-index:-1; background:#fff; border-radius:inherit; transform:translateY(101%); transition:transform .5s var(--eio); }
+.btn-p:hover::before{ transform:none; }
+.btn-g{ box-shadow:inset 0 0 0 1px var(--line2); } .btn-g:hover{ box-shadow:inset 0 0 0 1px #fff; }
+.btn svg{ width:16px; height:16px; flex:none; }
+
+/* =================== Прелоадер: проценты контуром (Frontier) =================== */
+.pre{ position:fixed; inset:0; z-index:200; background:var(--n0); display:grid; place-items:center; transition:clip-path 1s var(--eio); clip-path:inset(0 0 0 0); }
+.pre.out{ clip-path:inset(0 0 100% 0); }
+.pre-n{ font:600 clamp(80px, 18vw, 220px)/1 var(--disp); letter-spacing:-.06em; color:transparent; -webkit-text-stroke:1.5px rgba(207,230,255,.6); font-variant-numeric:tabular-nums; }
+.pre-m{ position:absolute; left:var(--pad); bottom:28px; display:flex; align-items:center; gap:12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+.pre-m svg{ width:36px; }
+
+/* =================== Навигация =================== */
+.nav{ position:fixed; z-index:80; inset:0 0 auto 0; padding:14px var(--pad); display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+.nav > *{ pointer-events:auto; }
+.logo{ display:flex; align-items:center; gap:10px; } .logo svg{ width:44px; height:auto; }
+.wm{ font-weight:600; font-size:20px; letter-spacing:-.03em; font-style:italic; } .wm b{ font-weight:800; }
+.menu{ display:flex; align-items:center; gap:2px; padding:6px; border-radius:999px; }
+.menu a{ padding:9px 15px; border-radius:999px; font-weight:500; font-size:14px; transition:background .3s; white-space:nowrap; }
+.menu a:hover{ background:rgba(255,255,255,.08); } .menu a.on{ background:rgba(255,255,255,.14); }
+.menu a.cta{ background:var(--neon); color:#021226; font-weight:600; margin-left:6px; } .menu a.cta:hover{ background:#fff; }
+.burger{ display:none; width:48px; height:48px; border-radius:50%; place-items:center; }
+.burger i,.burger i::before{ display:block; width:18px; height:1.6px; background:#fff; position:relative; transition:transform .4s var(--eio); }
+.burger i{ transform:translateY(-3px); } .burger i::before{ content:""; position:absolute; top:6px; }
+.nav.open .burger i{ transform:rotate(45deg); } .nav.open .burger i::before{ transform:translateY(-6px) rotate(-90deg); }
+@media (max-width:991px){
+  .burger{ display:grid; }
+  .menu{ position:fixed; left:12px; right:12px; top:74px; flex-direction:column; align-items:stretch; padding:10px; border-radius:24px; background:rgba(8,16,38,.96); opacity:0; transform:translateY(-10px); pointer-events:none; transition:opacity .3s, transform .4s var(--e); }
+  .nav.open .menu{ opacity:1; transform:none; pointer-events:auto; } .menu a{ padding:14px 16px; font-size:17px; } .menu a.cta{ margin:6px 0 0; text-align:center; }
+}
+
+/* =================== Полоса глав внизу (Frontier) =================== */
+.chap{ position:fixed; z-index:70; left:var(--pad); right:var(--pad); bottom:14px; display:grid; grid-template-columns:repeat(5,1fr) auto; align-items:center; gap:6px; padding:6px; border-radius:16px; transform:translateY(160%); transition:transform .6s var(--eio); }
+.chap.show{ transform:none; }
+.chap a{ position:relative; display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; border-radius:11px; font-size:12.5px; font-weight:500; color:var(--mut2); overflow:hidden; white-space:nowrap; }
+.chap a b{ font:600 10.5px/1 var(--disp); color:var(--mut); }
+.chap a i{ position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--neon); transform-origin:left; transform:scaleX(0); }
+.chap a.on{ color:#fff; background:rgba(255,255,255,.07); } .chap a.on b{ color:var(--neon); }
+.chap .pct{ font:600 12px/1 var(--disp); padding:0 12px; color:var(--ice); font-variant-numeric:tabular-nums; min-width:58px; text-align:right; }
+@media (max-width:991px){ .chap{ display:none; } }
+
+/* =================== 01 · Hero =================== */
+.hero{ position:relative; min-height:100svh; overflow:hidden; display:flex; align-items:flex-end; }
+.hero-bg{ position:absolute; inset:-6% 0 0 0; }
+.hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:60% 50%; transform-origin:60% 40%; }
+.hero-bg::after{ content:""; position:absolute; inset:0; background:
+  linear-gradient(90deg, rgba(5,10,23,.95) 0%, rgba(5,10,23,.7) 34%, rgba(5,10,23,.1) 65%, rgba(5,10,23,.4) 100%),
+  linear-gradient(to top, var(--n0) 2%, rgba(5,10,23,0) 46%), linear-gradient(to bottom, rgba(5,10,23,.7), transparent 25%); }
+.hero-in{ position:relative; width:100%; max-width:1440px; margin:0 auto; padding:120px var(--pad) clamp(90px, calc(110 * var(--u)), 120px); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:40px; align-items:end; }
+.hero h1{ font:600 clamp(36px, calc(100 * var(--u)), 108px)/.9 var(--disp); letter-spacing:-.06em; text-transform:uppercase; margin-top:22px; }
+.hero h1 .o{ color:transparent; -webkit-text-stroke:1.5px rgba(207,230,255,.75); }
+.hero h1 .c{ color:var(--neon); }
+.hero .sub{ margin-top:24px; max-width:470px; color:var(--mut2); font-size:clamp(15px, calc(18 * var(--u)), 18px); }
+.hero .ctas{ display:flex; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.hero-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+.hero-tags span{ font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line2); color:var(--mut2); }
+
+/* стела с ценами */
+.pylon{ width:clamp(300px, calc(372 * var(--u)), 392px); border-radius:26px; padding:20px; overflow:hidden; }
+.pylon::after{ content:""; position:absolute; left:20px; right:20px; bottom:0; height:3px; border-radius:3px; background:linear-gradient(90deg, var(--m1), var(--m2), var(--m3), var(--m4), var(--m5)); }
+.py-h{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px; color:var(--mut); }
+.py-h b{ font:600 12px/1 var(--disp); letter-spacing:.04em; color:#fff; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+.py-h b::before{ content:""; width:7px; height:7px; border-radius:50%; background:#3ee07c; box-shadow:0 0 12px #3ee07c; animation:pulse 2s infinite; }
+@keyframes pulse{ 50%{ opacity:.35; } }
+.fu{ display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+.fu .chip{ width:54px; height:42px; border-radius:11px; display:grid; place-items:center; font:700 17px/1 var(--disp); letter-spacing:-.04em; color:#fff; }
+.fu[data-f="98"] .chip{ background:var(--f98);} .fu[data-f="95"] .chip{ background:var(--f95);} .fu[data-f="92"] .chip{ background:var(--f92); color:#1b1600;} .fu[data-f="dt"] .chip{ background:var(--fdt); box-shadow:inset 0 0 0 1px var(--line2); font-size:15px; }
+.fu .nm{ font-size:13px; color:var(--mut2); line-height:1.25; }
+.fu .pr{ font:600 27px/1 var(--disp); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.fu .pr small{ font:500 14px var(--text); color:var(--mut); margin-left:4px; }
+.odo{ display:inline-flex; overflow:hidden; height:1em; line-height:1; vertical-align:bottom; } .odo .d{ display:inline-block; } .odo .col{ display:flex; flex-direction:column; transition:transform 1.5s var(--e); }
+.py-f{ margin-top:8px; padding:12px 0 6px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.45; color:var(--mut); }
+.wx{ display:none; align-items:center; gap:10px; margin:6px 0 8px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.06); font-size:12.5px; color:var(--mut2); }
+.wx.show{ display:flex; } .wx b{ font:600 17px/1 var(--disp); color:#fff; letter-spacing:-.03em; } .wx .tip{ color:var(--ice); }
+@media (max-width:991px){ .hero-bg::after{ background:linear-gradient(to top, var(--n0) 5%, rgba(5,10,23,.82) 50%, rgba(5,10,23,.55) 100%); } .hero-in{ grid-template-columns:1fr; padding-top:104px; padding-bottom:40px; gap:28px; } .pylon{ width:100%; } }
+
+/* бегущая строка цен под первым экраном */
+.ticker{ position:relative; border-block:1px solid var(--line); overflow:hidden; display:flex; background:rgba(10,20,48,.6); }
+.tk{ flex:none; display:flex; align-items:center; gap:34px; padding:16px 17px; animation:tk 34s linear infinite; white-space:nowrap; font:500 15px/1 var(--disp); letter-spacing:-.02em; text-transform:uppercase; }
+.tk span{ display:inline-flex; align-items:center; gap:10px; color:var(--mut2); }
+.tk i{ width:10px; height:10px; border-radius:2px; display:inline-block; }
+@keyframes tk{ to{ transform:translateX(-100%); } }
+
+/* акции */
+.promos{ padding:40px 0 0; } .promos[hidden]{ display:none; }
+.promo-row{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; }
+.promo{ display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:center; padding:12px; border-radius:20px; }
+.promo .im{ position:relative; aspect-ratio:1; border-radius:14px; overflow:hidden; background:var(--n2); } .promo .im img{ width:100%; height:100%; object-fit:cover; }
+.promo .badge{ position:absolute; left:6px; top:6px; padding:3px 7px; border-radius:999px; background:var(--m3); color:#1b1600; font-weight:700; font-size:11.5px; }
+.promo h3{ font-size:16px; font-weight:600; letter-spacing:-.02em; } .promo p{ font-size:13px; color:var(--mut2); margin-top:4px; } .promo .until{ font-size:12px; color:var(--neon); margin-top:6px; }
+
+/* =================== 02 · СТО и запись =================== */
+.sto-grid{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(24px, calc(56 * var(--u)), 64px); margin-top:clamp(28px, calc(46 * var(--u)), 50px); align-items:start; }
+.addr{ display:grid; gap:12px; }
+.ad{ display:grid; grid-template-columns:110px 1fr; gap:16px; padding:12px; border-radius:22px; }
+.ad .im{ aspect-ratio:1; border-radius:14px; overflow:hidden; } .ad .im img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--e); } .ad:hover .im img{ transform:scale(1.07); }
+.ad h3{ font:600 15.5px/1.2 var(--disp); letter-spacing:-.03em; margin-top:4px; }
+.ad .tg{ display:inline-block; margin-top:8px; font-size:12px; font-weight:600; padding:4px 9px; border-radius:999px; background:rgba(56,182,255,.14); color:var(--ice); }
+.ad .ph{ display:flex; flex-wrap:wrap; gap:2px 14px; margin-top:10px; font-weight:600; font-size:14px; } .ad .ph a:hover{ color:var(--neon); }
+.svc{ margin-top:12px; padding:20px; border-radius:22px; }
+.svc h4{ font:600 13px/1 var(--disp); letter-spacing:.02em; text-transform:uppercase; margin-bottom:14px; }
+.svc dl{ display:grid; gap:10px; font-size:14px; line-height:1.45; } .svc dt{ font-weight:600; } .svc dd{ color:var(--mut2); }
+.svc dd em{ font-style:normal; font-size:11px; font-weight:700; color:var(--ice); background:rgba(56,182,255,.14); padding:1px 7px; border-radius:999px; margin-left:4px; white-space:nowrap; }
+
+.bk{ padding:clamp(18px, calc(30 * var(--u)), 32px); border-radius:30px; }
+.bk-step{ padding:18px 0; border-bottom:1px solid var(--line); } .bk-step:first-child{ padding-top:0; } .bk-step:last-child{ border-bottom:0; }
+.bk-lbl{ display:flex; align-items:center; gap:10px; font:600 13.5px/1 var(--disp); letter-spacing:-.01em; text-transform:uppercase; margin-bottom:14px; }
+.bk-lbl .n{ width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:11.5px; background:rgba(255,255,255,.1); transition:background .3s, color .3s; }
+.bk-step.ok .bk-lbl .n{ background:var(--f95); color:#fff; }
+.bk-lbl small{ margin-left:auto; font:500 12.5px var(--text); text-transform:none; color:var(--mut); }
+.seg2{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt{ text-align:left; padding:12px 14px; border-radius:16px; box-shadow:inset 0 0 0 1px var(--line2); transition:box-shadow .25s, background .25s; }
+.opt b{ display:block; font-size:14.5px; font-weight:600; } .opt span{ font-size:12.5px; color:var(--mut); }
+.opt:hover{ box-shadow:inset 0 0 0 1px var(--mut2); } .opt.on{ box-shadow:inset 0 0 0 2px var(--neon); background:rgba(56,182,255,.1); }
+.field input,.field select{ width:100%; height:52px; padding:0 15px; border-radius:15px; border:0; outline:none; background:rgba(5,10,23,.55); box-shadow:inset 0 0 0 1px var(--line2); color:#fff; font-size:15px; transition:box-shadow .2s; }
+.field input::placeholder{ color:var(--mut); }
+.field select{ appearance:none; padding-right:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238fa0c2' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 15px center; }
+.field select option, .field select optgroup{ background:#0a1430; color:#fff; }
+.field input:focus,.field select:focus{ box-shadow:inset 0 0 0 2px var(--neon); }
+.field.err input, .bk-step.err .field select{ box-shadow:inset 0 0 0 2px var(--m5)!important; } .bk-step.err .opt{ box-shadow:inset 0 0 0 1px var(--m5); }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.days{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
+.days button{ flex:none; min-width:88px; padding:10px 12px; border-radius:15px; box-shadow:inset 0 0 0 1px var(--line2); text-align:left; font-weight:600; font-size:14px; line-height:1.2; transition:.2s; }
+.days button small{ display:block; font-weight:500; font-size:12px; color:var(--mut); margin-top:3px; }
+.days button:disabled{ opacity:.35; cursor:not-allowed; } .days button.on{ background:#fff; color:#06122a; box-shadow:none; } .days button.on small{ color:#4a5878; }
+.times{ display:grid; grid-template-columns:repeat(auto-fill, minmax(74px,1fr)); gap:8px; margin-top:12px; }
+.times button{ height:44px; border-radius:13px; box-shadow:inset 0 0 0 1px var(--line2); font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; transition:.2s; }
+.times button:hover:not(:disabled){ box-shadow:inset 0 0 0 1px #fff; } .times button:disabled{ color:#4d5b7c; text-decoration:line-through; cursor:not-allowed; }
+.times button.on{ background:var(--neon); color:#021226; box-shadow:none; }
+.note{ font-size:13.5px; color:var(--mut2); padding:8px 0; } .note a{ color:var(--neon); font-weight:600; }
+.consent{ display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--mut2); margin-top:14px; cursor:pointer; }
+.consent input{ width:18px; height:18px; margin-top:1px; accent-color:var(--neon); flex:none; } .consent a{ color:var(--ice); text-decoration:underline; text-underline-offset:2px; } .consent.err{ color:#ff8a80; }
+.bk-go{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; }
+.bk-sum{ font-size:13px; color:var(--mut); line-height:1.4; } .bk-sum b{ color:#fff; }
+.bk-result{ font-size:14px; margin-top:12px; } .bk-result.fail{ color:#ff8a80; } .bk-result a{ font-weight:700; color:#fff; }
+.hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.bk-done{ display:none; text-align:center; padding:34px 10px; } .bk-done.show{ display:block; }
+.bk-done .ok{ width:76px; height:76px; margin:0 auto 18px; border-radius:22px; background:var(--f95); display:grid; place-items:center; box-shadow:0 0 50px -6px rgba(31,161,58,.7); }
+.bk-done h3{ font:600 28px/1 var(--disp); letter-spacing:-.04em; text-transform:uppercase; } .bk-done p{ color:var(--mut2); max-width:440px; margin:14px auto 0; }
+.bk-done .row{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:22px; }
+.btn-l{ height:46px; padding:0 18px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line2); font-weight:600; font-size:14px; display:inline-flex; align-items:center; }
+.btn-l:hover{ box-shadow:inset 0 0 0 1px #fff; }
+@media (max-width:991px){ .sto-grid{ grid-template-columns:1fr; } .bk{ order:-1; border-radius:24px; } .ad{ grid-template-columns:84px 1fr; } .seg2,.grid2{ grid-template-columns:1fr; } }
+
+/* =================== 03 · Поездка: маршрут =================== */
+.trip-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px, calc(28 * var(--u)), 30px); margin-top:clamp(28px, calc(44 * var(--u)), 48px); }
+.panel{ border-radius:28px; padding:clamp(18px, calc(28 * var(--u)), 30px); }
+.p-lbl{ font-size:11.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin:20px 0 10px; } .p-lbl:first-child{ margin-top:0; }
+.dest{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.dest button{ text-align:left; padding:12px; border-radius:15px; box-shadow:inset 0 0 0 1px var(--line2); font-weight:600; font-size:14px; transition:.25s; }
+.dest button small{ display:block; font-weight:500; font-size:12px; color:var(--mut); margin-top:2px; }
+.dest button.on{ background:#fff; color:#06122a; box-shadow:none; } .dest button.on small{ color:#4a5878; }
+.car3{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.dsel{ width:100%; height:48px; padding:0 34px 0 14px; border-radius:14px; border:0; color:#fff; background:rgba(5,10,23,.55); box-shadow:inset 0 0 0 1px var(--line2); appearance:none; font-size:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238fa0c2' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; }
+.dsel option{ background:#0a1430; } .dsel:disabled{ opacity:.4; }
+.carinfo{ display:none; margin-top:10px; font-size:13px; color:var(--ice); } .carinfo.show{ display:block; } .carinfo button{ color:var(--neon); text-decoration:underline; margin-left:6px; }
+.rng{ display:grid; grid-template-columns:1fr 112px; gap:14px; align-items:center; }
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:4px; background:linear-gradient(90deg, var(--neon) var(--p,50%), rgba(255,255,255,.14) var(--p,50%)); outline:none; }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(56,182,255,.25); cursor:pointer; }
+input[type=range]::-moz-range-thumb{ width:22px; height:22px; border:0; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(56,182,255,.25); cursor:pointer; }
+.num{ display:flex; align-items:center; height:44px; border-radius:13px; background:rgba(5,10,23,.55); box-shadow:inset 0 0 0 1px var(--line2); padding:0 12px; }
+.num input{ width:100%; background:none; border:0; outline:none; color:#fff; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; } .num span{ font-size:12.5px; color:var(--mut); } .num.bad{ box-shadow:inset 0 0 0 2px var(--m5); }
+.row3{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:12px; }
+.fseg{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.fseg button{ height:44px; border-radius:12px; font:700 14px/1 var(--disp); box-shadow:inset 0 0 0 1px var(--line2); transition:.2s; }
+.fseg button.on{ background:var(--c); color:var(--tc,#fff); box-shadow:none; }
+.tog{ display:inline-flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; margin-top:14px; user-select:none; }
+.tog input{ appearance:none; width:42px; height:24px; border-radius:999px; background:rgba(255,255,255,.18); position:relative; cursor:pointer; transition:background .3s; }
+.tog input::after{ content:""; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .3s var(--e); }
+.tog input:checked{ background:var(--neon); } .tog input:checked::after{ transform:translateX(18px); }
+.res{ display:flex; flex-direction:column; gap:22px; }
+.res-top .p-lbl{ margin-top:0; }
+.res-big{ font:600 clamp(50px, calc(92 * var(--u)), 100px)/.92 var(--disp); letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
+.res-big small{ font-size:.4em; letter-spacing:-.03em; color:var(--mut2); margin-left:.1em; }
+/* маршрут: линия дороги, точки дозаправки, машинка */
+.route{ position:relative; height:118px; margin-top:4px; }
+.route .road{ position:absolute; left:0; right:0; top:58px; height:6px; border-radius:6px; background:rgba(255,255,255,.08); }
+.route .road::after{ content:""; position:absolute; inset:2px 0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 14px, transparent 14px 28px); animation:dash 1.2s linear infinite; }
+@keyframes dash{ to{ background-position:28px 0; } }
+.route .fill{ position:absolute; left:0; top:58px; height:6px; border-radius:6px; background:linear-gradient(90deg, var(--m3), var(--m4)); width:0; transition:width .9s var(--e); box-shadow:0 0 18px rgba(245,211,0,.4); }
+.route .pt{ position:absolute; top:34px; transform:translateX(-50%); text-align:center; font-size:11.5px; color:var(--mut2); white-space:nowrap; }
+.route .pt::after{ content:""; display:block; width:14px; height:14px; margin:8px auto 0; border-radius:50%; background:var(--n1); box-shadow:inset 0 0 0 3px #fff; }
+.route .pt.a{ left:7px; transform:none; text-align:left; } .route .pt.a::after{ margin-left:0; }
+.route .pt.b{ left:auto; right:0; transform:none; text-align:right; } .route .pt.b::after{ margin-right:0; }
+.route .stop{ position:absolute; top:52px; width:18px; height:18px; transform:translateX(-50%) scale(0); border-radius:6px; background:var(--m3); display:grid; place-items:center; transition:transform .5s var(--e), left .6s var(--e); box-shadow:0 0 0 4px rgba(245,211,0,.2); }
+.route .stop.in{ transform:translateX(-50%) scale(1); }
+.route .stop::after{ content:"⛽"; font-size:10px; filter:grayscale(1) brightness(.2); }
+.route .stop span{ position:absolute; top:26px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--m3); white-space:nowrap; }
+.route .car{ position:absolute; top:46px; width:30px; height:30px; transform:translateX(-50%); left:0; transition:left 1.1s var(--e); }
+.route .car svg{ width:30px; height:30px; filter:drop-shadow(0 0 10px rgba(56,182,255,.8)); }
+.res-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.res-stats div{ padding:14px; border-radius:16px; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px var(--line); }
+.res-stats b{ display:block; font:600 18px/1.1 var(--disp); letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.res-stats span{ font-size:12px; color:var(--mut); }
+.tank .bar{ height:8px; border-radius:8px; background:rgba(255,255,255,.1); overflow:hidden; }
+.tank .bar i{ display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg, var(--m2), var(--m3), var(--m4)); transition:width .7s var(--e); }
+.tank p{ font-size:12.5px; color:var(--mut2); margin-top:8px; }
+.fine{ font-size:12px; color:var(--mut); margin-top:16px; max-width:760px; }
+@media (max-width:991px){ .trip-grid{ grid-template-columns:1fr; } .dest{ grid-template-columns:1fr 1fr; } .car3,.row3{ grid-template-columns:1fr; } .res-stats{ grid-template-columns:1fr 1fr; } }
+
+/* =================== 04 · Станции =================== */
+.st-head{ display:flex; justify-content:space-between; align-items:end; gap:24px; flex-wrap:wrap; }
+.chips{ display:flex; gap:6px; flex-wrap:wrap; }
+.chips button{ height:40px; padding:0 16px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line2); font-weight:600; font-size:14px; transition:.25s; }
+.chips button.on{ background:#fff; color:#06122a; box-shadow:none; }
+.st-grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; margin-top:28px; align-items:start; }
+.st-list{ display:grid; gap:8px; max-height:580px; overflow:auto; padding-right:6px; scrollbar-width:thin; }
+.st{ display:grid; grid-template-columns:46px 1fr auto; gap:14px; align-items:center; padding:14px 16px; border-radius:18px; cursor:pointer; transition:background .25s, box-shadow .25s; background:rgba(255,255,255,.035); box-shadow:inset 0 0 0 1px var(--line); }
+.st:hover{ background:rgba(255,255,255,.06); } .st.on{ box-shadow:inset 0 0 0 2px var(--neon); background:rgba(56,182,255,.08); } .st.hidden{ display:none; }
+.st .no{ width:46px; height:46px; border-radius:13px; background:var(--blue); display:grid; place-items:center; font:700 18px/1 var(--disp); letter-spacing:-.05em; box-shadow:inset 0 -3px 0 var(--neon); }
+.st h3{ font-size:16px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+.st .meta{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.tg2{ font-size:11px; font-weight:700; padding:3px 7px; border-radius:6px; background:rgba(255,255,255,.08); color:var(--mut2); }
+.tg2.f98{ background:var(--f98); color:#fff;} .tg2.f95{ background:var(--f95); color:#fff;} .tg2.f92{ background:var(--f92); color:#1b1600;} .tg2.fdt{ background:#000; color:#fff; box-shadow:inset 0 0 0 1px var(--line2);} .tg2.h{ background:rgba(56,182,255,.15); color:var(--ice); }
+.st .act{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; font-size:13px; font-weight:600; } .st .act a{ color:var(--neon); white-space:nowrap; } .st .act a.tel{ color:#fff; }
+.map{ position:sticky; top:84px; border-radius:28px; overflow:hidden; aspect-ratio:1/1; max-height:580px; width:100%; background:var(--n1); box-shadow:inset 0 0 0 1px var(--line); }
+.map iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; filter:saturate(.9); }
+.map-bar{ position:absolute; z-index:2; left:12px; right:12px; top:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:14px; background:rgba(8,16,38,.85); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); font-size:13.5px; font-weight:600; }
+.map-bar button{ color:var(--neon); display:none; } .map-bar button.show{ display:inline; }
+.map-ph{ position:absolute; inset:0; display:grid; place-items:center; color:var(--mut); font-size:14px; }
+@media (max-width:991px){ .st-grid{ grid-template-columns:1fr; } .st-list{ max-height:none; overflow:visible; padding:0; } .map{ position:relative; top:0; aspect-ratio:4/3; order:-1; } .st{ grid-template-columns:42px 1fr; } .st .act{ grid-column:2; flex-direction:row; justify-content:flex-start; gap:16px; } }
+
+/* =================== 05 · Компания, вопросы, подвал =================== */
+.ab-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(30px, calc(70 * var(--u)), 80px); }
+.ab-text{ font:500 clamp(20px, calc(30 * var(--u)), 32px)/1.24 var(--text); letter-spacing:-.03em; margin-top:22px; text-wrap:pretty; }
+.ab-text .m{ color:var(--neon); }
+.mosaic-big{ display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:30px; max-width:420px; }
+.mosaic-big i{ aspect-ratio:1; border-radius:4px; background:rgba(255,255,255,.04); transition:background .6s, transform .6s var(--e); }
+.facts{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px; }
+.facts div{ padding:16px; border-radius:18px; } .facts b{ display:block; font-size:15.5px; font-weight:600; } .facts span{ font-size:13px; color:var(--mut); }
+.corp{ margin-top:12px; padding:22px; border-radius:22px; background:linear-gradient(150deg, var(--blue2), var(--blue)); }
+.corp h3{ font:600 17px/1.1 var(--disp); letter-spacing:-.03em; text-transform:uppercase; } .corp p{ font-size:14px; color:rgba(255,255,255,.82); margin-top:8px; }
+.corp .row{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; font-weight:600; } .corp .row a:hover{ text-decoration:underline; }
+.faq{ margin-top:22px; border-top:1px solid var(--line); }
+.faq details{ border-bottom:1px solid var(--line); }
+.faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:20px; align-items:center; padding:18px 0; font-weight:600; font-size:16.5px; letter-spacing:-.02em; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary i{ flex:none; width:32px; height:32px; border-radius:10px; box-shadow:inset 0 0 0 1px var(--line2); position:relative; transition:background .3s; }
+.faq summary i::before,.faq summary i::after{ content:""; position:absolute; left:50%; top:50%; width:11px; height:1.6px; background:currentColor; transform:translate(-50%,-50%); }
+.faq summary i::after{ transform:translate(-50%,-50%) rotate(90deg); transition:transform .4s var(--eio); }
+.faq details[open] summary i{ background:var(--neon); color:#021226; box-shadow:none; } .faq details[open] summary i::after{ transform:translate(-50%,-50%) rotate(0); }
+.faq .a{ overflow:hidden; } .faq .a p{ padding:0 50px 18px 0; color:var(--mut2); font-size:14.5px; } .faq .a a{ color:var(--neon); }
+.strip{ margin-top:clamp(60px, calc(100 * var(--u)), 110px); overflow:hidden; display:flex; }
+.strip-t{ flex:none; display:flex; gap:10px; padding-right:10px; animation:tk 70s linear infinite; }
+.strip img{ height:clamp(120px, calc(190 * var(--u)), 200px); width:auto; border-radius:16px; object-fit:cover; filter:saturate(1.05); }
+.strip:hover .strip-t{ animation-play-state:paused; }
+.big{ font:700 clamp(54px, 15.4vw, 236px)/.8 var(--disp); letter-spacing:-.07em; text-transform:uppercase; text-align:center; color:transparent; -webkit-text-stroke:1px rgba(190,215,255,.16); padding:40px 0 0; user-select:none; white-space:nowrap; overflow:hidden; }
+.foot{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:30px; padding:40px var(--pad) 30px; max-width:1440px; margin:0 auto; font-size:14px; color:var(--mut); }
+.foot h4{ font:600 11.5px/1 var(--disp); letter-spacing:.1em; text-transform:uppercase; color:#fff; margin-bottom:14px; }
+.foot nav{ display:grid; gap:7px; } .foot a:hover{ color:#fff; } .foot .logo{ margin-bottom:12px; color:#fff; }
+.copy{ border-top:1px solid var(--line); padding:18px var(--pad) 90px; max-width:1440px; margin:0 auto; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--mut); }
+.copy a{ text-decoration:underline; text-underline-offset:2px; }
+@media (max-width:991px){ .ab-grid{ grid-template-columns:1fr; } .foot{ grid-template-columns:1fr; } .faq .a p{ padding-right:0; } .copy{ padding-bottom:100px; } }
+
+/* мобильная панель */
+.dock{ position:fixed; z-index:75; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); display:none; gap:8px; padding:8px; border-radius:22px; transform:translateY(140%); transition:transform .5s var(--eio); }
+.dock.show{ transform:none; }
+.dock a{ flex:1; height:48px; border-radius:15px; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px; box-shadow:inset 0 0 0 1px var(--line2); }
+.dock a.p{ background:var(--neon); color:#021226; box-shadow:none; }
+@media (max-width:991px){ .dock{ display:flex; } }
+
+/* телефон: заголовки в пропорции к ширине */
+@media (max-width:991px){
+  .hero h1{ font-size:calc(46 * var(--u)); }
+  .h2{ font-size:calc(34 * var(--u)); }
+  .res-big{ font-size:calc(58 * var(--u)); }
+  .ab-text{ font-size:calc(21 * var(--u)); }
+}
+
+.rv{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--e), transform 1.1s var(--e); } .rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  .rv{ opacity:1; transform:none; transition:none; } .tk,.strip-t,.route .road::after,.py-h b::before{ animation:none; } .odo .col,.route .car,.route .fill{ transition:none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mosaic" viewBox="0 0 80 60">
+    <rect x="60" y="0" width="9" height="9" fill="#2f5cf0"/><rect x="70" y="0" width="9" height="9" fill="#f5d300"/>
+    <rect x="40" y="10" width="9" height="9" fill="#8fd0f3"/><rect x="50" y="10" width="9" height="9" fill="#29a9e1"/><rect x="60" y="10" width="9" height="9" fill="#f39200"/>
+    <rect x="20" y="20" width="9" height="9" fill="#3aaa35"/><rect x="30" y="20" width="9" height="9" fill="#2f5cf0"/><rect x="40" y="20" width="9" height="9" fill="#f5d300"/><rect x="50" y="20" width="9" height="9" fill="#e30613"/>
+    <rect x="0" y="30" width="9" height="9" fill="#29a9e1"/><rect x="10" y="30" width="9" height="9" fill="#e30613"/><rect x="20" y="30" width="9" height="9" fill="#f39200"/><rect x="30" y="30" width="9" height="9" fill="#3aaa35"/><rect x="40" y="30" width="9" height="9" fill="#29a9e1"/>
+    <rect x="0" y="40" width="9" height="9" fill="#f5d300"/><rect x="10" y="40" width="9" height="9" fill="#2f5cf0"/><rect x="20" y="40" width="9" height="9" fill="#8fd0f3"/><rect x="30" y="40" width="9" height="9" fill="#2f5cf0"/>
+    <rect x="0" y="50" width="9" height="9" fill="#3aaa35"/><rect x="10" y="50" width="9" height="9" fill="#29a9e1"/>
+  </symbol>
+</svg>
+
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-n" id="preN">0%</div><div class="pre-m"><svg viewBox="0 0 80 60"><use href="#mosaic"/></svg>Сибнефтетранс · Новокузнецк</div></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Сибнефтетранс — наверх"><svg viewBox="0 0 80 60"><use href="#mosaic"/></svg><span class="wm"><b>сиб</b>нефтетранс</span></a>
+  <nav class="menu glass" id="menu" aria-label="Разделы">
+    <a href="#sto">СТО</a><a href="#trip">Поездка</a><a href="#stations">АЗС</a><a href="#about">О нас</a>
+    <a class="cta" href="#booking">Записаться</a>
+  </nav>
+  <button class="burger glass" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i></button>
+</header>
+
+<nav class="chap glass" id="chap" aria-label="Главы страницы">
+  <a href="#top" data-s="top"><b>01</b>Цены<i></i></a>
+  <a href="#sto" data-s="sto"><b>02</b>СТО и запись<i></i></a>
+  <a href="#trip" data-s="trip"><b>03</b>Поездка<i></i></a>
+  <a href="#stations" data-s="stations"><b>04</b>Станции<i></i></a>
+  <a href="#about" data-s="about"><b>05</b>О компании<i></i></a>
+  <span class="pct" id="pct">0%</span>
+</nav>
+
+<main>
+<!-- 01 · Первый экран -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img id="heroImg" src="img/night-station.jpg" alt="АЗС «Сибнефтетранс» ночью: стела и колонки" fetchpriority="high"></div>
+  <div class="hero-in">
+    <div>
+      <span class="kicker rv0"><span class="sq"><i></i><i></i><i></i></span>Сеть АЗС · Новокузнецк</span>
+      <h1 aria-label="Заправим круглосуточно"><span class="ln"><span>Заправим</span></span><span class="ln"><span class="o">кругло-</span></span><span class="ln"><span class="c">суточно</span></span></h1>
+      <p class="sub rv0">АИ-98, АИ-95, АИ-92 и дизель — днём и ночью, летом и в сибирский мороз. На двух станциях работают СТО и шиномонтаж с онлайн-записью.</p>
+      <div class="ctas rv0">
+        <a class="btn btn-p" href="#booking"><span class="t"><span>Записаться в СТО</span><span aria-hidden="true">Выбрать время</span></span></a>
+        <a class="btn btn-g" href="#stations"><span class="t"><span>Ближайшая АЗС</span><span aria-hidden="true">Открыть карту</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+      </div>
+      <div class="hero-tags rv0"><span>24/7 без выходных</span><span>7 станций</span><span>МИР · Visa · MC · наличные</span></div>
+    </div>
+    <aside class="pylon glass rv0" aria-label="Цены на топливо">
+      <div class="py-h"><b>Цены сегодня</b><span id="priceDate">на 14.11.2026</span></div>
+      <div class="fu" data-f="98"><span class="chip">98</span><span class="nm">Бензин<br>АИ-98</span><span class="pr" data-price="98">—</span></div>
+      <div class="fu" data-f="95"><span class="chip">95</span><span class="nm">Бензин<br>АИ-95</span><span class="pr" data-price="95">—</span></div>
+      <div class="fu" data-f="92"><span class="chip">92</span><span class="nm">Бензин<br>АИ-92</span><span class="pr" data-price="92">—</span></div>
+      <div class="fu" data-f="dt"><span class="chip">ДТ</span><span class="nm">Дизельное<br>топливо</span><span class="pr" data-price="dt">—</span></div>
+      <div class="wx" id="wx"></div>
+      <div class="py-f">Средние цены по городу, ₽ за литр. Точная цена — на стеле при въезде; ассортимент на станциях может отличаться.</div>
+    </aside>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="tk" id="tkA"></div><div class="tk" id="tkB"></div>
+</div>
+
+<section class="promos" id="promos" hidden aria-label="Акции"><div class="wrap"><div class="promo-row" id="promoList"></div></div></section>
+
+<!-- 02 · СТО -->
+<section class="sec" id="sto">
+  <div class="wrap">
+    <span class="kicker rv"><span class="sq"><i></i><i></i><i></i></span>Автосервис и шиномонтаж</span>
+    <h2 class="h2 rv">Запись в СТО<br><em>за минуту</em></h2>
+    <p class="lead rv">Адрес, услуга, свободное окно — занятое время видно сразу. Мастер получит заявку моментально.</p>
+    <div class="sto-grid">
+      <div class="rv">
+        <div class="addr">
+          <article class="ad glass"><div class="im"><img src="img/crop-tire-sign.jpg" alt="Шиномонтаж на 2-м Техническом проезде" loading="lazy"></div>
+            <div><h3>2-й Технический проезд, 2</h3><span class="tg">Шиномонтаж здесь</span><div class="ph"><a href="tel:+79234682005">+7 (923) 468-20-05</a><a href="tel:+79134292000">+7 (913) 429-20-00</a></div></div></article>
+          <article class="ad glass"><div class="im"><img src="img/crop-service-bays.jpg" alt="Боксы автосервиса на Обнорского" loading="lazy"></div>
+            <div><h3>ул. Обнорского, 53</h3><span class="tg">Вибростенд здесь</span><div class="ph"><a href="tel:+73843601502">+7 (3843) 60-15-02</a><a href="tel:+79134292000">+7 (913) 429-20-00</a></div></div></article>
+        </div>
+        <div class="svc glass">
+          <h4>Ремонт легковых всех марок</h4>
+          <dl>
+            <div><dt>Шины и колёса</dt><dd>шиномонтаж, переобувка, балансировка, ремонт прокола <em>Технический</em></dd></div>
+            <div><dt>Диагностика</dt><dd>вибростенд <em>Обнорского</em>, ходовая, двигатель</dd></div>
+            <div><dt>Ходовая, рулевое, тормоза</dt><dd>амортизаторы и стойки, рулевая рейка, тормоза, кардан</dd></div>
+            <div><dt>Масла и жидкости</dt><dd>двигатель, КПП, редуктор, раздатка, антифриз</dd></div>
+            <div><dt>Двигатель и трансмиссия</dt><dd>ремонт и замена двигателя, охлаждение, промывка печки, АКПП и МКПП</dd></div>
+            <div><dt>Электрика и кузов</dt><dd>электрооборудование, сварка, глушитель; запчасти в наличии и под заказ</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <form class="bk glass rv" id="booking" novalidate>
+        <div id="bkFields">
+          <div class="bk-step" data-s="loc"><div class="bk-lbl"><span class="n">1</span>Адрес СТО</div><div class="seg2" id="bkLocs" role="radiogroup" aria-label="Адрес СТО"></div></div>
+          <div class="bk-step" data-s="service"><div class="bk-lbl"><span class="n">2</span>Услуга</div><div class="field"><select id="bkService" aria-label="Услуга"></select></div></div>
+          <div class="bk-step" data-s="when"><div class="bk-lbl"><span class="n">3</span>День и время<small id="bkSlotHint"></small></div><div class="days" id="bkDates"></div><div class="times" id="bkTimes"></div></div>
+          <div class="bk-step" data-s="contact"><div class="bk-lbl"><span class="n">4</span>Контакты</div>
+            <div class="grid2">
+              <div class="field"><input id="bkName" autocomplete="name" placeholder="Имя" aria-label="Имя"></div>
+              <div class="field"><input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон"></div>
+              <div class="field"><input id="bkCar" list="bkCarList" placeholder="Автомобиль (необязательно)" aria-label="Автомобиль"><datalist id="bkCarList"></datalist></div>
+              <div class="field"><input id="bkComment" placeholder="Комментарий (необязательно)" aria-label="Комментарий"></div>
+            </div>
+            <input class="hp" id="bkWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="consent" id="bkConsentWrap"><input type="checkbox" id="bkConsent"><span>Согласен(на) на обработку персональных данных по <a href="privacy.html" target="_blank">политике обработки</a></span></label>
+            <div class="bk-go"><button class="btn btn-p" id="bkSubmit" type="submit"><span class="t"><span>Записаться</span><span aria-hidden="true">Записаться</span></span></button><div class="bk-sum" id="bkSum">Выберите адрес, услугу и время</div></div>
+            <div class="bk-result" id="bkResult" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="bk-done" id="bkDone" role="status" aria-live="polite">
+          <div class="ok"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12.5 10 17.5 19 7"/></svg></div>
+          <h3>Вы записаны</h3><p id="bkDoneText"></p><div class="row" id="bkCal"></div>
+          <div class="row"><button type="button" class="btn-l" id="bkAgain">Новая запись</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Поездка -->
+<section class="sec" id="trip">
+  <div class="wrap">
+    <span class="kicker rv"><span class="sq"><i></i><i></i><i></i></span>Калькулятор поездки</span>
+    <h2 class="h2 rv">Сколько стоит<br><em>дорога?</em></h2>
+    <div class="trip-grid">
+      <div class="panel glass rv">
+        <div class="p-lbl">Куда едем из Новокузнецка</div>
+        <div class="dest" id="dest">
+          <button type="button" data-km="70">Междуреченск<small>~70 км</small></button>
+          <button type="button" data-km="175" class="on">Шерегеш<small>~175 км</small></button>
+          <button type="button" data-km="230">Кемерово<small>~230 км</small></button>
+          <button type="button" data-km="380">Новосибирск<small>~380 км</small></button>
+        </div>
+        <div class="p-lbl">Расстояние в одну сторону</div>
+        <div class="rng"><input type="range" id="km" min="10" max="1500" step="5" value="175" aria-label="Расстояние, км"><label class="num"><input id="kmN" inputmode="decimal" value="175" aria-label="Расстояние, км"><span>км</span></label></div>
+        <label class="tog"><input type="checkbox" id="round" checked>Туда и обратно</label>
+        <div class="p-lbl">Ваш автомобиль</div>
+        <div class="car3"><select class="dsel" id="carBrand" aria-label="Марка"></select><select class="dsel" id="carModel" disabled aria-label="Модель"><option>Модель</option></select><select class="dsel" id="carEngine" disabled aria-label="Двигатель"><option>Двигатель</option></select></div>
+        <div class="carinfo" id="carInfo"></div>
+        <div class="row3">
+          <div><div class="p-lbl">Топливо</div><div class="fseg" id="fuelSeg"><button type="button" data-f="98" style="--c:var(--f98)">98</button><button type="button" data-f="95" class="on" style="--c:var(--f95)">95</button><button type="button" data-f="92" style="--c:var(--f92);--tc:#1b1600">92</button><button type="button" data-f="dt" style="--c:#fff;--tc:#06122a">ДТ</button></div></div>
+          <div><div class="p-lbl">Расход /100 км</div><input type="range" id="cons" min="3" max="25" step=".1" value="9" class="vh" tabindex="-1" aria-hidden="true"><label class="num"><input id="consN" inputmode="decimal" value="9" aria-label="Расход, л на 100 км"><span>л</span></label></div>
+          <div><div class="p-lbl">Бак</div><input type="range" id="tank" min="20" max="150" step="1" value="50" class="vh" tabindex="-1" aria-hidden="true"><label class="num"><input id="tankN" inputmode="decimal" value="50" aria-label="Объём бака, л"><span>л</span></label></div>
+        </div>
+      </div>
+      <div class="panel glass res rv">
+        <div class="res-top"><div class="p-lbl">Поездка обойдётся примерно в</div><div class="res-big" id="resCost">—</div></div>
+        <div class="route" id="route" aria-hidden="true">
+          <div class="road"></div><div class="fill" id="routeFill"></div>
+          <span class="pt a">Новокузнецк</span><span class="pt b" id="routeTo">Шерегеш</span>
+          <div id="routeStops"></div>
+          <div class="car" id="routeCar"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#38b6ff"/><path d="M8 17.5l1.6-4.3a2 2 0 0 1 1.9-1.3h7a2 2 0 0 1 1.9 1.3l1.6 4.3v3h-14z" fill="#021226"/><circle cx="11" cy="20.5" r="1.6" fill="#38b6ff"/><circle cx="19" cy="20.5" r="1.6" fill="#38b6ff"/></svg></div>
+        </div>
+        <div class="res-stats">
+          <div><b id="resL">—</b><span>топлива</span></div><div><b id="resKm">—</b><span>общий путь</span></div>
+          <div><b id="resStops">—</b><span>дозаправок</span></div><div><b id="resPer">—</b><span>за 1 км</span></div>
+        </div>
+        <div class="tank"><div class="bar"><i id="tankBar"></i></div><p id="tankCap"></p></div>
+      </div>
+    </div>
+    <p class="fine rv">Расчёт приблизительный: по средней цене и указанному расходу. Паспортный расход — ориентир; реальный обычно на 10–20% выше, а зимой ещё больше. Точки дозаправки показаны по запасу хода полного бака.</p>
+  </div>
+</section>
+
+<!-- 04 · Станции -->
+<section class="sec" id="stations">
+  <div class="wrap">
+    <div class="st-head">
+      <div><span class="kicker rv"><span class="sq"><i></i><i></i><i></i></span>Наши АЗС</span><h2 class="h2 rv">Станции<br><em>на карте</em></h2></div>
+      <div class="chips rv" id="chips" role="group" aria-label="Фильтр станций"><button type="button" class="on" data-filter="all">Все</button><button type="button" data-filter="98">Есть АИ-98</button><button type="button" data-filter="service">СТО и шиномонтаж</button></div>
+    </div>
+    <div class="st-grid">
+      <div class="st-list rv" id="stList"></div>
+      <div class="map rv" id="map"><div class="map-bar"><span id="mapLabel">Все АЗС «Сибнефтетранс»</span><button type="button" id="mapReset">Показать все</button></div><div class="map-ph">Загружаем Яндекс Карту…</div><iframe id="mapFrame" title="Карта АЗС Сибнефтетранс" loading="lazy" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · О компании -->
+<section class="sec" id="about" style="padding-bottom:0">
+  <div class="wrap ab-grid">
+    <div>
+      <span class="kicker rv"><span class="sq"><i></i><i></i><i></i></span>О компании</span>
+      <p class="ab-text rv">«Сибнефтетранс» — своя сеть заправок для своего города. Синий и белый — <span class="m">цвета сибирского неба и снега</span>, а разноцветную мозаику на навесах видно с дороги издалека.</p>
+      <div class="mosaic-big rv" id="mosaicBig" aria-hidden="true"></div>
+      <div class="facts rv">
+        <div class="glass"><b>Понятные цены</b><span>видны на стеле при въезде</span></div>
+        <div class="glass"><b>Без выходных</b><span>круглосуточно, 365 дней</span></div>
+        <div class="glass"><b>Рядом</b><span>станции в разных районах</span></div>
+        <div class="glass"><b>Всё в одном месте</b><span>топливо, шиномонтаж, сервис</span></div>
+      </div>
+      <div class="corp rv"><h3>Корпоративным клиентам</h3><p>Заправка автопарка по договору, топливо оптом, сотрудничество — подберём условия под ваш бизнес.</p><div class="row"><a href="tel:+73843361302">+7 (3843) 36-13-02</a><a href="mailto:info@sibneftetrans.com">info@sibneftetrans.com</a></div></div>
+    </div>
+    <div id="faq">
+      <span class="kicker rv"><span class="sq"><i></i><i></i><i></i></span>Частые вопросы</span>
+      <div class="faq rv">
+        <details><summary>Работают ли АЗС ночью?<i></i></summary><div class="a"><p>Да, все наши заправки работают круглосуточно, без выходных и праздников. Подробности по каждой станции — в разделе «<a href="#stations">Станции</a>».</p></div></details>
+        <details><summary>Где есть АИ-98?<i></i></summary><div class="a"><p>На АЗС №1 (ул. Обнорского, 53) и АЗС №3 (2-й Технический проезд, 2). Цвета пистолетов совпадают с цветами на сайте: зелёный — АИ-95, жёлтый — АИ-92, чёрный — дизель.</p></div></details>
+        <details><summary>Где сделать шиномонтаж?<i></i></summary><div class="a"><p>Шиномонтаж, балансировка и переобувка — на 2-м Техническом проезде, 2. Ремонт ходовой, двигателя и КПП — там же и на ул. Обнорского, 53, где есть вибростенд.</p></div></details>
+        <details><summary>Как записаться в СТО?<i></i></summary><div class="a"><p><a href="#booking">Онлайн в форме</a> или по телефону: Технический — <a href="tel:+79234682005">+7 (923) 468-20-05</a>, Обнорского — <a href="tel:+73843601502">+7 (3843) 60-15-02</a>, общий — <a href="tel:+79134292000">+7 (913) 429-20-00</a>.</p></div></details>
+        <details><summary>Можно ли оплатить картой?<i></i></summary><div class="a"><p>Да, принимаем карты МИР, Visa и Mastercard, а также наличные.</p></div></details>
+        <details><summary>Заправляете автопарки компаний?<i></i></summary><div class="a"><p>Да: заправка по договору и топливо оптом. Звоните <a href="tel:+73843361302">+7 (3843) 36-13-02</a> или пишите на <a href="mailto:info@sibneftetrans.com">info@sibneftetrans.com</a>.</p></div></details>
+      </div>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="strip-t" id="stripA"></div><div class="strip-t" id="stripB"></div></div>
+  <div class="big" aria-hidden="true">сибнефтетранс</div>
+  <footer>
+    <div class="foot">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 80 60"><use href="#mosaic"/></svg><span class="wm"><b>сиб</b>нефтетранс</span></a><p>Сеть автозаправочных станций в Новокузнецке. Работаем круглосуточно.</p></div>
+      <div><h4>Разделы</h4><nav><a href="#sto">СТО и запись</a><a href="#trip">Калькулятор поездки</a><a href="#stations">Станции на карте</a><a href="#faq">Вопросы</a></nav></div>
+      <div><h4>Связаться</h4><nav><a href="tel:+73843361302">+7 (3843) 36-13-02</a><a href="mailto:info@sibneftetrans.com">info@sibneftetrans.com</a><span>Новокузнецк, Кемеровская область — Кузбасс</span></nav></div>
+    </div>
+    <div class="copy"><span>© Сибнефтетранс. Информация на сайте не является публичной офертой.</span><a href="privacy.html">Политика обработки персональных данных</a></div>
+  </footer>
+</section>
+</main>
+
+<div class="dock glass" id="dock"><a href="tel:+73843361302">Позвонить</a><a class="p" href="#booking">Записаться в СТО</a></div>
+
+<script src="premium-cars.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API = 'api.php';
+const CARS = window.CARS || {};
+
+/* ================= Данные (как на текущем сайте) ================= */
+const PRICES = { "98": 82.50, "95": 69.90, "92": 64.50, "dt": 80.50 };
+const PRICES_DATE = "14.11.2026";
+const STATIONS = [
+  { no:1, address:"ул. Обнорского, 53", area:"Кузнецкий район", phone:"+7 (3843) 36-13-02", fuels:["98","95","92","dt"], h24:true, service:true },
+  { no:2, address:"ул. Пролетарская, 4Б", area:"Новокузнецк", phone:"+7 (3843) 72-36-11", fuels:["95","92","dt"], h24:true, service:false },
+  { no:3, address:"2-й Технический проезд, 2", area:"Кузнецкий район", phone:"+7 (3843) 36-02-96", fuels:["98","95","92","dt"], h24:true, service:true },
+  { no:4, address:"ул. Зорге, 11", area:"Новокузнецк", phone:"", fuels:["95","92","dt"], h24:true, service:false },
+  { no:5, address:"ул. Слесарная, 11", area:"Новокузнецк", phone:"", fuels:[], h24:true, service:false },
+  { no:6, address:"Ильинское шоссе, 2", area:"Новокузнецк", phone:"", fuels:[], h24:true, service:false },
+  { no:7, address:"Ильинское шоссе, 39", area:"Новокузнецк", phone:"", fuels:[], h24:false, hours:"часы уточняются", service:false },
+];
+const BOOKING_PHONE = "+7 (923) 468-20-05";
+const LOCS_FALLBACK = [
+  { id:"tech", name:"СТО на 2-м Техническом", address:"2-й Технический проезд, 2", phone:"+7 (923) 468-20-05", phones:["+7 (923) 468-20-05","+7 (913) 429-20-00"] },
+  { id:"obn", name:"Автосервис на Обнорского", address:"ул. Обнорского, 53", phone:"+7 (3843) 60-15-02", phones:["+7 (3843) 60-15-02","+7 (913) 429-20-00"] },
+];
+const BOOKING_SERVICES = [
+  ["Шины и колёса", ["Шиномонтаж","Сезонная переобувка","Балансировка колёс","Ремонт прокола"].map(name => ({ name, only:"tech" }))],
+  ["Диагностика", [{ name:"Диагностика подвески на вибростенде", only:"obn" }, "Диагностика ходовой", "Диагностика двигателя"]],
+  ["Ходовая, рулевое, тормоза", ["Ремонт ходовой части","Замена амортизаторов и стоек","Ремонт рулевого управления","Ремонт рулевой рейки","Ремонт тормозной системы","Ремонт кардана"]],
+  ["Масла и жидкости", ["Замена масла в двигателе","Замена масла в КПП","Замена масла в редукторе","Замена масла в раздаточной коробке","Замена антифриза","Замена технических жидкостей"]],
+  ["Двигатель и трансмиссия", ["Ремонт двигателя","Замена двигателя","Ремонт системы охлаждения","Промывка печки","Замена АКПП / МКПП","Ремонт МКПП"]],
+  ["Другое", ["Ремонт электрооборудования","Сварочные работы","Ремонт глушителя","Подбор автозапчастей","Другое"]]
+];
+const STRIP = ["crop-pylon","crop-pump-night","winter-front","crop-tire-sign","crop-refuel","crop-mosaic-winter","crop-logo2-night","crop-pump-winter","crop-canopy-winter","crop-kassa","crop-service-bays","night-pylon"];
+const MAP_ALL = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent("Сибнефтетранс АЗС")}&ll=${encodeURIComponent("87.136,53.770")}&z=11`;
+const FUEL = { "98":"АИ-98", "95":"АИ-95", "92":"АИ-92", "dt":"ДТ" };
+
+/* ================= Прелоадер (короткий: максимум 1.3 с) ================= */
+(function pre(){
+  const el = $('pre'), n = $('preN'); let p = 0, ready = false;
+  const img = $('heroImg'); const done = () => ready = true;
+  if (img.complete) done(); else { img.onload = done; img.onerror = done; }
+  document.fonts && document.fonts.ready.then(() => {});
+  const t0 = performance.now();
+  const tick = now => {
+    const goal = ready ? 100 : Math.min(90, (now - t0) / 9);
+    p += (goal - p) * (RM ? 1 : .18); n.textContent = Math.round(p) + '%';
+    if ((ready && p > 99.4) || now - t0 > 2500 || RM){ n.textContent = '100%'; finish(); return; }
+    requestAnimationFrame(tick);
+  };
+  let finished = false;
+  setTimeout(() => { if (!finished){ n.textContent = '100%'; finish(); } }, 3000); // страховка, если вкладка в фоне и rAF не идёт
+  function finish(){
+    if (finished) return; finished = true;
+    document.documentElement.classList.remove('loading');
+    el.classList.add('out'); setTimeout(() => el.remove(), 1100);
+    intro();
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ================= Плавная прокрутка и навигация ================= */
+let lenis = null;
+if (!RM && window.Lenis){
+  lenis = new Lenis({ duration: 1.1, smoothWheel: true, touchMultiplier: 1.6, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+}
+const nav = $('nav');
+const goTo = (el, opt = {}) => lenis ? lenis.scrollTo(el, Object.assign({ offset: -76, duration: 1.4 }, opt)) : el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id === '#') return;
+  e.preventDefault(); nav.classList.remove('open'); $('burger').setAttribute('aria-expanded', false);
+  if (id === '#top') return lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0, behavior: 'smooth' });
+  const el = document.querySelector(id); if (el) goTo(el);
+}));
+$('burger').addEventListener('click', () => { const o = nav.classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); });
+
+const chapIds = ['top','sto','trip','stations','about'];
+const chapLinks = Object.fromEntries($$('#chap a').map(a => [a.dataset.s, a]));
+const menuLinks = Object.fromEntries($$('#menu a:not(.cta)').map(a => [a.getAttribute('href').slice(1), a]));
+function onScroll(){
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  $('pct').textContent = Math.round(Math.min(1, y / Math.max(1, H)) * 100) + '%';
+  let act = 'top';
+  for (const id of chapIds){
+    const s = $(id), r = s.getBoundingClientRect();
+    const prog = Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height));
+    chapLinks[id].querySelector('i').style.transform = `scaleX(${prog})`;
+    if (r.top < innerHeight * .5) act = id;
+  }
+  for (const k in chapLinks) chapLinks[k].classList.toggle('on', k === act);
+  for (const k in menuLinks) menuLinks[k].classList.toggle('on', k === act);
+  $('chap').classList.toggle('show', y > innerHeight * .5);
+  const bk = $('booking').getBoundingClientRect();
+  $('dock').classList.toggle('show', y > innerHeight * .6 && !(bk.top < innerHeight && bk.bottom > 0));
+  // лёгкий параллакс фото на первом экране
+  if (!RM && y < innerHeight * 1.2) $('heroImg').style.transform = `translateY(${y * .22}px) scale(${1.06 + y / innerHeight * .06})`;
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+/* ================= Появление первого экрана ================= */
+function intro(){
+  onScroll();
+  if (RM) return;
+  $('heroImg').animate([{ transform: 'scale(1.18)', filter: 'brightness(.4)' }, { transform: 'scale(1.06)', filter: 'brightness(1)' }], { duration: 1800, easing: 'cubic-bezier(.25,1,.5,1)', fill: 'backwards' });
+  $$('.hero h1 .ln > span').forEach((s, i) => s.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1200, delay: 250 + i * 110, easing: 'cubic-bezier(.25,1,.5,1)', fill: 'backwards' }));
+  $$('.rv0').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 450 + i * 90, easing: 'cubic-bezier(.25,1,.5,1)', fill: 'backwards' }));
+  setTimeout(() => renderPrices(), RM ? 0 : 700);
+}
+
+/* ================= Цены: табло с прокруткой цифр ================= */
+let priceDate = PRICES_DATE;
+function odo(el, value){
+  if (value == null || isNaN(value)) { el.textContent = '—'; el.dataset.ready = ''; return; }
+  const str = value.toFixed(2).replace('.', ',');
+  if (!el.dataset.ready || el.dataset.len != str.length){
+    el.innerHTML = '<span class="odo">' + [...str].map(ch => /\d/.test(ch) ? `<span class="d"><span class="col">${Array.from({ length: 10 }, (_, i) => `<span>${i}</span>`).join('')}</span></span>` : `<span>${ch}</span>`).join('') + '</span><small>₽</small>';
+    el.dataset.ready = 1; el.dataset.len = str.length;
+  }
+  const cols = el.querySelectorAll('.col'); let k = 0;
+  [...str].forEach(ch => { if (/\d/.test(ch)){ const c = cols[k++]; requestAnimationFrame(() => { c.style.transitionDelay = (k * 80) + 'ms'; c.style.transform = `translateY(-${+ch * 10}%)`; }); } });
+}
+function renderPrices(){ $('priceDate').textContent = 'на ' + priceDate; $$('[data-price]').forEach(el => odo(el, PRICES[el.dataset.price])); renderTicker(); }
+function renderTicker(){
+  const col = { "98": 'var(--f98)', "95": 'var(--f95)', "92": 'var(--f92)', "dt": '#fff' };
+  const one = ['98', '95', '92', 'dt'].map(k => `<span><i style="background:${col[k]}"></i>${FUEL[k]} · ${PRICES[k] ? PRICES[k].toFixed(2).replace('.', ',') + ' ₽' : '—'}</span>`).join('') + '<span>24/7 · 7 станций</span><span>СТО · шиномонтаж · вибростенд</span>';
+  $('tkA').innerHTML = one + one; $('tkB').innerHTML = one + one;
+}
+renderTicker();
+fetch(API + '?action=prices', { cache: 'no-store' }).then(r => r.json()).then(j => {
+  if (!j || !j.ok || !j.prices) return;
+  Object.keys(PRICES).forEach(k => { if (k in j.prices) PRICES[k] = j.prices[k] === null ? null : Number(j.prices[k]); });
+  priceDate = j.date || PRICES_DATE; renderPrices(); window.__recalc && window.__recalc();
+}).catch(() => {});
+
+/* ================= Погода и совет про зимнее ДТ ================= */
+(async () => { try {
+  const r = await fetch(API + '?action=weather'); const w = await r.json(); if (!w || !w.ok) return;
+  const deg = t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(Math.round(t)) + '°';
+  const coldest = Math.min(w.now.temp, ...(w.days || []).slice(0, 3).map(d => d.min));
+  $('wx').innerHTML = `<b>${deg(w.now.temp)}</b><span>Новокузнецк сейчас, ощущается как ${deg(w.now.feels)}.${coldest <= -5 ? ` <span class="tip">Мороз до ${deg(coldest)} — для дизеля берите зимнее ДТ.</span>` : ''}</span>`;
+  $('wx').classList.add('show');
+} catch (_) {} })();
+
+/* ================= Акции ================= */
+fetch(API + '?action=promos').then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !j.ok || !j.promos || !j.promos.length) return;
+  $('promoList').innerHTML = j.promos.map(p => `<article class="promo glass"><div class="im">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</div><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.until ? `<div class="until">Действует до ${esc(p.until)}</div>` : ''}</div></article>`).join('');
+  $('promos').hidden = false;
+}).catch(() => {});
+
+/* ================= Запись в СТО ================= */
+(function booking(){
+  const form = $('booking'); const st = { loc: '', date: '', time: '' };
+  let LOCS = LOCS_FALLBACK.slice(), apiOk = false, slotMin = 60;
+  const wd = ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"], mon = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+  const monFull = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const pd = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); };
+  const curLoc = () => LOCS.find(l => l.id === st.loc);
+  const phone = () => (curLoc() && curLoc().phone) || BOOKING_PHONE;
+  const phoneLink = () => `<a href="tel:${phone().replace(/[^\d+]/g, '')}">${phone()}</a>`;
+  const step = n => form.querySelector(`.bk-step[data-s="${n}"]`);
+  const datesEl = $('bkDates'), timesEl = $('bkTimes');
+  function renderLocs(){ $('bkLocs').innerHTML = LOCS.map(l => `<button type="button" class="opt${l.id === st.loc ? ' on' : ''}" role="radio" aria-checked="${l.id === st.loc}" data-loc="${esc(l.id)}"><b>${esc(l.address)}</b><span>${esc(l.name)}</span></button>`).join(''); }
+  function renderServices(){
+    const sel = $('bkService'), prev = sel.value, onlyAddr = id => (LOCS.find(l => l.id === id) || {}).address || '';
+    sel.innerHTML = '<option value="">Выберите услугу</option>' + BOOKING_SERVICES.map(([g, items]) => {
+      const o = items.map(x => { const s = typeof x === 'string' ? { name: x } : x; if (s.only && st.loc && s.only !== st.loc) return '';
+        return `<option value="${esc(s.name)}">${esc(s.name)}${s.only && !st.loc && onlyAddr(s.only) ? ' — только ' + esc(onlyAddr(s.only)) : ''}</option>`; }).join('');
+      return o ? `<optgroup label="${esc(g)}">${o}</optgroup>` : ''; }).join('');
+    sel.value = [...sel.options].some(o => o.value === prev) ? prev : '';
+  }
+  const offline = () => { apiOk = false; datesEl.innerHTML = `<div class="note">Онлайн-расписание работает, когда сайт открыт с сервера. Сейчас запишем по телефону ${phoneLink()}.</div>`; timesEl.innerHTML = ''; };
+  async function loadDays(){
+    if (!st.loc){ datesEl.innerHTML = '<div class="note">Сначала выберите адрес СТО</div>'; timesEl.innerHTML = ''; upd(); return; }
+    datesEl.innerHTML = '<div class="note">Загружаем расписание…</div>'; timesEl.innerHTML = '';
+    try {
+      const r = await fetch(API + '?action=days&loc=' + encodeURIComponent(st.loc), { cache: 'no-store' }); const j = await r.json(); if (!j.ok) throw 0;
+      apiOk = true; slotMin = j.slot_minutes || 60; $('bkSlotHint').textContent = `окно — ${slotMin} мин`;
+      if (j.locations && j.locations.length){ LOCS = j.locations; renderLocs(); renderServices(); }
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      datesEl.innerHTML = j.days.map(d => { const dt = pd(d.date), i = Math.round((dt - today) / 864e5);
+        const top = i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : wd[dt.getDay()] + ', ' + dt.getDate();
+        const sub = !d.open ? 'выходной' : d.free ? `${d.free} ${plural(d.free, 'окно', 'окна', 'окон')}` : 'нет мест';
+        return `<button type="button" data-d="${d.date}" ${d.free ? '' : 'disabled'}>${top}<small>${i <= 1 ? dt.getDate() + ' ' + mon[dt.getMonth()] + ' · ' : ''}${sub}</small></button>`; }).join('');
+      if (st.date){ const b = datesEl.querySelector(`[data-d="${st.date}"]`); if (b && !b.disabled){ b.classList.add('on'); loadSlots(); } else { st.date = ''; st.time = ''; } }
+      else { const f = datesEl.querySelector('button:not(:disabled)'); if (f) f.click(); }
+    } catch (_) { offline(); }
+    upd();
+  }
+  async function loadSlots(){
+    timesEl.innerHTML = '<div class="note">Загружаем свободное время…</div>';
+    try {
+      const r = await fetch(`${API}?action=slots&date=${st.date}&loc=${encodeURIComponent(st.loc)}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) throw 0;
+      if (!j.slots.some(x => x.free)){ timesEl.innerHTML = '<div class="note">На этот день мест нет — выберите другой.</div>'; st.time = ''; upd(); return; }
+      if (!j.slots.some(x => x.free && x.time === st.time)) st.time = '';
+      timesEl.innerHTML = j.slots.map(x => `<button type="button" data-t="${x.time}" ${x.free ? '' : 'disabled'} class="${x.time === st.time ? 'on' : ''}">${x.time}</button>`).join('');
+    } catch (_) { timesEl.innerHTML = `<div class="note">Не удалось загрузить время. Обновите страницу или позвоните ${phoneLink()}.</div>`; }
+    upd();
+  }
+  function upd(){
+    const L = curLoc(), svc = $('bkService').value;
+    step('loc').classList.toggle('ok', !!st.loc); step('service').classList.toggle('ok', !!svc); step('when').classList.toggle('ok', !!(st.date && st.time));
+    step('contact').classList.toggle('ok', $('bkName').value.trim().length > 1 && $('bkPhone').value.replace(/\D/g, '').length === 11);
+    if (st.date && st.time){ const d = pd(st.date); $('bkSum').innerHTML = `<b>${d.getDate()} ${monFull[d.getMonth()]}, ${st.time}</b><br>${L ? esc(L.address) : ''}${svc ? ' · ' + esc(svc) : ''}`; }
+    else $('bkSum').textContent = 'Выберите адрес, услугу и время';
+  }
+  $('bkLocs').addEventListener('click', e => { const b = e.target.closest('[data-loc]'); if (!b || b.dataset.loc === st.loc) return;
+    st.loc = b.dataset.loc; st.date = st.time = ''; renderLocs(); renderServices(); step('loc').classList.remove('err'); loadDays(); });
+  datesEl.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
+    st.date = b.dataset.d; st.time = ''; datesEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); step('when').classList.remove('err'); loadSlots(); });
+  timesEl.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b || b.disabled) return;
+    st.time = b.dataset.t; timesEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); step('when').classList.remove('err'); upd(); });
+  $('bkService').addEventListener('change', () => { step('service').classList.remove('err'); upd(); });
+  $('bkName').addEventListener('input', () => { $('bkName').parentElement.classList.remove('err'); upd(); });
+  $('bkConsent').addEventListener('change', () => $('bkConsentWrap').classList.remove('err'));
+  $('bkCarList').innerHTML = Object.entries(CARS).flatMap(([b, m]) => Object.keys(m).map(x => `<option value="${esc(b + ' ' + x)}">`)).join('');
+  const ph = $('bkPhone'); let prevBody = '';
+  ph.addEventListener('input', () => {
+    const raw = ph.value.replace(/\D/g, ''); if (!raw){ ph.value = ''; prevBody = ''; upd(); return; }
+    const hasP = ph.value.includes('+7'); let body = hasP ? ph.value.replace('+7', '').replace(/\D/g, '') : raw;
+    if (!hasP && body.length > 10 && (body[0] === '7' || body[0] === '8')) body = body.slice(1);
+    if (prevBody === '' && body[0] === '8') body = body.slice(1);
+    if (body.length === 11 && (body[0] === '7' || body[0] === '8')) body = body.slice(1);
+    body = body.slice(0, 10); prevBody = body; const d = '7' + body; let r = '+7';
+    if (d.length > 1) r += ' (' + d.slice(1, 4); if (d.length >= 4) r += ')'; if (d.length > 4) r += ' ' + d.slice(4, 7);
+    if (d.length > 7) r += '-' + d.slice(7, 9); if (d.length > 9) r += '-' + d.slice(9, 11);
+    ph.value = r; ph.parentElement.classList.remove('err'); upd();
+  });
+  ph.addEventListener('focus', () => { if (!ph.value){ ph.value = '+7 '; prevBody = ''; } });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const res = $('bkResult'); res.className = 'bk-result'; res.textContent = '';
+    const data = { name: $('bkName').value.trim(), phone: ph.value.trim(), service: $('bkService').value, car: $('bkCar').value.trim(), location: st.loc, date: st.date, time: st.time, comment: $('bkComment').value.trim(), consent: $('bkConsent').checked, website: $('bkWebsite').value };
+    const bad = [];
+    if (!data.location){ step('loc').classList.add('err'); bad.push(step('loc')); }
+    if (!data.service){ step('service').classList.add('err'); bad.push(step('service')); }
+    if (apiOk && (!data.date || !data.time)){ step('when').classList.add('err'); bad.push(step('when')); }
+    if (data.name.length < 2){ $('bkName').parentElement.classList.add('err'); bad.push(step('contact')); }
+    if (data.phone.replace(/\D/g, '').length !== 11){ ph.parentElement.classList.add('err'); bad.push(step('contact')); }
+    if (!data.consent){ $('bkConsentWrap').classList.add('err'); bad.push(step('contact')); }
+    if (bad.length){ goTo(bad[0], { offset: -120 }); return; }
+    if (!apiOk){ res.className = 'bk-result fail'; res.innerHTML = `Онлайн-запись сейчас недоступна. Позвоните: ${phoneLink()}`; return; }
+    const btn = $('bkSubmit'); btn.disabled = true; btn.querySelector('.t span').textContent = 'Записываем…';
+    try {
+      const r = await fetch(API + '?action=book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (j.taken){ st.time = ''; loadSlots(); step('when').classList.add('err'); }
+      if (!r.ok || !j.ok) throw new Error(j.error || '');
+      const d = pd(data.date), addr = curLoc() ? curLoc().address : '';
+      $('bkDoneText').textContent = `${data.name}, ждём вас ${d.getDate()} ${monFull[d.getMonth()]} (${wd[d.getDay()].toLowerCase()}) в ${data.time} по адресу ${addr}. Номер заявки — ${j.id}. Администратор может перезвонить на ${data.phone}.`;
+      const utc = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      const s0 = new Date(`${data.date}T${data.time}:00+07:00`), t0 = utc(s0), t1 = utc(new Date(s0.getTime() + slotMin * 60000));
+      const title = `СТО «Сибнефтетранс»: ${data.service}`, where = 'Новокузнецк, ' + addr, descr = `Заявка №${j.id}. Телефон СТО: ${phone()}`;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sibneftetrans//STO//RU','BEGIN:VEVENT',`UID:sto-${j.id}@sibneftetrans`,`DTSTAMP:${utc(new Date())}`,`DTSTART:${t0}`,`DTEND:${t1}`,`SUMMARY:${title}`,`LOCATION:${where.replace(/,/g, '\\,')}`,`DESCRIPTION:${descr}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Запись в СТО','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const icsUrl = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${t0}/${t1}&location=${encodeURIComponent(where)}&details=${encodeURIComponent(descr)}`;
+      $('bkCal').innerHTML = `<a class="btn-l" href="${icsUrl}" download="zapis-sto.ics">В календарь телефона</a><a class="btn-l" href="${gUrl}" target="_blank" rel="noopener">Google Календарь</a>`;
+      $('bkFields').style.display = 'none'; $('bkDone').classList.add('show'); goTo(form, { offset: -100 });
+    } catch (err) {
+      res.className = 'bk-result fail';
+      res.innerHTML = `${err.message && err.message.length < 160 ? esc(err.message) : 'Не удалось отправить заявку.'} ${/заняли/.test(err.message) ? '' : 'Телефон для записи: ' + phoneLink()}`;
+    } finally { btn.disabled = false; btn.querySelector('.t span').textContent = 'Записаться'; }
+  });
+  $('bkAgain').addEventListener('click', () => { form.reset(); st.date = st.time = ''; $('bkDone').classList.remove('show'); $('bkFields').style.display = ''; loadDays(); upd(); });
+  renderLocs(); renderServices(); loadDays();
+  fetch(API + '?action=days', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.ok){ apiOk = true; if (j.locations && j.locations.length){ LOCS = j.locations; renderLocs(); renderServices(); } } }).catch(() => {});
+})();
+
+/* ================= Калькулятор поездки + маршрут ================= */
+(function trip(){
+  const round = $('round'); let fuel = '95', dest = 'Шерегеш';
+  const fmt = (n, d = 0) => n.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const F = { km: { range: $('km'), input: $('kmN'), min: 1, max: 10000 }, cons: { range: $('cons'), input: $('consN'), min: 1, max: 60 }, tank: { range: $('tank'), input: $('tankN'), min: 5, max: 1000 } };
+  const val = { km: 175, cons: 9, tank: 50 };
+  const parse = v => parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  const show = n => fmt(n, n % 1 ? 1 : 0).replace(/\s/g, '');
+  const fill = () => { const r = F.km.range; r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); };
+  function setVal(key, n, from){
+    const f = F[key]; val[key] = n;
+    if (from !== 'range') f.range.value = Math.min(+f.range.max, Math.max(+f.range.min, n));
+    if (from !== 'input') f.input.value = show(n);
+    f.input.parentElement.classList.remove('bad');
+    if (key === 'km'){ let found = null; $$('#dest button').forEach(x => { const on = +x.dataset.km === n; x.classList.toggle('on', on); if (on) found = x.firstChild.textContent.trim(); }); dest = found || `${fmt(n)} км`; fill(); }
+    calc();
+  }
+  Object.entries(F).forEach(([key, f]) => {
+    f.range.addEventListener('input', () => setVal(key, +f.range.value, 'range'));
+    f.input.addEventListener('input', () => { const n = parse(f.input.value); if (isNaN(n) || n < f.min || n > f.max){ f.input.parentElement.classList.add('bad'); return; } setVal(key, n, 'input'); });
+    f.input.addEventListener('blur', () => { f.input.value = show(val[key]); f.input.parentElement.classList.remove('bad'); });
+    f.input.addEventListener('keydown', e => { if (e.key === 'Enter') f.input.blur(); });
+    f.input.addEventListener('focus', () => f.input.select());
+  });
+  let shown = 0, raf = 0;
+  function tween(to){ cancelAnimationFrame(raf); const out = v => `${fmt(Math.round(v))}<small>₽</small>`;
+    if (RM){ shown = to; $('resCost').innerHTML = out(to); return; }
+    const from = shown, t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3); shown = from + (to - from) * e; $('resCost').innerHTML = out(shown); if (p < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
+  // маршрут: точки дозаправки ставим по запасу хода полного бака
+  function drawRoute(dist, liters){
+    const rangeKm = val.tank / val.cons * 100, stops = [];
+    for (let k = rangeKm * .92; k < dist - 5; k += rangeKm * .92) stops.push(k);
+    $('routeTo').textContent = round.checked ? `${dest} и обратно` : dest;
+    $('routeStops').innerHTML = stops.slice(0, 8).map((k, i) => `<div class="stop" style="left:${(k / dist * 100).toFixed(2)}%"><span>${fmt(Math.round(k))} км</span></div>`).join('');
+    requestAnimationFrame(() => $$('#routeStops .stop').forEach((s, i) => setTimeout(() => s.classList.add('in'), RM ? 0 : 120 + i * 90)));
+    const car = $('routeCar'); car.style.transition = 'none'; car.style.left = '0%'; void car.offsetWidth; car.style.transition = ''; car.style.left = '100%';
+    $('routeFill').style.width = Math.min(100, rangeKm / dist * 100) + '%';
+  }
+  function calc(){
+    const dist = val.km * (round.checked ? 2 : 1), c = val.cons, t = val.tank;
+    const liters = dist * c / 100, price = PRICES[fuel] || 0;
+    if (price) tween(liters * price); else $('resCost').textContent = '—';
+    $('resL').textContent = fmt(liters, 1) + ' л'; $('resKm').textContent = fmt(dist) + ' км';
+    $('resStops').textContent = fmt(Math.max(0, Math.ceil(liters / t) - 1));
+    $('resPer').textContent = price ? fmt(c * price / 100, 1) + ' ₽' : '—';
+    const pct = liters / t * 100; $('tankBar').style.width = Math.min(100, pct) + '%';
+    $('tankCap').textContent = pct <= 100 ? `Хватит ${fmt(Math.max(1, Math.round(pct)))}% полного бака — без дозаправок` : `Это ${fmt(liters / t, 1)} полных бака — заправьтесь на «Сибнефтетрансе» перед выездом`;
+    drawRoute(dist, liters);
+  }
+  window.__recalc = calc;
+  $$('#dest button').forEach(b => b.addEventListener('click', () => setVal('km', +b.dataset.km)));
+  function setFuel(f){ fuel = f; $$('#fuelSeg button').forEach(x => x.classList.toggle('on', x.dataset.f === f)); calc(); }
+  $$('#fuelSeg button').forEach(b => b.addEventListener('click', () => setFuel(b.dataset.f)));
+  const brand = $('carBrand'), model = $('carModel'), engine = $('carEngine'), info = $('carInfo');
+  const opts = (el, ph, items) => { el.innerHTML = `<option value="">${ph}</option>` + items.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join(''); };
+  brand.innerHTML = '<option value="">Марка</option>' + Object.keys(CARS).map(b => `<option>${esc(b)}</option>`).join('') + '<option value="__manual">Другая — ввести вручную</option>';
+  const clearCar = () => info.classList.remove('show');
+  brand.addEventListener('change', () => { clearCar(); opts(engine, 'Двигатель', []); engine.disabled = true;
+    if (!brand.value || brand.value === '__manual'){ opts(model, 'Модель', []); model.disabled = true; if (brand.value === '__manual'){ info.textContent = 'Впишите расход и объём бака вручную ниже.'; info.classList.add('show'); $('consN').focus(); } return; }
+    opts(model, 'Модель', Object.keys(CARS[brand.value])); model.disabled = false; });
+  model.addEventListener('change', () => { clearCar(); if (model.value === ''){ opts(engine, 'Двигатель', []); engine.disabled = true; return; }
+    const list = CARS[brand.value][Object.keys(CARS[brand.value])[model.value]]; opts(engine, 'Двигатель', list.map(e => e[0])); engine.disabled = false;
+    if (list.length === 1){ engine.value = '0'; applyCar(); } });
+  engine.addEventListener('change', applyCar);
+  function applyCar(){ if (engine.value === ''){ clearCar(); return; }
+    const mName = Object.keys(CARS[brand.value])[model.value]; const [eng, c, t, f] = CARS[brand.value][mName][engine.value];
+    setVal('cons', c); setVal('tank', t); setFuel(f);
+    info.innerHTML = `${esc(brand.value + ' ' + mName + ' ' + eng)}: ~${show(c)} л/100 км, бак ${t} л, ${FUEL[f]}. Значения можно поправить.<button type="button" id="carReset">Сбросить</button>`;
+    info.classList.add('show'); $('carReset').addEventListener('click', () => { brand.value = ''; brand.dispatchEvent(new Event('change')); }); }
+  round.addEventListener('input', calc);
+  fill();
+  // первый расчёт — когда калькулятор показался, чтобы маршрут проехал на глазах
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ calc(); o.disconnect(); } }, { threshold: .3 }).observe($('route'));
+})();
+
+/* ================= Станции и карта ================= */
+(function stations(){
+  $('stList').innerHTML = STATIONS.map(s => { const q = encodeURIComponent('Новокузнецк, ' + s.address), tel = s.phone.replace(/[^\d+]/g, '');
+    return `<article class="st" data-no="${s.no}" data-98="${s.fuels.includes('98')}" data-service="${s.service}" tabindex="0" aria-label="АЗС №${s.no}, ${esc(s.address)}">
+      <span class="no">${s.no}</span>
+      <div><h3>${esc(s.address)}</h3><div class="meta">${s.fuels.length ? s.fuels.map(f => `<span class="tg2 f${f}">${FUEL[f]}</span>`).join('') : '<span class="tg2">топливо уточняется</span>'}<span class="tg2 h">${s.h24 ? '24/7' : esc(s.hours || '')}</span>${s.service ? '<span class="tg2 h">СТО</span>' : ''}</div></div>
+      <div class="act">${s.phone ? `<a class="tel" href="tel:${tel}">${esc(s.phone)}</a>` : ''}<a href="https://yandex.ru/maps/?text=${q}" target="_blank" rel="noopener">Маршрут →</a></div></article>`; }).join('');
+  const frame = $('mapFrame'), label = $('mapLabel'), reset = $('mapReset'); let loaded = false;
+  const show = no => { $$('.st').forEach(el => el.classList.toggle('on', el.dataset.no == no));
+    if (!no){ frame.src = MAP_ALL; label.textContent = 'Все АЗС «Сибнефтетранс»'; reset.classList.remove('show'); return; }
+    const s = STATIONS.find(x => x.no == no); frame.src = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent('Новокузнецк, ' + s.address)}&z=16`;
+    label.textContent = `АЗС №${s.no} · ${s.address}`; reset.classList.add('show'); if (innerWidth < 992) goTo($('map'), { offset: -90 }); };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !loaded){ loaded = true; frame.src = MAP_ALL; o.disconnect(); } }, { rootMargin: '300px' }).observe($('map'));
+  $('stList').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.st'); if (c) show(c.dataset.no); });
+  $('stList').addEventListener('keydown', e => { if (e.key === 'Enter'){ const c = e.target.closest('.st'); if (c) show(c.dataset.no); } });
+  reset.addEventListener('click', () => show(null));
+  $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    $$('#chips button').forEach(x => x.classList.toggle('on', x === b)); const f = b.dataset.filter;
+    $$('.st').forEach(s => s.classList.toggle('hidden', f !== 'all' && s.dataset[f] !== 'true')); });
+})();
+
+/* ================= Мозаика «собирается», лента фото, вопросы, появление ================= */
+(function mosaic(){
+  const box = $('mosaicBig'), cols = ['#29a9e1','#3aaa35','#f5d300','#f39200','#e30613','#8fd0f3','#2f5cf0'];
+  box.innerHTML = Array.from({ length: 32 }, () => '<i></i>').join('');
+  const cells = [...box.children]; let s = 5; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  // как на логотипе: диагональ снизу-слева вверх-вправо
+  const lit = cells.map((c, i) => { const x = i % 8, y = Math.floor(i / 8); return { c, on: (x + (3 - y) * 1.6) < 7.5 && rnd() > .18, d: (x + (3 - y)) * 70 }; });
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+    lit.forEach(l => { if (l.on) setTimeout(() => { l.c.style.background = cols[Math.floor(rnd() * cols.length)]; }, RM ? 0 : l.d); }); }, { threshold: .5 }).observe(box);
+})();
+const stripHtml = STRIP.map(n => `<img src="img/${n}.jpg" alt="" loading="lazy">`).join('');
+$('stripA').innerHTML = stripHtml; $('stripB').innerHTML = stripHtml;
+$$('.faq details').forEach(d => d.querySelector('summary').addEventListener('click', e => {
+  e.preventDefault(); const a = d.querySelector('.a'), open = d.open;
+  const close = x => { const aa = x.querySelector('.a'); if (RM){ x.open = false; return; } aa.animate([{ height: aa.scrollHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: 'cubic-bezier(.76,0,.24,1)' }).onfinish = () => x.open = false; };
+  $$('.faq details[open]').forEach(o => { if (o !== d) close(o); });
+  if (open) close(d); else { d.open = true; if (!RM) a.animate([{ height: '0px', opacity: 0 }, { height: a.scrollHeight + 'px', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.25,1,.5,1)' }); }
+}));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = ((i % 4) * 70) + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
