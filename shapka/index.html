@@ -283,6 +283,20 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;overflow:hidden}
   <a href="#book" class="btn sm magnetic"><span>Забронировать</span></a>
 </nav>
 
+<section class="around">
+  <div class="sticky">
+    <div class="layer l1" data-depth="1.2"><img src="img/slope.jpg" alt="Вид с вершины горы на облака"></div>
+    <div class="layer l2" data-depth="0.7"><img src="img/forest.jpg" alt="Заснеженные ели в лесу"></div>
+    <div class="layer l3" data-depth="1.6"><img src="img/lift.jpg" alt="Ребёнок в гондоле подъёмника"></div>
+    <div class="layer l4" data-depth="0.9"><img src="img/terrace.jpg" alt="Терраса домика, лыжи и термос"></div>
+    <div class="center">
+      <div class="eyebrow" style="justify-content:center">Вокруг</div>
+      <h2 class="display" style="margin-top:20px">Горы делают счастливее</h2>
+      <p>А комфортное размещение — тоже. Утром на склон, вечером — в тёплый дом в лесу.</p>
+    </div>
+  </div>
+</section>
+
 <header class="hero" id="top">
   <svg class="garland" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="wire" id="wire" d="M0 18 Q 180 95 360 30 T 720 30 T 1080 30 T 1440 22"/>
@@ -403,19 +417,6 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;overflow:hidden}
   </div>
 </section>
 
-<section class="around">
-  <div class="sticky">
-    <div class="layer l1" data-depth="1.2"><img src="img/slope.jpg" alt="Вид с вершины горы на облака"></div>
-    <div class="layer l2" data-depth="0.7"><img src="img/forest.jpg" alt="Заснеженные ели в лесу"></div>
-    <div class="layer l3" data-depth="1.6"><img src="img/lift.jpg" alt="Ребёнок в гондоле подъёмника"></div>
-    <div class="layer l4" data-depth="0.9"><img src="img/terrace.jpg" alt="Терраса домика, лыжи и термос"></div>
-    <div class="center">
-      <div class="eyebrow" style="justify-content:center">Вокруг</div>
-      <h2 class="display" style="margin-top:20px">Горы делают счастливее</h2>
-      <p>А комфортное размещение — тоже. Утром на склон, вечером — в тёплый дом в лесу.</p>
-    </div>
-  </div>
-</section>
 
 <section class="story" id="story">
   <div class="wrap grid">
@@ -549,7 +550,7 @@ document.querySelectorAll('#heroTitle .ln').forEach(ln=>{
   const L=document.getElementById('loader'),pct=L.querySelector('.pct');
   if(/[?&]shot/.test(location.search)){ /* static mode for preview screenshots */
     L.remove();document.body.classList.remove('lock');
-    setTimeout(()=>{gsap.set('#heroTitle .ch',{y:0});gsap.set('.hero .reveal-up',{opacity:1,y:0});gsap.set('#wire',{strokeDashoffset:0})},0);
+    setTimeout(()=>{gsap.set('#heroTitle .ch',{y:0});gsap.set('.hero .reveal-up',{opacity:1,y:0});gsap.set('#wire',{strokeDashoffset:0});scrollTo(0,document.querySelector('.hero').offsetTop)},0);
     return;
   }
   const paths=L.querySelectorAll('.draw');
@@ -563,14 +564,26 @@ document.querySelectorAll('#heroTitle .ln').forEach(ln=>{
     .to(counter,{v:100,duration:1.6,ease:'power1.inOut',onUpdate:()=>pct.textContent=Math.round(counter.v)+'%'},0);
   const ready=new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r)});
   Promise.all([ready,new Promise(r=>tl.eventCallback('onComplete',r))]).then(()=>{
-    const out=gsap.timeline({onComplete:()=>{L.remove();document.body.classList.remove('lock');ScrollTrigger.refresh()}});
+    const out=gsap.timeline({onComplete:()=>{L.remove();document.body.classList.remove('lock');ScrollTrigger.refresh();autoScroll()}});
     out.to(L.querySelector('.pom'),{y:-30,duration:.35,ease:'power2.out'})
        .to(L.querySelector('.curtain'),{scaleY:1,duration:.6,ease:'power4.inOut'},'-=.1')
        .to(L,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'power4.inOut'})
-       .add(intro,'-=.55');
+       .from('.around .center > *',{y:60,opacity:0,stagger:.12,duration:1,ease:'expo.out'},'-=.5');
   });
 })();
+/* first screen (mountains) scrolls itself down to the hero; any wheel/touch/key takes over */
+function autoScroll(){
+  const target=document.querySelector('.hero').getBoundingClientRect().top+scrollY;
+  const evs=['wheel','touchstart','keydown','mousedown'];let done=false,tw;
+  const finish=()=>{if(done)return;done=true;tw&&tw.kill();evs.forEach(e=>removeEventListener(e,finish));document.getElementById('nav').classList.remove('hide');intro()};
+  evs.forEach(e=>addEventListener(e,finish,{passive:true}));
+  if(RM){scrollTo(0,target);finish();return}
+  const o={y:scrollY};
+  tw=gsap.to(o,{y:target,duration:4.5,delay:1.4,ease:'power2.inOut',onUpdate:()=>scrollTo(0,o.y),onComplete:finish});
+}
+let introDone=false;
 function intro(){
+  if(introDone)return;introDone=true;
   gsap.to('#heroTitle .ch',{y:0,duration:1.1,stagger:.035,ease:'expo.out'});
   gsap.to('.hero .reveal-up',{opacity:1,y:0,duration:1.1,stagger:.12,delay:.3,ease:'expo.out'});
   gsap.fromTo('#heroImg',{scale:1.35},{scale:1,duration:2.2,ease:'expo.out'});
@@ -639,7 +652,7 @@ gsap.utils.toArray('.inside .top > *, .story .grid > div:last-child > *, .book .
 /* ---------- around: layers fly apart ---------- */
 (()=>{
   const tl=gsap.timeline({scrollTrigger:{trigger:'.around',start:'top top',end:'bottom bottom',scrub:1}});
-  tl.from('.around .center',{scale:.6,opacity:0,duration:.4},0);
+  tl.to('.around .center',{scale:.85,opacity:0,y:-80,duration:.3,ease:'power1.in'},.72);
   document.querySelectorAll('.around .layer').forEach((l,i)=>{
     const d=+l.dataset.depth;
     tl.fromTo(l,{y:innerHeight*.6*d,rotate:(i%2?6:-6),scale:.85},{y:-innerHeight*.55*d,rotate:(i%2?-4:4),scale:1,ease:'none',duration:1},0);
