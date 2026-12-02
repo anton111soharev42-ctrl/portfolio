@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какаду — лаунж-бар, Новокузнецк</title>
+<meta name="description" content="Лаунж-бар «Какаду» в Новокузнецке: паровые коктейли, авторские напитки, PlayStation и настольные игры. Тольятти, 44. Демо-концепт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#090a09;--bg2:#111311;--ink:#edf0ea;--mute:#8b928a;--line:rgba(237,240,234,.12);--acc:#a6ff4d;--f1:'Unbounded',system-ui,sans-serif;--f2:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f1);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+em,.serif{font-family:var(--f2);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
+.mono{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:.8em;padding:1.05em 1.6em;border-radius:99px;background:var(--acc);color:#0a0b0a;font:500 13px/1 var(--f1);letter-spacing:.04em;text-transform:uppercase;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(166,255,77,.45)}
+.btn i{width:8px;height:8px;border-radius:50%;background:#0a0b0a}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--acc);box-shadow:none}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.pre .puff{position:absolute;width:46vmin;height:46vmin;border-radius:50%;background:radial-gradient(circle,rgba(237,240,234,.22),transparent 65%);filter:blur(30px);animation:puff 2.4s ease-in-out infinite}
+.pre .puff:nth-child(2){animation-delay:.8s;background:radial-gradient(circle,rgba(166,255,77,.16),transparent 65%)}
+@keyframes puff{0%{transform:translateY(20%) scale(.4);opacity:0}50%{opacity:1}100%{transform:translateY(-40%) scale(1.3);opacity:0}}
+.pre .word{position:relative;font:800 clamp(44px,11vw,180px)/.9 var(--f1);letter-spacing:-.04em;display:flex}
+.pre .word span{display:inline-block;filter:blur(18px);opacity:0}
+.pre .num{position:absolute;bottom:28px;right:32px;font:300 clamp(40px,6vw,90px)/1 var(--f1);color:var(--acc)}
+.pre .cap{position:absolute;bottom:36px;left:32px}
+html:not(.js) .pre{display:none}
+
+/* HUD */
+.hud{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;mix-blend-mode:difference;pointer-events:none}
+.hud a,.hud .logo{pointer-events:auto}
+.logo{font:800 15px/1 var(--f1);letter-spacing:.18em}
+.logo b{color:var(--acc)}
+.hud nav{display:flex;gap:28px}
+.hud nav a{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.hud nav a:hover{color:var(--acc)}
+.hud .clock{font:400 11px/1 var(--mono);letter-spacing:.1em}
+.prog{position:fixed;z-index:51;right:18px;top:50%;height:30vh;width:1px;background:var(--line);transform:translateY(-50%)}
+.prog i{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--acc);transform-origin:top;transform:scaleY(0)}
+.prog span{position:absolute;top:calc(100% + 10px);right:-8px;font:400 10px var(--mono);color:var(--mute)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.hero .ph{position:absolute;inset:-6% 0 0;background:url(img/p08.jpg) center 40%/cover;filter:saturate(1.1) brightness(.5)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,9,.55),rgba(9,10,9,.1) 40%,rgba(9,10,9,.95) 92%)}
+#smoke{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 34px}
+.hero h1{font:800 clamp(56px,14.5vw,260px)/.82 var(--f1);letter-spacing:-.055em;text-transform:uppercase}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l>span{display:inline-block}
+.hero h1 em{font-size:.62em;letter-spacing:-.02em;color:var(--acc);margin-left:.08em}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.hero .row p{max-width:380px;color:#cfd4cc;font-size:14px}
+.hero .meta{position:absolute;top:96px;left:32px;right:32px;display:flex;justify-content:space-between}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);background:rgba(9,10,9,.3)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+
+/* manifest */
+.man{padding:22vh 32px 18vh;max-width:1500px}
+.man .mono{margin-bottom:40px}
+.man p{font:300 clamp(28px,4.3vw,72px)/1.12 var(--f1);letter-spacing:-.03em}
+.man p .w{opacity:.14;transition:none}
+.man p em{color:var(--acc)}
+html:not(.js) .man p .w{opacity:1}
+
+/* hookah */
+.hk{position:relative;height:420vh}
+.hk .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hk .bgp{position:absolute;inset:0;background:url(img/p06.jpg) center/cover;opacity:.18;filter:blur(2px) grayscale(.4)}
+.hk .bgp::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,var(--bg) 75%)}
+.hk .ttl{position:absolute;top:13vh;left:0;right:0;text-align:center;font:800 clamp(30px,5vw,80px)/.95 var(--f1);letter-spacing:-.04em;text-transform:uppercase}
+.hk svg.hook{position:relative;height:66vh;width:auto;overflow:visible}
+.hk .glow{position:absolute;width:30vmin;height:30vmin;border-radius:50%;background:radial-gradient(circle,rgba(166,255,77,.35),transparent 65%);filter:blur(20px);top:22%;left:50%;transform:translateX(-50%)}
+.hk .smk{position:absolute;left:50%;top:26vh;width:0;height:0}
+.hk .smk b{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(circle,rgba(237,240,234,.35),transparent 68%);filter:blur(14px);animation:rise 6s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-55vh) scale(3.2);opacity:0}}
+.feat{position:absolute;width:min(330px,28vw)}
+.feat .n{font:400 11px var(--mono);color:var(--acc);letter-spacing:.1em}
+.feat h3{font:500 clamp(18px,1.7vw,26px)/1.1 var(--f1);letter-spacing:-.02em;margin:10px 0 8px;text-transform:uppercase}
+.feat p{font-size:13px;color:var(--mute)}
+.feat::before{content:"";position:absolute;top:6px;width:60px;height:1px;background:var(--acc)}
+.f1{left:6vw;top:30vh}.f2{right:6vw;top:24vh;text-align:right}.f3{left:6vw;bottom:14vh}.f4{right:6vw;bottom:18vh;text-align:right}
+.f1::before,.f3::before{left:calc(100% + 18px)}.f2::before,.f4::before{right:calc(100% + 18px)}
+.hk .lvl{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center}
+.hk .lvl .bar{width:160px;height:2px;background:var(--line);position:relative}
+.hk .lvl .bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+/* menu barrel */
+.menu{position:relative;height:calc(var(--n,6) * 70vh)}
+.menu .st{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:center;padding:0 32px;overflow:hidden}
+.menu .head{position:absolute;top:96px;left:32px;right:32px;display:flex;justify-content:space-between}
+.drum{position:relative;height:70vh;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.drum ul{list-style:none;position:absolute;left:0;right:0;top:50%}
+.drum li{height:15vh;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);opacity:.22;transition:opacity .4s,color .4s}
+.drum li.on{opacity:1}
+.drum{min-width:0}
+.drum li .t{font:800 clamp(22px,3.1vw,52px)/1 var(--f1);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;min-width:0}
+.drum li.on .t{color:var(--acc)}
+.drum li .p{font:300 clamp(16px,1.8vw,28px)/1 var(--f1);white-space:nowrap}
+.card{position:relative;height:72vh;border-radius:22px;overflow:hidden;background:var(--bg2)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card img.on{opacity:1;transform:scale(1)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:24px;background:linear-gradient(transparent,rgba(9,10,9,.9));font-size:14px}
+.card .cap .serif{font-size:26px;display:block;margin-bottom:4px}
+html:not(.js) .menu{height:auto}
+html:not(.js) .menu .st{position:relative;height:auto;padding:120px 32px}
+html:not(.js) .drum{height:auto;-webkit-mask:none;mask:none}
+html:not(.js) .drum ul{position:static}
+html:not(.js) .drum li{opacity:1}
+
+/* bento */
+.bento{padding:16vh 32px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(240px,auto);gap:14px}
+.bento h2{grid-column:1/-1;font:800 clamp(34px,6vw,100px)/.92 var(--f1);letter-spacing:-.05em;text-transform:uppercase;margin-bottom:5vh}
+.b{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--bg2)}
+.b .big{font:800 clamp(64px,9vw,160px)/.85 var(--f1);letter-spacing:-.06em}
+.b .big small{font-size:.35em;letter-spacing:-.02em;font-weight:500}
+.b p{color:var(--mute);font-size:14px;max-width:260px}
+.b.w2{grid-column:span 2}
+.b.tall{grid-row:span 2}
+.b.ph{padding:0;border:0}
+.b.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b.ph .tx{position:relative;margin-top:auto;padding:26px;background:linear-gradient(transparent,rgba(9,10,9,.92))}
+.b.ph .tx h3{font:500 clamp(18px,1.8vw,28px)/1.1 var(--f1);text-transform:uppercase;letter-spacing:-.02em}
+.b.acc{background:var(--acc);color:#0a0b0a;border:0}
+.b.acc p{color:#1d2a10}
+
+/* gallery horizontal */
+.gal{position:relative;overflow:hidden}
+.gal .track{display:flex;gap:2vw;padding:0 32px;height:100svh;align-items:center;width:max-content}
+.gal .intro{width:min(520px,80vw);flex:none}
+.gal .intro h2{font:800 clamp(40px,6.5vw,110px)/.9 var(--f1);letter-spacing:-.05em;text-transform:uppercase}
+.gal .intro p{margin-top:24px;color:var(--mute);max-width:360px}
+.gal figure{flex:none;height:74vh;aspect-ratio:9/14;border-radius:18px;overflow:hidden;position:relative}
+.gal figure.wide{aspect-ratio:3/2}
+.gal figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.gal figcaption{position:absolute;left:16px;bottom:14px;color:#fff}
+
+/* reviews */
+.rev{padding:20vh 32px;border-top:1px solid var(--line)}
+.rev .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10vh;gap:20px}
+.rev .top h2{font:800 clamp(34px,6vw,100px)/.9 var(--f1);letter-spacing:-.05em;text-transform:uppercase}
+.rev .q{display:grid;grid-template-columns:120px 1fr 220px;gap:24px;padding:42px 0;border-top:1px solid var(--line);align-items:baseline}
+.rev .q blockquote{font:400 clamp(28px,3.6vw,58px)/1.05 var(--f2);font-style:italic}
+.rev .q .who{text-align:right}
+
+/* final */
+.fin{position:relative;padding:18vh 32px 0;overflow:hidden}
+.fin .ph{position:absolute;inset:0;background:url(img/p02.jpg) center/cover;opacity:.22}
+.fin .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),rgba(9,10,9,.4) 50%,var(--bg))}
+.fin .in{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end}
+.fin h2{font:800 clamp(40px,7vw,120px)/.88 var(--f1);letter-spacing:-.05em;text-transform:uppercase}
+.fin h2 em{color:var(--acc)}
+.fin .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.fin dl{display:grid;grid-template-columns:auto 1fr;gap:16px 28px;border-top:1px solid var(--line);padding-top:24px}
+.fin dd{font-size:15px}
+.fin dd a:hover{color:var(--acc)}
+.wm{position:relative;font:800 16vw/.8 var(--f1);letter-spacing:-.06em;margin:12vh 0 0;white-space:nowrap;color:var(--ink);display:flex;justify-content:center;overflow:hidden}
+.wm span{display:inline-block}
+.legal{position:relative;display:flex;justify-content:space-between;gap:20px;padding:22px 0 26px;border-top:1px solid var(--line);margin-top:3vh}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none}
+  .grain,.pre .puff,.hk .smk b,.pill i{animation:none}
+  .man p .w{opacity:1}
+}
+
+/* mobile — в конце */
+@media (max-width:860px){
+  .hud{padding:16px 16px}
+  .hud nav{display:none}
+  .prog{display:none}
+  .hero .in{padding:0 16px 24px}
+  .hero .meta{top:70px;left:16px;right:16px}
+  .hero .meta .pill:last-child{display:none}
+  .hero h1{font-size:clamp(46px,16.5vw,120px)}
+  .hero .row{flex-direction:column;align-items:flex-start}
+  .man{padding:14vh 16px}
+  .hk{height:360vh}
+  .hk svg.hook{height:46vh}
+  .hk .ttl{top:11vh;padding:0 16px}
+  .feat{width:44vw}
+  .feat::before{display:none}
+  .feat p{display:none}
+  .f1{left:16px;top:auto;bottom:34vh}.f2{right:16px;top:auto;bottom:34vh}.f3{left:16px;bottom:16vh}.f4{right:16px;bottom:16vh}
+  .menu .st{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:120px 16px 24px;align-items:start;gap:16px}
+  .menu .head{top:70px;left:16px;right:16px}
+  .card{height:30vh;order:-1}
+  .drum{height:46vh}
+  .drum li{height:11vh}
+  .drum li .t{font-size:clamp(20px,6.4vw,34px);white-space:normal}
+  .drum li .p{font-size:14px}
+  .bento{grid-template-columns:1fr 1fr;padding:12vh 16px}
+  .b.w2{grid-column:1/-1}
+  .b.tall{grid-row:span 1;min-height:360px;grid-column:1/-1}
+  .b .big{font-size:clamp(48px,15vw,90px)}
+  .gal .track{padding:0 16px}
+  .gal figure{height:62vh}
+  .rev{padding:14vh 16px}
+  .rev .top{flex-direction:column;align-items:flex-start}
+  .rev .q{grid-template-columns:1fr;gap:12px}
+  .rev .q .who{text-align:left}
+  .fin{padding:14vh 16px 0}
+  .fin .in{grid-template-columns:1fr}
+  .legal{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="puff"></div><div class="puff"></div>
+  <div class="word"><span>K</span><span>A</span><span>K</span><span>A</span><span>D</span><span>U</span></div>
+  <div class="mono cap">Раскуриваем чашу…</div>
+  <div class="num" id="preN">0</div>
+</div>
+
+<header class="hud">
+  <a href="#top" class="logo">KAKA<b>D</b>U</a>
+  <nav><a href="#hookah">Кальян</a><a href="#menu">Меню</a><a href="#place">Место</a><a href="#book">Бронь</a></nav>
+  <span class="clock" id="clock">НКЗ 00:00</span>
+</header>
+<div class="prog" aria-hidden="true"><i id="progI"></i><span id="progN">0%</span></div>
+
+<main id="top">
+<section class="hero">
+  <div class="ph" id="heroPh"></div>
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="meta">
+    <span class="pill mono"><i></i>Сегодня до 02:00</span>
+    <span class="pill mono">★ 4,7 · Хорошее место 2026</span>
+  </div>
+  <div class="in">
+    <h1>
+      <span class="l"><span>Дым</span></span>
+      <span class="l"><span>как <em>искусство</em></span></span>
+    </h1>
+    <div class="row">
+      <p>Лаунж-бар «Какаду» на Тольятти, 44. Паровые коктейли, которые мастер собирает под ваше настроение, неон, зелень и музыка до двух ночи.</p>
+      <a href="#book" class="btn"><i></i>Забронировать стол</a>
+    </div>
+  </div>
+</section>
+
+<section class="man">
+  <div class="mono">[01] — Манифест</div>
+  <p id="manP">Мы не продаём кальян. Мы собираем <em>вечер</em>: вкус, который подбирают под вас, коктейль, который хочется сфотографировать, и тихий зал, где время идёт медленнее.</p>
+</section>
+
+<section class="hk" id="hookah">
+  <div class="st">
+    <div class="bgp"></div>
+    <div class="glow" id="glow"></div>
+    <h2 class="ttl">Паровой <em class="acc">коктейль</em></h2>
+    <div class="smk" id="smk" aria-hidden="true"></div>
+    <svg class="hook" viewBox="0 0 200 520" fill="none" stroke="#edf0ea" stroke-width="1.4" aria-label="Кальян">
+      <defs>
+        <linearGradient id="vase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ff4d" stop-opacity=".05"/><stop offset="1" stop-color="#a6ff4d" stop-opacity=".35"/></linearGradient>
+        <clipPath id="vclip"><path d="M70 380 C30 410 30 500 100 505 C170 500 170 410 130 380 Z"/></clipPath>
+      </defs>
+      <!-- bowl -->
+      <path d="M78 40 h44 l-6 34 h-32 z"/>
+      <path d="M72 36 h56" stroke-width="2"/>
+      <ellipse cx="100" cy="34" rx="30" ry="5"/>
+      <circle id="coal1" cx="90" cy="30" r="4" fill="#a6ff4d" stroke="none" opacity=".2"/>
+      <circle id="coal2" cx="108" cy="29" r="4" fill="#a6ff4d" stroke="none" opacity=".2"/>
+      <!-- tray -->
+      <ellipse cx="100" cy="92" rx="54" ry="7"/>
+      <!-- stem -->
+      <path d="M95 74 v300 M105 74 v300"/>
+      <path d="M86 130 h28 M86 200 h28 M88 300 h24" stroke-width="2"/>
+      <circle cx="100" cy="250" r="12"/>
+      <!-- hose -->
+      <path id="hose" d="M112 250 C170 240 190 300 180 360 C170 430 120 440 150 500" stroke="#a6ff4d" stroke-width="1.6" stroke-dasharray="400" stroke-dashoffset="400"/>
+      <!-- vase -->
+      <g clip-path="url(#vclip)"><rect id="water" x="20" y="505" width="160" height="130" fill="url(#vase)"/></g>
+      <path d="M70 380 C30 410 30 500 100 505 C170 500 170 410 130 380 Z" stroke-width="1.8"/>
+      <path d="M88 374 h24 v6 h-24z"/>
+    </svg>
+    <div class="feat f1 rv"><div class="n">[01] Табак</div><h3>Вкус под вас</h3><p>Расскажите, что любите: свежесть, ягоды, десерт. Мастер соберёт микс.</p></div>
+    <div class="feat f2 rv"><div class="n">[02] Крепость</div><h3>Лёгкий или плотный</h3><p>От мягкого вечернего до крепкого на Tangiers — решаете вы.</p></div>
+    <div class="feat f3 rv"><div class="n">[03] Дым</div><h3>Густые облака</h3><p>Правильная забивка и жар: дымно, вкусно и надолго.</p></div>
+    <div class="feat f4 rv"><div class="n">[04] Сервис</div><h3>Следим за чашей</h3><p>Поменяем угли, подкрутим жар. Вам остаётся отдыхать.</p></div>
+    <div class="lvl mono"><span>Раскурка</span><div class="bar"><i id="lvlI"></i></div><span id="lvlN">0%</span></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="st">
+    <div class="head mono"><span>[02] — Меню</span><span>Скидка от 2 кальянов и в дни рождения</span></div>
+    <div class="drum"><ul id="drum"></ul></div>
+    <div class="card" id="mcard"><div class="cap" id="mcap"></div></div>
+  </div>
+</section>
+
+<section class="bento" id="place">
+  <h2 class="rv">Место, куда <br><em class="acc">возвращаются</em></h2>
+  <div class="b rv"><div class="mono">Рейтинг на Яндекс Картах</div><div class="big"><span class="cnt" data-to="4.7" data-dec="1">0</span></div><p>Из пяти. Награда «Хорошее место 2026».</p></div>
+  <div class="b rv"><div class="mono">Гостей оценили</div><div class="big"><span class="cnt" data-to="194">0</span></div><p>Оценок и 89 подробных отзывов.</p></div>
+  <div class="b ph tall rv"><img src="img/p03.jpg" alt="Зал с неоновой подсветкой и зеленью" loading="lazy"><div class="tx"><div class="mono">Зал</div><h3>Неон, зелень и отдельные комнаты</h3></div></div>
+  <div class="b acc rv"><div class="mono" style="color:#1d2a10">Атмосфера</div><div class="big"><span class="cnt" data-to="100">0</span><small>%</small></div><p>положительных отзывов об атмосфере и интерьере.</p></div>
+  <div class="b w2 ph rv"><img src="img/p23.jpg" alt="PlayStation в лаунж-зоне" loading="lazy" style="object-position:center 60%"><div class="tx"><div class="mono">Развлечения</div><h3>PlayStation и бесплатные настольные игры</h3></div></div>
+  <div class="b rv"><div class="mono">Работаем</div><div class="big">02<small>:00</small></div><p>Последний гость уходит не раньше двух ночи.</p></div>
+</section>
+
+<section class="gal" id="gal">
+  <div class="track" id="track">
+    <div class="intro"><div class="mono">[03] — Внутри</div><h2>Загляните <em class="acc">к нам</em></h2><p>Цокольный этаж на Тольятти, 44. Спускаетесь по лестнице и попадаете в тропики.</p></div>
+    <figure><img src="img/p01.jpg" alt="Лаунж-зона" loading="lazy"><figcaption class="mono">Лаунж</figcaption></figure>
+    <figure class="wide"><img src="img/p13.jpg" alt="Коктейли" loading="lazy"><figcaption class="mono">Коктейли</figcaption></figure>
+    <figure><img src="img/p02.jpg" alt="Барная стойка с подсветкой" loading="lazy"><figcaption class="mono">Бар</figcaption></figure>
+    <figure><img src="img/p04.jpg" alt="Детали интерьера" loading="lazy"><figcaption class="mono">Детали</figcaption></figure>
+    <figure class="wide"><img src="img/p11.jpg" alt="Яркие коктейли" loading="lazy"><figcaption class="mono">Подача</figcaption></figure>
+    <figure><img src="img/p16.jpg" alt="Зал вечером" loading="lazy"><figcaption class="mono">Вечер</figcaption></figure>
+    <figure><img src="img/p09.jpg" alt="Вход" loading="lazy"><figcaption class="mono">Вход</figcaption></figure>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="top"><h2 class="rv">Говорят <br>гости</h2><span class="mono rv">Из отзывов на Яндекс Картах</span></div>
+  <div class="q rv"><span class="mono">Атмосфера</span><blockquote>«Уютно, стильно и очень комфортно»</blockquote><span class="mono who">misha abramov · 12.2025</span></div>
+  <div class="q rv"><span class="mono">Кальян</span><blockquote>«Подобрали кальян прям как надо было»</blockquote><span class="mono who">Vlad · 09.2025</span></div>
+  <div class="q rv"><span class="mono">Сервис</span><blockquote>«Безумно эстетично, аккуратно и приятно»</blockquote><span class="mono who">Лера В. · 09.2025</span></div>
+</section>
+
+<section class="fin" id="book">
+  <div class="ph"></div>
+  <div class="in">
+    <div>
+      <div class="mono rv" style="margin-bottom:28px">[04] — Бронь</div>
+      <h2 class="rv">Стол на <br>сегодня <em>вечером?</em></h2>
+      <div class="ctas rv">
+        <a class="btn" href="tel:+79236205986"><i></i>+7 923 620-59-86</a>
+        <a class="btn ghost" href="https://vk.link/kakadu_lounge" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+    <dl class="rv">
+      <dt class="mono">Адрес</dt><dd><a href="https://yandex.ru/maps/org/launzh_bar_kakadu/3401725312/" target="_blank" rel="noopener">Новокузнецк, ул. Тольятти, 44 · цокольный этаж</a></dd>
+      <dt class="mono">Часы</dt><dd>Ежедневно, до 02:00</dd>
+      <dt class="mono">Бизнес-перекур</dt><dd>Будни 14:00–18:00 — кальян 800 ₽</dd>
+      <dt class="mono">День рождения</dt><dd>Особая цена за 3 дня до и после</dd>
+    </dl>
+  </div>
+  <div class="wm" id="wm" aria-hidden="true"><span>K</span><span>A</span><span>K</span><span>A</span><span>D</span><span>U</span></div>
+  <div class="legal mono"><span>18+ · Курение вредит вашему здоровью</span><span>Демо-концепт сайта. Фото — Яндекс Карты</span></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* clock */
+const clk=$('#clock');
+const tick=()=>{try{clk.textContent='НКЗ '+new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Novokuznetsk',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};
+tick();setInterval(tick,15000);
+
+/* menu data */
+const MENU=[
+ {t:'Паровой коктейль',p:'1 400 ₽',img:'p06.jpg',s:'Фирменный',d:'Дымный, крепкий — какой вы любите'},
+ {t:'Tangiers',p:'1 600 ₽',img:'p05.jpg',s:'Классика',d:'Американский табак. В будни до 18:00 — 1 200 ₽'},
+ {t:'Бизнес-перекур',p:'800 ₽',img:'p08.jpg',s:'Будни 14–18',d:'Паровой коктейль по дневной цене'},
+ {t:'Коктейли',p:'в меню',img:'p10.jpg',s:'Бар',d:'Алкогольные и безалкогольные, с красивой подачей'},
+ {t:'Милкшейки',p:'в меню',img:'p14.jpg',s:'Десерт',d:'Густые, с ягодами и сливками'},
+ {t:'Лимонады и чай',p:'в меню',img:'p12.jpg',s:'Свежесть',d:'Домашние лимонады и чайные церемонии'}
+];
+const drum=$('#drum'),card=$('#mcard'),cap=$('#mcap');
+MENU.forEach((m,i)=>{
+  const li=document.createElement('li');li.innerHTML=`<span class="t">${m.t}</span><span class="p">${m.p}</span>`;drum.appendChild(li);
+  const im=new Image();im.src='img/'+m.img;im.alt=m.t;im.loading='lazy';card.insertBefore(im,cap);
+});
+$('#menu').style.setProperty('--n',MENU.length);
+const lis=[...drum.children],ims=[...card.querySelectorAll('img')];
+let cur=-1;
+function setMenu(i){if(i===cur)return;cur=i;lis.forEach((l,k)=>l.classList.toggle('on',k===i));ims.forEach((m,k)=>m.classList.toggle('on',k===i));
+  const m=MENU[i];cap.innerHTML=`<span class="mono">${m.s}</span><span class="serif">${m.t}</span>${m.d}`;
+  if(window.gsap) gsap.to(drum,{y:-(i+.5)*lis[0].offsetHeight,duration:.8,ease:'expo.out'});
+  else drum.style.transform=`translateY(${-(i+.5)*lis[0].offsetHeight}px)`;}
+setMenu(0);
+
+/* manifest words */
+const mp=$('#manP');
+const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1){c.classList.add('w')}})};
+wrap(mp);
+
+/* smoke spawn */
+const smk=$('#smk');
+for(let i=0;i<9;i++){const b=document.createElement('b');b.style.animationDelay=(i*.66)+'s';b.style.setProperty('--dx',(Math.random()*240-120)+'px');smk.appendChild(b)}
+
+/* WebGL smoke */
+function smoke(){
+  const c=$('#smoke'),gl=c.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return;
+  const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=uv*vec2(ar,1.)*1.8;
+    p.y-=t*.07;p.x+=sin(t*.05)*.3;
+    vec2 q=vec2(fbm(p+vec2(0.,t*.04)),fbm(p+vec2(5.2,1.3)-t*.03));
+    vec2 d=(uv-m)*vec2(ar,1.);float md=exp(-dot(d,d)*10.);
+    float s=fbm(p+2.2*q+md*vec2(1.2,.8));
+    float a=smoothstep(.42,.95,s)*(.25+.75*smoothstep(1.,.15,uv.y))*.75+md*.12*s;
+    vec3 col=mix(vec3(.93,.95,.92),vec3(.65,1.,.3),md*.8+q.x*.15);
+    gl_FragColor=vec4(col*a,a);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  const M={x:.5,y:.4,tx:.5,ty:.4};
+  addEventListener('pointermove',e=>{M.tx=e.clientX/innerWidth;M.ty=1-e.clientY/innerHeight});
+  const rs=()=>{const d=Math.min(devicePixelRatio,1.5)*(innerWidth<860?.6:.75);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height)};rs();addEventListener('resize',rs);
+  let vis=true,raf=0,t0=performance.now();
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)loop()}).observe(c);
+  function loop(){if(!vis){raf=0;return}M.x+=(M.tx-M.x)*.05;M.y+=(M.ty-M.y)*.05;
+    gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,RM?10:(performance.now()-t0)/1000);gl.uniform2f(um,M.x,M.y);gl.drawArrays(gl.TRIANGLES,0,3);
+    raf=RM?0:requestAnimationFrame(loop)}
+  loop();
+}
+smoke();
+
+/* preloader */
+const pre=$('#pre'),preN=$('#preN');let started=false;
+function start(){if(started)return;started=true;
+  if(!window.gsap){pre.remove();return}
+  gsap.to(pre,{yPercent:-100,duration:1,ease:'expo.inOut',onComplete:()=>pre.remove()});
+  gsap.from('.hero h1 .l>span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.12,delay:.45});
+  gsap.from('.hero .row, .hero .meta',{opacity:0,y:20,duration:1,delay:.9,stagger:.1});
+  gsap.from('#heroPh',{scale:1.2,duration:2.2,ease:'expo.out',delay:.3});
+}
+setTimeout(start,4000);
+if(window.gsap&&!RM){
+  gsap.to('.pre .word span',{filter:'blur(0px)',opacity:1,duration:.9,stagger:.09,ease:'power2.out'});
+  const o={v:0};gsap.to(o,{v:100,duration:2,ease:'power2.inOut',onUpdate:()=>preN.textContent=Math.round(o.v),onComplete:()=>setTimeout(start,250)});
+}else{start()}
+
+if(!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});mp.querySelectorAll('.w').forEach(w=>w.style.opacity=1);return}
+gsap.registerPlugin(ScrollTrigger);
+
+/* lenis */
+if(window.Lenis&&!RM){const l=new Lenis({lerp:.09});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t)}}))}
+
+/* progress thread */
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{$('#progI').style.transform=`scaleY(${s.progress})`;$('#progN').textContent=Math.round(s.progress*100)+'%'}});
+
+/* reveals */
+if(RM){document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+else ScrollTrigger.batch('.rv:not(.feat)',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.08})});
+
+/* hero parallax */
+gsap.to('#heroPh',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* manifest */
+gsap.to(mp.querySelectorAll('.w'),{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'.man',start:'top 70%',end:'bottom 60%',scrub:true}});
+
+/* hookah */
+const htl=gsap.timeline({scrollTrigger:{trigger:'.hk',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:s=>{$('#lvlN').textContent=Math.round(s.progress*100)+'%'}}});
+htl.to('#lvlI',{scaleX:1,ease:'none',duration:4},0)
+   .to('#water',{attr:{y:430},ease:'none',duration:1.4},0)
+   .to('#hose',{strokeDashoffset:0,ease:'none',duration:1.2},.2)
+   .to(['#coal1','#coal2'],{opacity:1,duration:1},.6)
+   .fromTo('#glow',{opacity:0,scale:.5},{opacity:1,scale:1.2,duration:2},.6)
+   .fromTo('#smk',{opacity:0},{opacity:1,duration:1},1)
+   .to('.f1',{opacity:1,y:0,duration:.5},.8)
+   .to('.f2',{opacity:1,y:0,duration:.5},1.6)
+   .to('.f3',{opacity:1,y:0,duration:.5},2.4)
+   .to('.f4',{opacity:1,y:0,duration:.5},3.2)
+   .to('.hk svg.hook',{scale:1.06,duration:4,ease:'none'},0);
+
+/* menu drum */
+ScrollTrigger.create({trigger:'#menu',start:'top top',end:'bottom bottom',onUpdate:s=>setMenu(Math.min(MENU.length-1,Math.floor(s.progress*MENU.length)))});
+addEventListener('resize',()=>{const c=cur;cur=-1;setMenu(c)});
+
+/* counters */
+document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),o={v:0};
+  ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:1.8,ease:'expo.out',onUpdate:()=>el.textContent=o.v.toFixed(dec).replace('.',',')})})});
+
+/* gallery horizontal */
+const tr=$('#track');
+gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#gal',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.8,invalidateOnRefresh:true}});
+gsap.utils.toArray('#gal figure img').forEach(im=>gsap.to(im,{scale:1,ease:'none',scrollTrigger:{trigger:'#gal',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:true}}));
+
+/* wordmark */
+gsap.from('#wm span',{yPercent:100,opacity:0,stagger:.06,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#wm',start:'top 95%'}});
+
+/* fit wordmark to width */
+const wm=$('#wm');
+const fitWm=()=>{wm.style.fontSize='100px';const w=[...wm.children].reduce((a,s)=>a+s.getBoundingClientRect().width,0);wm.style.fontSize=(100*wm.clientWidth*.98/w)+'px'};
+fitWm();document.fonts&&document.fonts.ready.then(()=>{fitWm();ScrollTrigger.refresh()});addEventListener('resize',fitWm);
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
