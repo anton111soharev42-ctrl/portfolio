@@ -140,7 +140,7 @@ html:not(.js) .drum li{opacity:1}
 /* gallery horizontal */
 .gal{position:relative;overflow:hidden}
 .gal .track{display:flex;gap:2vw;padding:0 32px;height:100svh;align-items:center;width:max-content}
-.gal .intro{width:min(520px,80vw);flex:none}
+.gal .intro{width:max-content;max-width:calc(100vw - 32px);flex:none}
 .gal .intro h2{font:800 clamp(40px,6.5vw,110px)/.9 var(--f1);letter-spacing:-.05em;text-transform:uppercase}
 .gal .intro p{margin-top:24px;color:var(--mute);max-width:360px}
 .gal figure{flex:none;height:74vh;aspect-ratio:9/14;border-radius:18px;overflow:hidden;position:relative}
@@ -210,6 +210,7 @@ html:not(.js) .drum li{opacity:1}
   .b.tall{grid-row:span 1;min-height:360px;grid-column:1/-1}
   .b .big{font-size:clamp(48px,15vw,90px)}
   .gal .track{padding:0 16px}
+  .gal .intro h2{font-size:11vw}
   .gal figure{height:62vh}
   .rev{padding:14vh 16px}
   .rev .top{flex-direction:column;align-items:flex-start}
