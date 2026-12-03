@@ -71,6 +71,7 @@ html:not(.js) .pre{display:none}
 .mq span{font:300 clamp(22px,2.6vw,40px)/1 var(--f);letter-spacing:-.03em;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
 .mq span::after{content:"";width:8px;height:8px;background:var(--acc);border-radius:2px}
 @keyframes mq{to{transform:translateX(-50%)}}
+@keyframes bump{40%{color:var(--acc);transform:scale(1.06)}}
 
 /* calculator */
 .calc{padding:140px 0 120px}
@@ -139,6 +140,8 @@ html:not(.js) .pre{display:none}
 .sum form input:focus{border-color:rgba(255,255,255,.5)}
 .sum form .btn{width:100%;margin-top:4px}
 .sum .ok{display:none;padding:16px;border-radius:12px;background:rgba(255,61,0,.14);font-size:14px;margin-top:18px}
+
+.mbar{display:none}
 
 /* price */
 .price{padding:120px 0;background:var(--paper);border-top:1px solid var(--line)}
@@ -254,6 +257,15 @@ html:not(.js) .pre{display:none}
   .fin dl{grid-template-columns:1fr;gap:4px}
   .fin dd{margin-bottom:12px}
   .legal{flex-direction:column}
+  .pv svg{max-height:40vh;width:auto;margin:30px auto 0}
+  .pv .hint{font-size:10px}
+  .mbar{display:flex;position:fixed;z-index:60;left:10px;right:10px;bottom:10px;padding:10px 10px 10px 18px;border-radius:18px;background:var(--ink);color:var(--bg);align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .mbar.show{transform:none}
+  .mbar .mono{color:#9a9893;font-size:10px}
+  .mbar strong{display:block;font:300 26px/1.1 var(--f);letter-spacing:-.03em}
+  .mbar strong.bump{animation:bump .5s}
+  .mbar .btn{padding:14px 18px;font-size:13px;flex:none}
+  .calc{padding-bottom:110px}
   .map{height:auto;margin-top:50px;display:flex;flex-direction:column}
   .map iframe{height:340px;filter:none}
   .map-card{position:static;max-width:none;border-radius:0;box-shadow:none}
@@ -333,7 +345,7 @@ html:not(.js) .pre{display:none}
         <svg id="pvSvg" viewBox="0 0 300 340"></svg>
         <div class="hint mono">Нажмите <span class="acc">+</span> на вещи, чтобы добавить нанесение</div>
       </div>
-      <div class="sum">
+      <div class="sum" id="sum">
         <div class="mono" style="color:#9a9893">Ваша заявка</div>
         <div class="rows" id="rows"></div>
         <div class="tot"><div><div class="mono" style="color:#9a9893">Итого, примерно</div></div><strong id="total">0 ₽</strong></div>
@@ -348,6 +360,11 @@ html:not(.js) .pre{display:none}
     </aside>
   </div>
 </section>
+
+<div class="mbar" id="mbar" aria-live="polite">
+  <div><div class="mono" id="mCnt">Ничего не выбрано</div><strong id="mTot">0 ₽</strong></div>
+  <a href="#sum" class="btn acc-b">К заявке <span class="ar">↓</span></a>
+</div>
 
 <section class="price" id="price">
   <div class="wrap">
@@ -536,7 +553,11 @@ function renderSum(){
     const list=Object.keys(S.cfg[k].z).map(zk=>Z[zk].n.toLowerCase()).join(', ');
     h+=`<div class="row"><div>${I[k].n} × ${q}<small>${list}</small></div><div>${rub(s*q)}</div></div>`});
   rows.innerHTML=h||'<div class="empty">Выберите вещь и включите нанесения — здесь появится расчёт.</div>';
-  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>totEl.textContent=rub(Math.round(o.v))});}else totEl.textContent=rub(tot);
+  const mT=$('#mTot'),nz=KEYS.reduce((a,k)=>a+(itemSum(k)?Object.keys(S.cfg[k].z).length*S.cfg[k].q:0),0);
+  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>{totEl.textContent=mT.textContent=rub(Math.round(o.v))}});}else totEl.textContent=mT.textContent=rub(tot);
+  const w=n=>n%10===1&&n%100!==11?'нанесение':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'нанесения':'нанесений');
+  $('#mCnt').textContent=nz?`Итого · ${nz} ${w(nz)}`:'Ничего не выбрано';
+  if(tot!==shown){mT.classList.remove('bump');void mT.offsetWidth;mT.classList.add('bump')}
   shown=tot;
 }
 function render(anim){
@@ -544,6 +565,11 @@ function render(anim){
   qv.value=S.cfg[S.cur].q;renderZones();drawPreview(anim!==false);renderSum();
 }
 render(false);
+/* плавающий итог на телефоне: виден, пока калькулятор на экране, а блок заявки — нет */
+const vis={calc:false,sum:false},mbar=$('#mbar');
+const upd=()=>mbar.classList.toggle('show',vis.calc&&!vis.sum);
+new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id==='sum'?'sum':'calc']=e.isIntersecting);upd()},{rootMargin:'0px 0px -15% 0px'}).observe($('#calc .steps'));
+new IntersectionObserver(es=>{es.forEach(e=>vis.sum=e.isIntersecting);upd()},{threshold:.25}).observe($('#sum'));
 $('#form').onsubmit=e=>{e.preventDefault();const f=e.target;if(!f.phone.value.trim()){f.phone.focus();f.phone.style.borderColor='var(--acc)';return}f.style.display='none';$('#ok').style.display='block'};
 
 /* ---------- прайс ---------- */
