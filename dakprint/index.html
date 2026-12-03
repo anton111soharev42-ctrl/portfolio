@@ -294,8 +294,12 @@ html:not(.js) .pre{display:none}
       <path class="g-body" d="M95 20 L128 12 Q150 20 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z"/>
       <text id="hName" x="150" y="78" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="21" letter-spacing="3">ПРИНТ</text>
       <text id="hNum" x="150" y="214" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="118" letter-spacing="-4">07</text>
-      <rect id="press" opacity="0" x="70" y="-160" width="160" height="120" rx="6" fill="#d9d7d1" stroke="#0f0f0f" stroke-width="1"/>
-      <rect id="pressHandle" opacity="0" x="140" y="-230" width="20" height="72" fill="#0f0f0f"/>
+      <defs><clipPath id="shirtClip"><path d="M95 20 L128 12 Q150 20 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z"/></clipPath>
+        <linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d00" stop-opacity="0"/><stop offset="1" stop-color="#ff3d00" stop-opacity=".45"/></linearGradient></defs>
+      <g clip-path="url(#shirtClip)">
+        <rect id="press" opacity="0" x="78" y="-160" width="144" height="120" rx="4" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+        <rect id="pressHandle" opacity="0" x="78" y="-52" width="144" height="12" fill="url(#heat)"/>
+      </g>
     </svg>
     <div class="tag t1"><span class="acc">●</span> Номер 20–25 см · <b>200 ₽</b></div>
     <div class="tag t2"><span class="acc">●</span> Фамилия · <b>200 ₽</b></div>
@@ -576,7 +580,8 @@ function heroLoop(){
   tl.to(['#press','#pressHandle'],{opacity:1,duration:.25})
     .to(['#press','#pressHandle'],{y:205,duration:.55,ease:'power3.in'},'<')
     .add(()=>{i=(i+1)%nums.length;$('#hNum').textContent=nums[i];$('#hName').textContent=names[i]})
-    .to(['#press','#pressHandle'],{y:0,duration:.8,ease:'power3.out',delay:.35})
+    .fromTo(['#hNum','#hName'],{fill:'#ff3d00'},{fill:'#ffffff',duration:.9,ease:'power1.in'})
+    .to(['#press','#pressHandle'],{y:0,duration:.8,ease:'power3.out'},'<.15')
     .to(['#press','#pressHandle'],{opacity:0,duration:.3},'-=.3')
     .fromTo(['#hNum','#hName'],{opacity:.2},{opacity:1,duration:.6},'<-.5');
 }
