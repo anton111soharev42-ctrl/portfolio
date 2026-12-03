@@ -1,0 +1,84 @@
+/* Дак Принт — общий слой данных для сайта, страницы фото и админки.
+   ДЕМО: всё хранится в браузере (localStorage + IndexedDB).
+   Для работы с реальными клиентами эти функции заменяются запросами к серверу (api.php) — интерфейс DP останется тем же. */
+window.DP = (() => {
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } }
+  };
+
+  /* ---------- фото по умолчанию (с Яндекс Карт) ---------- */
+  const DEF = [
+    ['p08', 'Фамилия + номер', 'works'], ['p04', 'Игровой номер', 'works'], ['p05', 'Шеврон', 'works'],
+    ['p09', 'Комплект формы', 'works'], ['p06', 'DTF-печать', 'works'], ['p07', 'Тираж шевронов', 'works'],
+    ['p01', 'Принт на футболке', 'works'], ['p10', 'Тираж для команды', 'works'], ['p02', 'Материалы', 'works'],
+    ['p03', 'Шеврон клуба', 'works'],
+    ['p11', 'Ориентир: шинный центр', 'route'], ['p12', 'Ориентир: Sportcourt', 'route'], ['p13', 'Ориентир: продуктовый магазин', 'route'],
+    ['p14', 'Ориентир: пункт Ozon', 'route'], ['p15', 'Ориентир: ветклиника', 'route'], ['p16', 'Ориентир: «Додо Пицца»', 'route'],
+    ['p17', 'Вход', 'route']
+  ].map(([id, cap, cat], i) => ({ id, src: `img/${id}.jpg`, cap, cat, ts: -i, custom: false }));
+  const CATS = { works: 'Работы', route: 'Как нас найти' };
+
+  /* ---------- IndexedDB для загруженных фото ---------- */
+  let dbp;
+  const db = () => dbp || (dbp = new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('IndexedDB недоступен'));
+    const r = indexedDB.open('dakprint', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('photos', mode), s = t.objectStore('photos'), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error) }) };
+  const urls = new Map();
+  const blobUrl = (id, blob) => { if (!urls.has(id)) urls.set(id, URL.createObjectURL(blob)); return urls.get(id) };
+
+  async function photos({ all = false } = {}) {
+    const over = LS.get('dp_over', {});
+    let up = [];
+    try { up = await tx('readonly', s => s.getAll()) || [] } catch (e) { }
+    const list = [
+      ...up.map(p => ({ id: p.id, src: blobUrl(p.id, p.blob), cap: p.cap, cat: p.cat, ts: p.ts, custom: true, hidden: !!p.hidden })),
+      ...DEF.map(p => ({ ...p, ...(over[p.id] || {}) }))
+    ].sort((a, b) => b.ts - a.ts);
+    return all ? list : list.filter(p => !p.hidden);
+  }
+
+  async function compress(file, max = 1600) {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+  }
+  async function addPhoto(file, cap, cat) {
+    if (!/^image\//.test(file.type)) throw new Error('Это не изображение');
+    const blob = await compress(file);
+    const p = { id: 'u' + Date.now() + Math.random().toString(36).slice(2, 6), blob, cap: cap || '', cat: cat || 'works', ts: Date.now(), hidden: false };
+    await tx('readwrite', s => s.put(p)); return p.id;
+  }
+  async function updatePhoto(id, patch) {
+    if (id.startsWith('u')) { const p = await tx('readonly', s => s.get(id)); if (p) await tx('readwrite', s => s.put({ ...p, ...patch })) }
+    else { const o = LS.get('dp_over', {}); o[id] = { ...(o[id] || {}), ...patch }; LS.set('dp_over', o) }
+  }
+  async function deletePhoto(id) { if (id.startsWith('u')) { await tx('readwrite', s => s.delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id) } } else await updatePhoto(id, { hidden: true }) }
+
+  /* ---------- заявки ---------- */
+  const requests = () => LS.get('dp_req', []);
+  function addRequest(r) { const l = requests(); const o = { id: 'r' + Date.now(), ts: Date.now(), status: 'new', ...r }; l.unshift(o); if (!LS.set('dp_req', l)) throw new Error('Не удалось сохранить'); return o }
+  function updateRequest(id, patch) { LS.set('dp_req', requests().map(r => r.id === id ? { ...r, ...patch } : r)) }
+  function deleteRequest(id) { LS.set('dp_req', requests().filter(r => r.id !== id)) }
+
+  /* ---------- пароль админки ---------- */
+  async function hash(s) {
+    const salt = 'dakprint:';
+    if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') }
+    let h = 5381; for (const ch of salt + s) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return 'f' + h.toString(16);
+  }
+  async function checkPassword(pw) { const stored = LS.get('dp_pw', null); return (stored || await hash('admin')) === await hash(pw) }
+  async function setPassword(pw) { LS.set('dp_pw', await hash(pw)) }
+  const session = {
+    get: () => { try { return sessionStorage.getItem('dp_auth') === '1' } catch (e) { return false } },
+    set: v => { try { v ? sessionStorage.setItem('dp_auth', '1') : sessionStorage.removeItem('dp_auth') } catch (e) { } }
+  };
+
+  return { CATS, photos, addPhoto, updatePhoto, deletePhoto, requests, addRequest, updateRequest, deleteRequest, checkPassword, setPassword, session };
+})();
