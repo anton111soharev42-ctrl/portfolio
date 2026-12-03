@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дак Принт — печать на спортивной форме, Москва</title>
+<meta name="description" content="Студия печати на спортивной экипировке: номера, фамилии, эмблемы, шевроны и вышивка. Онлайн-расчёт стоимости. Москва, Большая Черкизовская, 9к1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)</script>
+<style>
+:root{--bg:#f1f0ec;--paper:#fbfaf7;--ink:#0f0f0f;--mute:#6f6d68;--line:rgba(15,15,15,.12);--acc:#ff3d00;--dark:#0f0f0f;--g:#1a2030;--f:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wrap{padding:0 40px}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 28px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 14px/1 var(--f);letter-spacing:.01em;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.acc-b{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.out:hover{border-color:var(--ink)}
+.btn .ar{transition:transform .3s}.btn:hover .ar{transform:translateX(4px)}
+.sec-h{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:baseline;margin-bottom:60px}
+.sec-h h2{font:300 clamp(36px,5vw,84px)/1 var(--f);letter-spacing:-.045em}
+.sec-h h2 b{font-weight:700}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:32px 40px}
+.pre .big{font:200 clamp(80px,18vw,300px)/.8 var(--f);letter-spacing:-.06em;align-self:flex-end}
+.pre .ln{height:1px;background:var(--line);position:relative}
+.pre .ln i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+html:not(.js) .pre{display:none}
+
+/* header */
+.hd{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;transition:background .4s,backdrop-filter .4s}
+.hd.s{background:rgba(241,240,236,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 15px/1 var(--f);letter-spacing:.14em}
+.logo i{width:10px;height:10px;background:var(--acc);border-radius:2px}
+.hd nav{display:flex;gap:32px}
+.hd nav a{font-size:14px;color:var(--mute);transition:color .3s}
+.hd nav a:hover{color:var(--ink)}
+.hd .tel{font:500 14px var(--f)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:120px 40px 60px;position:relative}
+.hero .eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.hero .eyebrow i{width:32px;height:1px;background:var(--ink)}
+.hero h1{font:200 clamp(44px,6.4vw,112px)/.98 var(--f);letter-spacing:-.055em}
+.hero h1 b{font-weight:700}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block}
+.hero .lead{max-width:460px;margin:34px 0 40px;color:var(--mute);font-size:17px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .stage{position:relative;aspect-ratio:1/1.1;display:grid;place-items:center}
+.hero .stage svg{width:100%;height:100%;overflow:visible}
+.hero .tag{position:absolute;display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hero .tag b{font-weight:700}
+.hero .t1{top:16%;left:-4%}.hero .t2{bottom:16%;right:-2%}
+.hero .meta{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between}
+#press{transform-box:fill-box}
+
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--paper)}
+.mq .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font:300 clamp(22px,2.6vw,40px)/1 var(--f);letter-spacing:-.03em;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq span::after{content:"";width:8px;height:8px;background:var(--acc);border-radius:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* calculator */
+.calc{padding:140px 0 120px}
+.steps{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:start}
+.step{margin-bottom:56px}
+.step-h{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.step-h b{font:500 12px var(--mono);color:var(--acc)}
+.step-h h3{font:500 22px/1.2 var(--f);letter-spacing:-.02em}
+.items{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.it{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:border-color .3s,background .3s,transform .3s}
+.it:hover{transform:translateY(-3px)}
+.it svg{width:64px;height:64px}
+.it svg path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;transition:fill .3s}
+.it span{font-size:14px;font-weight:500}
+.it .cnt{position:absolute;top:8px;right:8px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:500 11px/20px var(--mono);text-align:center;padding:0 5px;transform:scale(0);transition:transform .3s}
+.it .cnt.on{transform:scale(1)}
+.it.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.it.on svg path{stroke:var(--bg)}
+.zones{display:flex;flex-direction:column}
+.zn{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.sw{position:relative;width:46px;height:26px;border-radius:13px;background:rgba(15,15,15,.12);cursor:pointer;transition:background .3s;border:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.zn.on .sw{background:var(--acc)}
+.zn.on .sw::after{transform:translateX(20px)}
+.zn .nm{font-weight:500;cursor:pointer}
+.zn .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+.zn .pr{font:500 16px var(--f);white-space:nowrap;min-width:70px;text-align:right}
+.zn .ex{grid-column:2/-1;display:none;gap:10px;flex-wrap:wrap}
+.zn.on .ex{display:flex}
+.sel{position:relative;flex:1 1 280px}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;padding:13px 40px 13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:14px}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.inp{flex:1 1 160px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:14px;outline:none;transition:border-color .3s}
+.inp:focus{border-color:var(--ink)}
+.qty{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.qty .st{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+.qty .st button{width:48px;height:48px;border:0;background:none;font-size:22px;cursor:pointer}
+.qty .st input{width:64px;text-align:center;border:0;background:none;font:500 18px var(--f);outline:none}
+.qty p{color:var(--mute);font-size:14px;max-width:340px}
+
+.side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.pv{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden}
+.pv .tg{position:absolute;top:16px;right:16px;display:flex;background:var(--bg);border-radius:99px;padding:3px;z-index:2}
+.pv .tg button{border:0;background:none;padding:7px 14px;border-radius:99px;font-size:12px;cursor:pointer;transition:background .3s,color .3s}
+.pv .tg button.on{background:var(--ink);color:var(--bg)}
+.pv .ttl{position:absolute;top:22px;left:20px}
+.pv svg{width:100%;height:auto;display:block;margin-top:24px}
+.pv .hint{text-align:center;margin-top:6px}
+.g-body{fill:var(--g);stroke:rgba(255,255,255,.08);stroke-width:1}
+.g-det{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2}
+.hot{cursor:pointer}
+.hot circle{fill:rgba(255,61,0,.15);stroke:var(--acc);stroke-width:1.2;stroke-dasharray:3 3}
+.hot path{stroke:var(--acc);stroke-width:1.6}
+.hot .pulse{animation:pl 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.sum{background:var(--ink);color:var(--bg);border-radius:22px;padding:24px}
+.sum .rows{display:flex;flex-direction:column;gap:12px;margin:14px 0 18px;max-height:220px;overflow:auto}
+.sum .row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.sum .row small{display:block;color:#9a9893;font-size:12px}
+.sum .empty{color:#9a9893;font-size:14px}
+.sum .tot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+.sum .tot strong{font:300 46px/1 var(--f);letter-spacing:-.04em}
+.sum .note{color:#9a9893;font-size:12px;margin-top:10px}
+.sum form{display:grid;gap:8px;margin-top:18px}
+.sum form input{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--bg);outline:none}
+.sum form input:focus{border-color:rgba(255,255,255,.5)}
+.sum form .btn{width:100%;margin-top:4px}
+.sum .ok{display:none;padding:16px;border-radius:12px;background:rgba(255,61,0,.14);font-size:14px;margin-top:18px}
+
+/* price */
+.price{padding:120px 0;background:var(--paper);border-top:1px solid var(--line)}
+.pl-grp{display:grid;grid-template-columns:200px 1fr;gap:40px;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:56px}
+.pl-grp h3{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pl-row{display:grid;grid-template-columns:1fr auto;gap:30px;padding:20px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s}
+.pl-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .4s}
+.pl-row:hover{padding-left:20px}
+.pl-row:hover::before{width:3px}
+.pl-row b{font:500 19px/1.3 var(--f);letter-spacing:-.01em}
+.pl-row p{color:var(--mute);font-size:14px;margin-top:4px}
+.pl-row .p{font:300 30px/1 var(--f);letter-spacing:-.03em;white-space:nowrap}
+.pl-row .p small{font-size:14px;color:var(--mute);margin-right:6px}
+
+/* works */
+.works{background:var(--dark);color:var(--bg);padding:130px 0 120px}
+.works .sec-h .mono{color:#8d8b86}
+.wk{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.wk figure{position:relative;overflow:hidden;border-radius:14px;background:#1b1b1b}
+.wk figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wk figure:hover img{transform:scale(1.05)}
+.wk figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px}
+.w1{grid-column:span 5;aspect-ratio:4/5}.w2{grid-column:span 4;aspect-ratio:3/4}.w3{grid-column:span 3;aspect-ratio:3/4}
+.w4{grid-column:span 3;aspect-ratio:3/4}.w5{grid-column:span 5;aspect-ratio:4/3}.w6{grid-column:span 4;aspect-ratio:3/4}
+.w7{grid-column:span 4;aspect-ratio:3/4}.w8{grid-column:span 4;aspect-ratio:3/4}.w9{grid-column:span 4;aspect-ratio:3/4}
+.js .wk figure{clip-path:inset(100% 0 0 0)}
+
+/* process */
+.proc{padding:130px 0}
+.pr-l{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pr-i{padding:34px 28px 10px 0;position:relative}
+.pr-i+.pr-i{padding-left:28px;border-left:1px solid var(--line)}
+.pr-i .n{font:200 76px/1 var(--f);letter-spacing:-.05em;color:var(--acc)}
+.pr-i h3{font:500 20px/1.2 var(--f);margin:22px 0 10px;letter-spacing:-.02em}
+.pr-i p{color:var(--mute);font-size:14px}
+.pr-bar{height:2px;background:var(--ink);transform-origin:left;transform:scaleX(0);margin-top:-1px}
+
+/* reviews */
+.rev{padding:0 0 130px}
+.rv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:280px}
+.rc blockquote{font:300 24px/1.3 var(--f);letter-spacing:-.02em}
+.rc .st{color:var(--acc);letter-spacing:3px}
+
+/* final */
+.fin{background:var(--dark);color:var(--bg);padding:130px 0 0;overflow:hidden}
+.fin-g{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}
+.fin h2{font:200 clamp(42px,6vw,104px)/.98 var(--f);letter-spacing:-.05em}
+.fin h2 b{font-weight:700}
+.fin .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.fin .btn.out{color:var(--bg);border-color:rgba(255,255,255,.2)}
+.fin .btn.out:hover{border-color:#fff}
+.fin dl{display:grid;grid-template-columns:150px 1fr;gap:18px 20px;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
+.fin dt{color:#8d8b86}
+.fin dd a{border-bottom:1px solid rgba(255,255,255,.3)}
+.fin dd a:hover{color:var(--acc);border-color:var(--acc)}
+.wm{font:800 10vw/.8 var(--f);letter-spacing:-.06em;margin-top:120px;white-space:nowrap;display:flex;justify-content:center;overflow:hidden}
+.wm span{display:inline-block}
+.wm .d{color:var(--acc)}
+.legal{display:flex;justify-content:space-between;gap:20px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.14);color:#8d8b86}
+
+.js .rv{opacity:0;transform:translateY(36px)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.js .wk figure{clip-path:none}.mq .tr,.hot .pulse{animation:none}}
+
+/* mobile — в конце */
+@media (max-width:1100px){
+  .steps{display:flex;flex-direction:column;gap:0}
+  .steps>div,.side{display:contents}
+  .step:nth-child(1){order:1}.pv{order:2;margin-bottom:56px}.step:nth-child(2){order:3}.step:nth-child(3){order:4}.sum{order:5}
+  .items{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .hd{padding:14px 16px}
+  .hd nav,.hd .tel{display:none}
+  .pre{padding:20px 16px}
+  .hero{grid-template-columns:1fr;padding:96px 16px 70px;gap:10px}
+  .hero h1{font-size:clamp(38px,11.5vw,64px)}
+  .hero .lead{margin:22px 0 28px;font-size:15px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .hero .stage{max-width:380px;margin:0 auto;width:100%}
+  .hero .t1{left:0;top:0}.hero .t2{right:0}
+  .hero .meta{left:16px;right:16px}
+  .hero .meta span:last-child{display:none}
+  .sec-h{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
+  .calc{padding:90px 0 70px}
+  .items{grid-template-columns:repeat(3,1fr);gap:8px}
+  .it svg{width:48px;height:48px}
+  .it span{font-size:13px}
+  .zn{grid-template-columns:auto 1fr;gap:12px 14px}
+  .zn .pr{grid-column:2;text-align:left}
+  .zn .ex{grid-column:1/-1}
+  .price,.proc,.works{padding:90px 0}
+  .pl-grp{grid-template-columns:1fr;gap:10px}
+  .pl-row .p{font-size:22px}
+  .wk{grid-template-columns:1fr 1fr;gap:8px}
+  .wk figure{grid-column:span 1!important;aspect-ratio:3/4!important}
+  .wk figure.w1,.wk figure.w5{grid-column:1/-1!important;aspect-ratio:4/3!important}
+  .pr-l{grid-template-columns:1fr 1fr}
+  .pr-i,.pr-i+.pr-i{padding:24px 14px 10px 0;border-left:0}
+  .pr-i:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .pr-i .n{font-size:54px}
+  .rv-g{grid-template-columns:1fr}
+  .rev{padding-bottom:90px}
+  .fin{padding-top:90px}
+  .fin-g{grid-template-columns:1fr;gap:40px}
+  .fin dl{grid-template-columns:1fr;gap:4px}
+  .fin dd{margin-bottom:12px}
+  .legal{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="logo"><i></i>DAK PRINT</div>
+  <div class="big" id="preN">00</div>
+  <div><div class="ln"><i id="preL"></i></div><div class="mono" style="margin-top:12px">Готовим пресс…</div></div>
+</div>
+
+<header class="hd" id="hd">
+  <a href="#top" class="logo"><i></i>DAK PRINT</a>
+  <nav><a href="#calc">Расчёт</a><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+  <a class="tel" href="tel:+79652644599">+7 965 264-45-99</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="eyebrow mono"><i></i>Студия печати на спортивной экипировке · Москва</div>
+    <h1>
+      <span class="l"><span>Номера, фамилии</span></span>
+      <span class="l"><span>и эмблемы —</span></span>
+      <span class="l"><span><b>на вашей форме</b></span></span>
+    </h1>
+    <p class="lead">Наносим на футболки, шорты, джемперы, ветровки и куртки. DTF-печать, шевроны и вышивка. Нанесение выдерживает десятки стирок.</p>
+    <div class="ctas">
+      <a href="#calc" class="btn acc-b">Рассчитать стоимость <span class="ar">→</span></a>
+      <a href="#price" class="btn out">Все услуги и цены</a>
+    </div>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 300 340" aria-label="Футболка с номером и фамилией">
+      <path class="g-body" d="M95 20 L128 12 Q150 20 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z"/>
+      <text id="hName" x="150" y="78" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="21" letter-spacing="3">ПРИНТ</text>
+      <text id="hNum" x="150" y="214" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="118" letter-spacing="-4">07</text>
+      <rect id="press" opacity="0" x="70" y="-160" width="160" height="120" rx="6" fill="#d9d7d1" stroke="#0f0f0f" stroke-width="1"/>
+      <rect id="pressHandle" opacity="0" x="140" y="-230" width="20" height="72" fill="#0f0f0f"/>
+    </svg>
+    <div class="tag t1"><span class="acc">●</span> Номер 20–25 см · <b>200 ₽</b></div>
+    <div class="tag t2"><span class="acc">●</span> Фамилия · <b>200 ₽</b></div>
+  </div>
+  <div class="meta mono"><span>★ 4,5 на Яндекс Картах</span><span>Б. Черкизовская, 9к1 · м. Преображенская площадь</span></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr"><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Инициалы и маркировка</span><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Инициалы и маркировка</span></div></div>
+
+<section class="calc wrap" id="calc">
+  <div class="sec-h"><div class="mono rv">[01] — Расчёт</div><h2 class="rv">Соберите форму <b>и узнайте цену</b></h2></div>
+  <div class="steps">
+    <div>
+      <div class="step">
+        <div class="step-h"><b>01</b><h3>Что будем наносить на</h3></div>
+        <div class="items" id="items"></div>
+      </div>
+      <div class="step">
+        <div class="step-h"><b>02</b><h3 id="zTitle">Куда и что наносим</h3></div>
+        <div class="zones" id="zones"></div>
+      </div>
+      <div class="step">
+        <div class="step-h"><b>03</b><h3>Сколько вещей</h3></div>
+        <div class="qty"><div class="st"><button type="button" id="qm" aria-label="Меньше">−</button><input id="qv" type="number" min="1" max="500" value="1" aria-label="Количество"><button type="button" id="qp" aria-label="Больше">+</button></div><p>Для команды можно указать общее количество комплектов. Фамилии и номера у каждого игрока свои — пришлёте список после заявки.</p></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="pv">
+        <div class="ttl mono" id="pvT">Футболка</div>
+        <div class="tg"><button type="button" data-s="front" class="on">Перед</button><button type="button" data-s="back">Спина</button></div>
+        <svg id="pvSvg" viewBox="0 0 300 340"></svg>
+        <div class="hint mono">Нажмите <span class="acc">+</span> на вещи, чтобы добавить нанесение</div>
+      </div>
+      <div class="sum">
+        <div class="mono" style="color:#9a9893">Ваша заявка</div>
+        <div class="rows" id="rows"></div>
+        <div class="tot"><div><div class="mono" style="color:#9a9893">Итого, примерно</div></div><strong id="total">0 ₽</strong></div>
+        <div class="note">Точную цену подтвердим после макета. Действуют скидки и акции.</div>
+        <form id="form" novalidate>
+          <input name="name" placeholder="Имя" autocomplete="name">
+          <input name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
+          <button class="btn acc-b" type="submit">Отправить заявку <span class="ar">→</span></button>
+        </form>
+        <div class="ok" id="ok">Заявка сформирована. Это демо-версия, поэтому она никуда не отправлена. На сайте она придёт студии в мессенджер.</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="sec-h"><div class="mono rv">[02] — Прайс</div><h2 class="rv">Все услуги <b>и цены</b></h2></div>
+    <div id="pl"></div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec-h"><div class="mono rv">[03] — Работы</div><h2 class="rv">Из нашей <b>мастерской</b></h2></div>
+    <div class="wk">
+      <figure class="w1"><img src="img/p08.jpg" alt="Фамилия и номер на игровой футболке" loading="lazy"><figcaption>Фамилия + номер</figcaption></figure>
+      <figure class="w2"><img src="img/p04.jpg" alt="Игровой номер крупным планом" loading="lazy"><figcaption>Игровой номер</figcaption></figure>
+      <figure class="w3"><img src="img/p05.jpg" alt="Круглый шеврон" loading="lazy"><figcaption>Шеврон</figcaption></figure>
+      <figure class="w4"><img src="img/p09.jpg" alt="Комплект формы с номером" loading="lazy"><figcaption>Комплект формы</figcaption></figure>
+      <figure class="w5"><img src="img/p06.jpg" alt="DTF-печать на плёнке" loading="lazy"><figcaption>DTF-печать</figcaption></figure>
+      <figure class="w6"><img src="img/p07.jpg" alt="Партия шевронов" loading="lazy"><figcaption>Тираж шевронов</figcaption></figure>
+      <figure class="w7"><img src="img/p01.jpg" alt="Принт на футболке" loading="lazy"><figcaption>Принт на футболке</figcaption></figure>
+      <figure class="w8"><img src="img/p10.jpg" alt="Тираж футболок" loading="lazy"><figcaption>Тираж для команды</figcaption></figure>
+      <figure class="w9"><img src="img/p02.jpg" alt="Материалы для печати" loading="lazy"><figcaption>Материалы</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="proc wrap">
+  <div class="sec-h"><div class="mono rv">[04] — Как работаем</div><h2 class="rv">Четыре шага <b>до готовой формы</b></h2></div>
+  <div class="pr-bar" id="prBar"></div>
+  <div class="pr-l">
+    <div class="pr-i rv"><div class="n">01</div><h3>Заявка</h3><p>Рассчитайте стоимость на сайте или позвоните — подскажем, как лучше.</p></div>
+    <div class="pr-i rv"><div class="n">02</div><h3>Макет</h3><p>Согласуем шрифт, цвет и расположение. Пришлём фото и видео по запросу.</p></div>
+    <div class="pr-i rv"><div class="n">03</div><h3>Нанесение</h3><p>DTF-печать, сублимационные шевроны, вышивка — под задачу и ткань.</p></div>
+    <div class="pr-i rv"><div class="n">04</div><h3>Выдача</h3><p>Самовывоз с Большой Черкизовской или доставка. Оплата картой или наличными.</p></div>
+  </div>
+</section>
+
+<section class="rev wrap">
+  <div class="sec-h"><div class="mono rv">[05] — Отзывы</div><h2 class="rv">Команды <b>возвращаются</b></h2></div>
+  <div class="rv-g">
+    <div class="rc rv"><div class="st">★★★★★</div><blockquote>«Нанесение очень стойкое, проверено десятками стирок!»</blockquote><div class="mono">Анна · Яндекс Карты</div></div>
+    <div class="rc rv"><div class="st">★★★★★</div><blockquote>«Номера и логотипы на форму. Качество исполнения на высоте!»</blockquote><div class="mono">Олег Артемов · Яндекс Карты</div></div>
+    <div class="rc rv"><div class="st">★★★★★</div><blockquote>«Получили результат даже лучше, чем на макете»</blockquote><div class="mono">Рената · Яндекс Карты</div></div>
+  </div>
+</section>
+
+<section class="fin" id="contacts">
+  <div class="wrap">
+    <div class="fin-g">
+      <div>
+        <div class="mono rv" style="color:#8d8b86;margin-bottom:28px">[06] — Контакты</div>
+        <h2 class="rv">Приносите форму —<br><b>сделаем красиво</b></h2>
+        <div class="ctas rv"><a class="btn acc-b" href="#calc">Рассчитать стоимость <span class="ar">→</span></a><a class="btn out" href="tel:+79652644599">+7 965 264-45-99</a></div>
+      </div>
+      <dl class="rv">
+        <dt>Адрес</dt><dd><a href="https://yandex.ru/maps/org/dak_print/108800886412/" target="_blank" rel="noopener">Москва, Большая Черкизовская ул., 9, корп. 1</a></dd>
+        <dt>Метро</dt><dd>Преображенская площадь — 540 м</dd>
+        <dt>Получение</dt><dd>Самовывоз или доставка</dd>
+        <dt>Оплата</dt><dd>Карта, наличные, безнал, онлайн</dd>
+      </dl>
+    </div>
+    <div class="wm" id="wm" aria-hidden="true"><span>D</span><span>A</span><span>K</span><span>&nbsp;</span><span>P</span><span>R</span><span>I</span><span>N</span><span>T</span><span class="d">.</span></div>
+    <div class="legal mono"><span>© Дак Принт · Печать на ткани</span><span>Демо-версия сайта. Цены и фото — Яндекс Карты</span></div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+
+/* ---------- данные: прайс с Яндекс Карт ---------- */
+const LOGO=[['1 цвет (надпись / логотип)',175],['Многоцветный DTF до 25×25 см',400],['Многоцветный DTF до 30×30 см',550]];
+const Z={
+  emblem:{n:'Эмблема',d:'Логотип клуба или команды',o:[['DTF-логотип до 95×95 мм',200],['Сублимационный шеврон, пришит по контуру',300]]},
+  chestNum:{n:'Номер на груди',d:'Высота 7–10 см',o:[['Номер 7–10 см',125]],inp:'num'},
+  surname:{n:'Фамилия',d:'На спине, над номером',o:[['Фамилия',200]],inp:'name'},
+  backNum:{n:'Игровой номер',d:'На спине, 20–25 см',o:[['Номер 20–25 см',200]],inp:'num'},
+  chestLogo:{n:'Надпись / логотип на груди',d:'Название команды, спонсор',o:LOGO},
+  backLogo:{n:'Надпись / логотип на спине',d:'Под номером или вместо него',o:LOGO},
+  legNum:{n:'Номер 7–10 см',d:'Игровой номер',o:[['Номер 7–10 см',125]],inp:'num'},
+  initials:{n:'Инициалы / маркировка',d:'Чтобы не перепутать форму',o:[['Печать 3–6 см',75],['Вышивка номера 4 см',250]]}
+};
+const TOP=c=>`M95 20 L128 12 Q150 ${c} 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z`;
+const LONG=c=>`M95 20 L128 12 Q150 ${c} 172 12 L205 20 L248 48 L285 252 L256 260 L215 115 L215 322 L85 322 L85 115 L44 260 L15 252 L52 48 Z`;
+const SHORTS=()=>'M78 70 L222 70 L242 236 L162 246 L150 150 L138 246 L58 236 Z';
+const PANTS=()=>'M92 22 L208 22 L224 322 L166 322 L150 96 L134 322 L76 322 Z';
+const topZ=[['emblem','front',186,84],['chestNum','front',114,92],['chestLogo','front',150,160],['initials','front',192,296],['surname','back',150,74],['backNum','back',150,170],['backLogo','back',150,272]];
+const I={
+  tee:{n:'Футболка',sh:TOP,z:topZ,ic:'M22 18 L36 12 Q50 20 64 12 L78 18 L92 34 L82 46 L74 40 L74 88 L26 88 L26 40 L18 46 L8 34 Z'},
+  shorts:{n:'Шорты',sh:SHORTS,z:[['emblem','front',196,104],['legNum','front',100,196],['initials','front',204,206]],det:'M78 86 H222',ic:'M18 20 H82 L90 80 L56 84 L50 46 L44 84 L10 80 Z'},
+  jumper:{n:'Джемпер',sh:LONG,z:topZ,det:'M85 300 H215',ic:'M26 16 L40 10 Q50 16 60 10 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z'},
+  pants:{n:'Брюки',sh:PANTS,z:[['emblem','front',182,62],['legNum','front',116,130],['initials','front',186,292]],det:'M92 38 H208',ic:'M28 8 H72 L80 92 L58 92 L50 36 L42 92 L20 92 Z'},
+  wind:{n:'Ветровка',sh:LONG,z:[['emblem','front',186,84],['chestLogo','front',150,160],['initials','front',192,296],['surname','back',150,74],['backNum','back',150,170],['backLogo','back',150,272]],det:'M150 26 V322',hood:true,ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90'},
+  jacket:{n:'Куртка',sh:LONG,z:[['emblem','front',190,84],['chestLogo','front',114,92],['initials','front',192,296],['surname','back',150,74],['backLogo','back',150,200]],det:'M150 22 V322 M95 230 H130 M170 230 H205',collar:true,ic:'M26 16 L38 8 H62 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 10 V90'}
+};
+const KEYS=Object.keys(I);
+const S={cur:'tee',side:'front',name:'ИВАНОВ',num:'10',cfg:{}};
+KEYS.forEach(k=>S.cfg[k]={q:1,z:{}});
+
+/* ---------- шаг 1: вещи ---------- */
+const itemsEl=$('#items');
+KEYS.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='it';b.dataset.k=k;
+  b.innerHTML=`<i class="cnt"></i><svg viewBox="0 0 100 100"><path d="${I[k].ic}"/></svg><span>${I[k].n}</span>`;
+  b.onclick=()=>{S.cur=k;S.side='front';render(true)};itemsEl.appendChild(b)});
+
+/* ---------- шаг 2: зоны ---------- */
+const zonesEl=$('#zones');
+function zonePrice(k,zk){const v=S.cfg[k].z[zk];return v==null?0:Z[zk].o[v][1]}
+function itemSum(k){return Object.keys(S.cfg[k].z).reduce((a,zk)=>a+zonePrice(k,zk),0)}
+function renderZones(){
+  const it=I[S.cur];zonesEl.innerHTML='';$('#zTitle').textContent='Куда и что наносим — '+it.n.toLowerCase();
+  it.z.forEach(([zk,side])=>{const z=Z[zk],on=S.cfg[S.cur].z[zk]!=null,v=S.cfg[S.cur].z[zk]??0;
+    const name=zk==='legNum'&&S.cur==='pants'?'Номер на бедре':z.n;
+    const row=document.createElement('div');row.className='zn'+(on?' on':'');row.dataset.z=zk;
+    const sel=z.o.length>1?`<label class="sel"><select aria-label="Вариант: ${name}">${z.o.map((o,i)=>`<option value="${i}" ${i===v?'selected':''}>${o[0]} — ${rub(o[1])}</option>`).join('')}</select></label>`:'';
+    const inp=z.inp==='name'?`<input class="inp" data-i="name" maxlength="14" value="${S.name}" placeholder="Фамилия для макета">`:z.inp==='num'?`<input class="inp" data-i="num" maxlength="2" inputmode="numeric" value="${S.num}" placeholder="Номер">`:'';
+    row.innerHTML=`<button type="button" class="sw" aria-label="${name}" aria-pressed="${on}"></button><div class="nm">${name}<small>${z.d} · ${side==='front'?'перед':'спина'}</small></div><div class="pr">${z.o.length>1&&!on?'от ':''}${rub(on?z.o[v][1]:z.o[0][1])}</div>${sel||inp?`<div class="ex">${sel}${inp}</div>`:''}`;
+    zonesEl.appendChild(row)});
+}
+zonesEl.addEventListener('click',e=>{const r=e.target.closest('.zn');if(!r)return;if(e.target.closest('.sw')||e.target.closest('.nm'))toggle(r.dataset.z)});
+zonesEl.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const zk=e.target.closest('.zn').dataset.z;S.cfg[S.cur].z[zk]=+e.target.value;focusSide(zk);render()}});
+zonesEl.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i)return;
+  if(i==='num'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,2);S.num=e.target.value}else{S.name=e.target.value.toUpperCase()}
+  $$('.inp[data-i="'+i+'"]').forEach(x=>{if(x!==e.target)x.value=i==='num'?S.num:S.name});
+  if(i==='name')S.side='back';drawPreview(false)});
+function focusSide(zk){const z=I[S.cur].z.find(a=>a[0]===zk);if(z)S.side=z[1]}
+function toggle(zk){const c=S.cfg[S.cur].z;if(c[zk]!=null)delete c[zk];else c[zk]=0;focusSide(zk);render()}
+
+/* ---------- превью ---------- */
+const pv=$('#pvSvg');
+function mark(zk,v,x,y){
+  const W='#fff';
+  switch(zk){
+    case 'emblem':return v===0?`<g transform="translate(${x} ${y})"><circle r="15" fill="${W}"/><path d="M0 -9 L3 -2 L10 -2 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -2 L-3 -2Z" fill="var(--acc)"/></g>`
+      :`<g transform="translate(${x} ${y})"><path d="M-15 -16 H15 V2 Q15 14 0 20 Q-15 14 -15 2 Z" fill="var(--acc)" stroke="${W}" stroke-width="1.4" stroke-dasharray="2 2"/><text y="5" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="10">FC</text></g>`;
+    case 'chestNum':case 'legNum':return `<text x="${x}" y="${y+10}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="30">${S.num||'10'}</text>`;
+    case 'backNum':return `<text x="${x}" y="${y+40}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="112" letter-spacing="-4">${S.num||'10'}</text>`;
+    case 'surname':{const t=(S.name||'ФАМИЛИЯ').slice(0,14);const fs=Math.min(22,190/(t.length*.78));return `<text x="${x}" y="${y+7}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="${fs.toFixed(1)}" letter-spacing="2">${t}</text>`}
+    case 'chestLogo':case 'backLogo':{if(v===0)return `<text x="${x}" y="${y+6}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="700" font-size="17" letter-spacing="4">TEAM</text>`;
+      const s=v===1?60:74;return `<g transform="translate(${x} ${y})"><rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="url(#mc)"/><text y="5" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="13">LOGO</text></g>`}
+    case 'initials':return v===0?`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="700" font-size="11">И.И.</text>`
+      :`<g><text x="${x}" y="${y+4}" text-anchor="middle" fill="var(--acc)" font-family="Manrope" font-weight="800" font-size="13">${S.num||'10'}</text><path d="M${x-10} ${y+8} H${x+10}" stroke="var(--acc)" stroke-dasharray="1.5 1.5"/></g>`;
+  }return ''
+}
+function drawPreview(anim){
+  const it=I[S.cur],c=S.side==='front'?30:18;
+  let h=`<defs><linearGradient id="mc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ffb800"/><stop offset="1" stop-color="#2b6bff"/></linearGradient></defs>`;
+  if(it.hood&&S.side==='back')h+=`<path class="g-body" d="M118 14 Q150 -18 182 14 Q150 30 118 14Z"/>`;
+  h+=`<path class="g-body" d="${it.sh(c)}"/>`;
+  if(it.det&&(S.side==='front'||!/V322/.test(it.det)))h+=`<path class="g-det" d="${S.side==='front'?it.det:it.det.replace(/M150 \d+ V322/,'')}"/>`;
+  if(it.collar)h+=`<path class="g-det" d="M128 12 L136 0 H164 L172 12"/>`;
+  h+='<g id="mk">';
+  it.z.filter(z=>z[1]===S.side).forEach(([zk,,x,y])=>{const v=S.cfg[S.cur].z[zk];
+    if(v!=null)h+=`<g class="m" data-z="${zk}" style="cursor:pointer">${mark(zk,v,x,y)}</g>`;
+    else h+=`<g class="hot" data-z="${zk}"><circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle cx="${x}" cy="${y}" r="9"/><path d="M${x-4} ${y}H${x+4}M${x} ${y-4}V${y+4}"/><title>${Z[zk].n}</title></g>`});
+  h+='</g>';pv.innerHTML=h;
+  $$('.pv .tg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.side));
+  $('#pvT').textContent=it.n+' · '+(S.side==='front'?'перед':'спина');
+  if(anim&&window.gsap&&!RM)gsap.from('#pvSvg #mk .m',{scale:.6,opacity:0,transformOrigin:'center',duration:.5,ease:'back.out(2)',stagger:.04});
+}
+pv.addEventListener('click',e=>{const g=e.target.closest('[data-z]');if(g)toggle(g.dataset.z)});
+$$('.pv .tg button').forEach(b=>b.onclick=()=>{S.side=b.dataset.s;drawPreview(true)});
+
+/* ---------- кол-во и итог ---------- */
+const qv=$('#qv');
+const setQ=n=>{S.cfg[S.cur].q=Math.max(1,Math.min(500,n||1));render()};
+$('#qm').onclick=()=>setQ(S.cfg[S.cur].q-1);$('#qp').onclick=()=>setQ(S.cfg[S.cur].q+1);qv.onchange=()=>setQ(+qv.value);
+const totEl=$('#total');let shown=0;
+function renderSum(){
+  const rows=$('#rows');let tot=0,h='';
+  KEYS.forEach(k=>{const s=itemSum(k);if(!s)return;const q=S.cfg[k].q;tot+=s*q;
+    const list=Object.keys(S.cfg[k].z).map(zk=>Z[zk].n.toLowerCase()).join(', ');
+    h+=`<div class="row"><div>${I[k].n} × ${q}<small>${list}</small></div><div>${rub(s*q)}</div></div>`});
+  rows.innerHTML=h||'<div class="empty">Выберите вещь и включите нанесения — здесь появится расчёт.</div>';
+  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>totEl.textContent=rub(Math.round(o.v))});}else totEl.textContent=rub(tot);
+  shown=tot;
+}
+function render(anim){
+  $$('.it').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===S.cur);const n=Object.keys(S.cfg[k].z).length;const c=b.querySelector('.cnt');c.textContent=n;c.classList.toggle('on',n>0)});
+  qv.value=S.cfg[S.cur].q;renderZones();drawPreview(anim!==false);renderSum();
+}
+render(false);
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target;if(!f.phone.value.trim()){f.phone.focus();f.phone.style.borderColor='var(--acc)';return}f.style.display='none';$('#ok').style.display='block'};
+
+/* ---------- прайс ---------- */
+const PL=[
+ ['Номера',[['Номер 20–25 см','Игровой номер на футболку',200],['Номер 7–10 см','Игровой номер на шорты',125],['Номер 3–6 см / инициалы','Маркировочный номер на разные изделия',75]]],
+ ['Фамилии и надписи',[['Фамилия','Нанесение фамилии на игровую футболку',200],['Надпись на груди','Надпись или логотип в 1 цвет',175],['Надпись на спине','Надпись или логотип в 1 цвет',175]]],
+ ['Логотипы и эмблемы',[['Эмблема (DTF-логотип до 95×95 мм)','Эмблема или логотип на вашу форму',200],['Многоцветный логотип DTF до 25×25 см','На груди или спине',400],['Многоцветный логотип DTF до 30×30 см','На груди или спине',550]]],
+ ['Шевроны и вышивка',[['Сублимационный шеврон','Вырезается лазером и пришивается по контуру на вышивальной машине',300],['Вышивка номера 4 см','Маркировочный номер вышивкой',250]]]
+];
+$('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b>${b}</b><p>${p}</p></div><div class="p"><small>за 1 шт.</small>${rub(c)}</div></div>`).join('')}</div></div>`).join('');
+
+/* ---------- прелоадер ---------- */
+const pre=$('#pre');let started=false;
+function start(){if(started)return;started=true;
+  if(!window.gsap){pre.remove();return}
+  gsap.to(pre,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut',onComplete:()=>pre.remove()});
+  gsap.from('.hero h1 .l>span',{yPercent:110,duration:1.2,ease:'expo.out',stagger:.1,delay:.35});
+  gsap.from('.hero .eyebrow,.hero .lead,.hero .ctas,.hero .meta',{opacity:0,y:20,duration:1,stagger:.08,delay:.7});
+  gsap.from('.hero .stage svg .g-body',{opacity:0,y:30,duration:1.2,ease:'expo.out',delay:.5});
+  gsap.from('.hero .tag',{opacity:0,scale:.8,duration:.8,ease:'back.out(2)',stagger:.15,delay:1.6});
+  heroLoop();
+}
+setTimeout(start,4000);
+if(window.gsap&&!RM){const o={v:0};gsap.to('#preL',{scaleX:1,duration:1.5,ease:'power2.inOut'});
+  gsap.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>$('#preN').textContent=String(Math.round(o.v)).padStart(2,'0'),onComplete:()=>setTimeout(start,150)})}
+else start();
+
+/* hero: пресс печатает номер и фамилию */
+function heroLoop(){
+  if(RM||!window.gsap)return;
+  const nums=['07','10','23','45','99'],names=['ПРИНТ','ИВАНОВ','КАПИТАН','ДАК','СМИРНОВ'];let i=0;
+  const tl=gsap.timeline({repeat:-1,repeatDelay:1.4,delay:1.2});
+  gsap.set(['#press','#pressHandle'],{opacity:0});
+  tl.to(['#press','#pressHandle'],{opacity:1,duration:.25})
+    .to(['#press','#pressHandle'],{y:205,duration:.55,ease:'power3.in'},'<')
+    .add(()=>{i=(i+1)%nums.length;$('#hNum').textContent=nums[i];$('#hName').textContent=names[i]})
+    .to(['#press','#pressHandle'],{y:0,duration:.8,ease:'power3.out',delay:.35})
+    .to(['#press','#pressHandle'],{opacity:0,duration:.3},'-=.3')
+    .fromTo(['#hNum','#hName'],{opacity:.2},{opacity:1,duration:.6},'<-.5');
+}
+
+if(!window.gsap||!window.ScrollTrigger){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('.wk figure').forEach(f=>f.style.clipPath='none');return}
+gsap.registerPlugin(ScrollTrigger);
+
+if(window.Lenis&&!RM){const l=new Lenis({lerp:.1});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-70})}}))}
+
+ScrollTrigger.create({start:80,end:'max',onToggle:s=>$('#hd').classList.toggle('s',s.isActive)});
+
+if(RM){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+else ScrollTrigger.batch('.rv',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.08})});
+
+if(!RM)ScrollTrigger.batch('.wk figure',{start:'top 92%',onEnter:b=>gsap.to(b,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',stagger:.1})});
+gsap.to('#prBar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.pr-l',start:'top 85%',end:'bottom 60%',scrub:true}});
+gsap.from('#wm span',{yPercent:100,opacity:0,stagger:.05,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#wm',start:'top 95%'}});
+
+/* вордмарк по ширине */
+const wm=$('#wm');
+const fit=()=>{wm.style.fontSize='100px';const w=[...wm.children].reduce((a,s)=>a+s.getBoundingClientRect().width,0);wm.style.fontSize=(100*wm.clientWidth*.98/w)+'px'};
+fit();document.fonts&&document.fonts.ready.then(()=>{fit();ScrollTrigger.refresh()});addEventListener('resize',fit);
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
