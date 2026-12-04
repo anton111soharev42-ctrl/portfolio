@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--stone);padding:75px 0 40px}
 .pinfo .price{font:600 22px/1 var(--f-disp);margin:20px 0 30px}
 .pinfo .desc{color:#3a3a3a;margin-bottom:30px}
 .sizes{display:flex;gap:10px;margin:12px 0 30px}
-.sizes button{width:52px;height:44px;border:1px solid var(--ash);font:600 13px/1 var(--f-ui)}
+.sizes button{min-width:52px;padding:0 14px;height:44px;border:1px solid var(--ash);font:600 13px/1 var(--f-ui)}
 .sizes button.on{border-color:var(--ink);background:var(--ink);color:#fff}
 .colors{display:flex;gap:12px;margin:12px 0 26px}
 .colors button{width:40px;height:40px;border:1px solid transparent;padding:4px;transition:border-color .3s}
@@ -144,6 +144,8 @@ footer{border-top:1px solid var(--stone);padding:75px 0 40px}
 .colors button:hover i{transform:scale(.85)}
 .colors button.on{border-color:var(--ink)}
 .thumbs{transition:opacity .2s}
+.opt{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-left:10px;vertical-align:middle}
+.card .price.ask{font:600 12px/1.4 var(--f-ui);color:var(--stone);letter-spacing:.04em}
 .specs{margin-top:35px;border-top:1px solid var(--frost)}
 .specs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--frost);font-size:14px}
 .specs span{color:var(--stone)}
@@ -394,7 +396,7 @@ header.solid{background:rgba(249,246,242,.86);backdrop-filter:blur(12px)}
     <div class="sec-head">
       <span class="label" data-r>Каталог</span>
       <h2 class="display split-title">Новинки</h2>
-      <p data-r>Платья, пиджаки и комплекты в размерах S, M, L. Нажмите на модель, чтобы посмотреть все фото и выбрать размер.</p>
+      <p data-r>Платья, костюмы, рубашки с перьями и экокожа в размерах S, M, L. Нажмите на модель, чтобы посмотреть все фото и выбрать размер.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -433,7 +435,7 @@ header.solid{background:rgba(249,246,242,.86);backdrop-filter:blur(12px)}
       <h2 class="display split-title" style="font-size:44px">Доставка</h2>
     </div>
     <div class="cols">
-      <div><div class="num">01</div><h3 class="h-sm">Москва</h3><p>Бесплатная курьерская доставка при заказе от двух вещей. Можно примерить перед оплатой.</p></div>
+      <div><div class="num">01</div><h3 class="h-sm">Москва</h3><p>Бесплатная курьерская доставка при заказе от двух вещей.</p></div>
       <div><div class="num">02</div><h3 class="h-sm">Вся Россия</h3><p>Отправляем СДЭК и Почтой России. Срок — от 2 до 7 дней в зависимости от региона.</p></div>
       <div><div class="num">03</div><h3 class="h-sm">Опт</h3><p>Работаем с байерами и шоурумами. Напишите нам, чтобы получить оптовый прайс.</p></div>
     </div>
@@ -444,7 +446,7 @@ header.solid{background:rgba(249,246,242,.86);backdrop-filter:blur(12px)}
   <div class="wrap">
     <div class="foot">
       <div><a href="#" class="logo" style="color:var(--rust)">erika</a><p style="color:var(--stone);font-size:14px;margin-top:15px;max-width:280px">Женская одежда премиального качества. Каждая модель — со своей фишкой.</p></div>
-      <div><h4 class="label">Каталог</h4><a href="#catalog" onclick="setFilter('Платья')">Платья</a><a href="#catalog" onclick="setFilter('Пиджаки')">Пиджаки</a><a href="#catalog" onclick="setFilter('Комплекты')">Комплекты</a></div>
+      <div><h4 class="label">Каталог</h4><a href="#catalog" onclick="setFilter('Платья')">Платья</a><a href="#catalog" onclick="setFilter('Пиджаки')">Пиджаки</a><a href="#catalog" onclick="setFilter('Комплекты')">Комплекты</a><a href="#catalog" onclick="setFilter('Верх')">Верх</a><a href="#catalog" onclick="setFilter('Низ')">Низ</a><a href="#catalog" onclick="setFilter('Верхняя одежда')">Верхняя одежда</a></div>
       <div><h4 class="label">Покупателям</h4><a href="#delivery">Доставка</a><a href="#delivery">Оптовикам</a><a href="#">Таблица размеров</a></div>
       <div><h4 class="label">Соцсети</h4><a href="https://www.threads.com/@erika_stylee" target="_blank" rel="noopener">Threads</a><a href="https://instagram.com/eka_style__" target="_blank" rel="noopener">Instagram</a></div>
     </div>
@@ -468,6 +470,7 @@ header.solid{background:rgba(249,246,242,.86);backdrop-filter:blur(12px)}
     <div class="sizes" id="mSizes"></div>
     <div class="err" id="mErr"></div>
     <button class="btn" style="width:100%" onclick="addFromModal()">Добавить в корзину</button>
+    <a class="btn btn-ghost" id="mAsk" style="width:100%;display:none" href="https://instagram.com/eka_style__" target="_blank" rel="noopener">Узнать цену в Instagram</a>
     <div class="specs">
       <div><span>Качество</span>Premium</div>
       <div><span>Размеры</span>S, M, L</div>
@@ -493,33 +496,99 @@ header.solid{background:rgba(249,246,242,.86);backdrop-filter:blur(12px)}
 <div class="demo-note">i<span>Демо-версия. Фото и цены — из профиля @erika_stylee в Threads.</span></div>
 
 <script>
+// z('g6',2,3) → ['zimg/g6_2.jpg','zimg/g6_3.jpg']; o(1,2) → old photos of product (img/p{id}_n.jpg)
+const z=(g,...n)=>n.map(k=>`zimg/${g}_${k}.jpg`);
 const P=[
  {id:1,cat:'Платья',name:'Платье-жакет',sub:'Чёрное, на пуговицах',price:8900,n:8,sw:['#111'],badge:'Хит',
   desc:'Лаконичное платье-жакет с коротким рукавом и застёжкой на пуговицы. Подходит и для офиса, и для вечера — достаточно сменить аксессуары.'},
+ {id:10,cat:'Платья',name:'Платье-корсет с перьями',sub:'Съёмная отделка из перьев страуса',price:8900,opt:true,badge:'Новинка',
+  desc:'Корсетное платье, украшенное по нижнему краю густой отделкой из натуральных перьев страуса. Отделка съёмная — платье можно носить и без неё.',
+  colors:[{name:'Чёрный',hex:'#111',ph:z('g13',3,4,5,6,7,9,1)},{name:'Пудровый',hex:'#e7b7a6',ph:z('g13',8,2,1)}]},
+ {id:11,cat:'Платья',name:'Платье бандо корсетное',sub:'Чёрное, плотная ткань',price:7500,sw:['#111'],ph:z('g12',1,3,4,5,6,7,8,9,2),
+  desc:'Платье-бандо с корсетной шнуровкой на спине из плотной, держащей форму ткани. Чёткий силуэт без лишних деталей.'},
+ {id:12,cat:'Платья',name:'Платье с объёмными рукавами',sub:'Пышная юбка, V-вырез',price:7800,
+  desc:'Короткое платье с объёмными рукавами-фонариками и пышной юбкой. Нежный образ на день и на вечер.',
+  colors:[{name:'Молочный',hex:'#f1ead9',ph:z('g14',2,3,4,5,7,8,1)},{name:'Чёрный',hex:'#111',ph:z('g14',6,1)}]},
+ {id:13,cat:'Платья',name:'Платье с вырезом',sub:'Объёмные плечи, кружевной край',price:7900,opt:true,sw:['#111'],ph:z('g7',1,2,3,4,5,6,7),
+  desc:'Чёрное мини-платье с фигурным вырезом на груди, объёмными рукавами и тонкой кружевной отделкой по подолу.'},
+ {id:14,cat:'Платья',name:'Платье кружевное',sub:'Чёрное, миди',price:8500,sw:['#111'],ph:z('g8',1,2,3,4),
+  desc:'Платье-миди из плотного кружева с воротником-стойкой и коротким рукавом. Элегантно без усилий.'},
+ {id:9,cat:'Платья',name:'Платье из экокожи',sub:'Бордо · графит · шоколад',price:6200,badge:'Цена',
+  desc:'Облегающее платье-футляр из мягкой экокожи с коротким рукавом. Три оттенка на выбор — подберите свой.',
+  colors:[{name:'Бордо',hex:'#5a1e22',ph:[11,12,13,14,15,16,1]},{name:'Графит',hex:'#2b2d2c',ph:[7,8,9,10,1]},{name:'Шоколад',hex:'#3d2620',ph:[2,3,4,5,6,1]}]},
+
  {id:2,cat:'Пиджаки',name:'Пиджак с пайетками',sub:'Твид с люрексом',price:8500,n:7,sw:['#1b1b22'],badge:'Новинка',
   desc:'Приталенный пиджак из фактурного твида с мерцающими пайетками. Носите с джинсами днём и с юбкой вечером.'},
- {id:3,cat:'Комплекты',name:'Двойка с бантом',sub:'Блуза и юбка, бежевый принт',price:12500,n:8,sw:['#d8c3a0'],badge:'Premium',
-  desc:'Роскошный комплект: блуза с объёмными рукавами и бантом + юбка макси с цветочным принтом. Лёгкий летящий силуэт.'},
- {id:4,cat:'Комплекты',name:'Кружевная двойка',sub:'Блуза и юбка, чёрный',price:12500,n:10,sw:['#0e0e0e'],badge:'Premium',
-  desc:'Комплект из прозрачного кружева: блуза с бантом и пышными рукавами и юбка макси с воланами. Вечерний образ без лишних усилий.'},
- {id:5,cat:'Комплекты',name:'Кружевная двойка',sub:'Блуза и юбка, бордо',price:12500,n:6,sw:['#6e1424'],badge:'Premium',
-  desc:'Тот же роскошный крой в глубоком винном оттенке. Блуза с бантом и юбка-карандаш — эффектно и женственно.'},
  {id:6,cat:'Пиджаки',name:'Пиджак с камнями',sub:'Чёрный, оверсайз',price:9500,n:7,sw:['#111'],badge:'Premium',
   desc:'Удлинённый пиджак свободного кроя, расшитый мелкими камнями. Сияет при каждом движении, но остаётся строгим.'},
  {id:7,cat:'Пиджаки',name:'Пиджак с камнями',sub:'Чёрный, приталенный',price:9500,n:3,sw:['#111'],badge:null,
   desc:'Приталенная модель с вышивкой камнями по полочкам и рукавам. Идеален поверх платья или с прямыми брюками.'},
- {id:8,cat:'Комплекты',name:'Комплект с подплечниками',sub:'Жакет и юбка, гипюр',price:8800,n:7,sw:['#111'],badge:null,
-  desc:'Стильный комплект: укороченный жакет с подплечниками и юбка макси с гипюровыми вставками. Чёткая линия плеч и мягкий низ.'},
- {id:9,cat:'Платья',name:'Платье из экокожи',sub:'Бордо · графит · шоколад',price:6200,n:16,sw:['#5a1e22','#3a3a3a','#4a3128'],badge:'Цена',
-  desc:'Облегающее платье-футляр из мягкой экокожи с коротким рукавом. Три оттенка на выбор — подберите свой.',
-  colors:[{name:'Бордо',hex:'#5a1e22',ph:[11,12,13,14,15,16,1]},{name:'Графит',hex:'#2b2d2c',ph:[7,8,9,10,1]},{name:'Шоколад',hex:'#3d2620',ph:[2,3,4,5,6,1]}]}
+ {id:31,cat:'Пиджаки',name:'Жакет из экокожи',sub:'Приталенный, на пуговицах',price:5500,
+  desc:'Приталенный жакет из мягкой экокожи с острым воротником. Отлично сочетается с джинсами и юбками.',
+  colors:[{name:'Шоколад',hex:'#3d2620',ph:z('g2',1,2,3)},{name:'Чёрный',hex:'#111',ph:z('g2',4,5,6)}]},
+ {id:32,cat:'Верх',name:'Свитер с золотой фурнитурой',sub:'Чёрный, пушистый, one size',price:4500,sizes:['42–48'],sw:['#111'],ph:z('g1',1,2),
+  desc:'Пушистый свитер-водолазка с золотой брошью-замочком и пуговицами. Новая коллекция, один размер на 42–48.'},
+
+ {id:3,cat:'Комплекты',name:'Двойка с бантом',sub:'Блуза и юбка, бежевый принт',price:12500,n:8,sw:['#d8c3a0'],badge:'Premium',
+  desc:'Роскошный комплект: блуза с объёмными рукавами и бантом + юбка макси с цветочным принтом. Лёгкий летящий силуэт.'},
+ {id:4,cat:'Комплекты',name:'Кружевная двойка',sub:'Блуза и юбка',price:12500,badge:'Premium',
+  desc:'Комплект из прозрачного кружева: блуза с бантом и пышными рукавами и юбка. Вечерний образ без лишних усилий.',
+  colors:[{name:'Чёрный',hex:'#0e0e0e',ph:Array.from({length:10},(_,i)=>`img/p4_${i+1}.jpg`)},{name:'Бордо',hex:'#6e1424',ph:Array.from({length:6},(_,i)=>`img/p5_${i+1}.jpg`)}]},
+ {id:8,cat:'Комплекты',name:'Комплект с подплечниками',sub:'Жакет и юбка, гипюр',price:8800,
+  desc:'Стильный комплект: жакет с подплечниками и юбка макси с гипюровыми вставками. Чёткая линия плеч и мягкий низ.',
+  colors:[{name:'Чёрный',hex:'#111',price:8800,ph:[1,2,3,4,5,6,7]},{name:'Молочный',hex:'#f3efe6',price:8200,ph:z('g15',1,2,3,5,4)}]},
+ {id:17,cat:'Комплекты',name:'Костюм с подплечниками',sub:'Блуза и юбка-годе',price:9200,opt:true,
+  desc:'Костюм премиального качества: блуза с подплечниками и поясом и длинная юбка-годе. Струящаяся ткань, женственный силуэт.',
+  colors:[{name:'Чёрный',hex:'#111',ph:z('g19',1,3,4,5,2,8)},{name:'Шоколад',hex:'#3d2620',ph:[...z('g19',6,7,9,10),...z('g20',1,2,3,4)]}]},
+ {id:15,cat:'Комплекты',name:'Двойка с леопардовым принтом',sub:'Жакет и юбка, эко-мех',price:9600,sw:['#c9a26a'],ph:z('g16',2,3,4,5,6,1,7,8,9),
+  desc:'Костюм-двойка с леопардовым принтом из материала с фактурой короткого меха (эко-мех): жакет и юбка-мини.'},
+ {id:19,cat:'Комплекты',name:'Трикотажный костюм с брюками',sub:'Рубчик, золотые пуговицы',price:5900,
+  desc:'Костюм из трикотажа в рубчик: удлинённый кардиган с золотыми пуговицами и широкие брюки.',
+  colors:[{name:'Шоколад',hex:'#3d2620',ph:z('g21',10,11,12,13,7,8,9)},{name:'Чёрный',hex:'#111',ph:z('g22',4,5,1,2,3,6)}]},
+ {id:18,cat:'Комплекты',name:'Трикотажный костюм с юбкой',sub:'Шоколад, золотые пуговицы',price:6200,sw:['#3d2620'],ph:z('g21',1,2,4,5,3,6),
+  desc:'Трикотажный костюм: приталенный жакет с воротником и золотыми пуговицами и юбка-макси в тон.'},
+ {id:20,cat:'Комплекты',name:'Бархатный комбинезон',sub:'Открытая спина, широкие брюки',price:6500,
+  desc:'Комбинезон из мягкого бархата с глубоким вырезом, открытой спиной и широкими брюками. Пояс с металлической пряжкой.',
+  colors:[{name:'Чёрный',hex:'#111',ph:z('g23',2,4,6,7,1,3,5)},{name:'Шоколад',hex:'#3d2620',ph:z('g24',1,3,4,5,2)},{name:'Красный',hex:'#a3141c',ph:z('g25',1,2,3,4,5)}]},
+
+ {id:21,cat:'Верх',name:'Водолазка со стразами',sub:'С подплечниками',price:3800,
+  desc:'Облегающая водолазка, расшитая мелкими стразами, с аккуратными подплечниками.',
+  colors:[{name:'Бордо',hex:'#7a1530',ph:z('g18',2,8,1)},{name:'Чёрный',hex:'#111',ph:z('g18',7,3)},{name:'Шоколад',hex:'#3d2620',ph:z('g18',6,5)},{name:'Молочный',hex:'#f1ead9',ph:z('g18',4,3)}]},
+ {id:22,cat:'Верх',name:'Рубашка в клетку с перьями',sub:'Съёмная отделка из перьев страуса',price:8900,
+  desc:'Рубашка в клетку, украшенная по нижнему краю густой отделкой из натуральных перьев страуса (съёмная).',
+  colors:[{name:'Красная клетка',hex:'#8e1a24',ph:z('g11',1,4,2,5,6)},{name:'Серо-голубая клетка',hex:'#8fa3b0',ph:z('g11',7,3,6,5)}]},
+ {id:23,cat:'Верх',name:'Джинсовая рубашка с перьями',sub:'Съёмные манжеты из перьев страуса',price:7500,
+  desc:'Удлинённая джинсовая рубашка с поясом и съёмными манжетами из перьев страуса.',
+  colors:[{name:'Бордо',hex:'#5a1e2a',ph:z('g6',2,3,4,1)},{name:'Зелёный',hex:'#4caf2a',ph:z('g6',7,6,5,1)},{name:'Синий',hex:'#27335a',ph:z('g6',9,8,1)}]},
+ {id:24,cat:'Верх',name:'Лонгслив с перьями',sub:'Съёмные манжеты из перьев страуса',price:null,
+  desc:'Облегающий лонгслив со съёмными манжетами из натуральных перьев страуса.',
+  colors:[{name:'Шоколад',hex:'#3d2620',ph:z('g5',3,1,2)},{name:'Бордо',hex:'#7a1530',ph:z('g5',4,1,2)},{name:'Серый',hex:'#a8a8a8',ph:z('g5',5,1,2)}]},
+
+ {id:25,cat:'Низ',name:'Брюки из экокожи под крокодила',sub:'Шнуровка на поясе',price:5500,
+  desc:'Прямые брюки из экокожи с тиснением под крокодила и шнуровкой спереди.',
+  colors:[{name:'Бордо',hex:'#4a1a1f',ph:[...z('g9',9,8,10),...z('g5',6,7,8)]},{name:'Хаки',hex:'#454530',ph:[...z('g9',2,6,7),...z('g5',9,10,11)]},{name:'Коричневый',hex:'#5b3a24',ph:[...z('g9',4,5,11,12,1,3),...z('g5',12,13,14)]}]},
+ {id:26,cat:'Низ',name:'Шорты из экокожи под крокодила',sub:'Бордо, высокая посадка',price:3500,sw:['#5a1e22'],ph:z('g10',3,4,5,6,7,8,1,2),
+  desc:'Шорты с высокой посадкой из экокожи с фактурой под крокодила.'},
+ {id:27,cat:'Низ',name:'Юбка из лаковой экокожи с перьями',sub:'Съёмная отделка из перьев страуса',price:6500,opt:true,
+  desc:'Мини-юбка из глянцевой лакированной экокожи, украшенная по нижнему краю густой отделкой из натуральных перьев страуса (съёмная).',
+  colors:[{name:'Шоколад',hex:'#3d2620',ph:z('g17',4,2,3,5,1)},{name:'Лайм',hex:'#c9d21e',ph:z('g17',6,1)}]},
+ {id:28,cat:'Низ',name:'Юбка-макси из экокожи',sub:'Шоколад, с разрезом',price:4400,sw:['#3d2620'],ph:z('g3',2,1,3,4,5),
+  desc:'Длинная юбка-карандаш из экокожи с разрезом сзади.'},
+ {id:29,cat:'Низ',name:'Брюки из экокожи',sub:'Чёрные, со шнуровкой',price:5500,sw:['#111'],ph:z('g4',2,1,3,4,5),
+  desc:'Прямые брюки из гладкой экокожи с высокой посадкой и шнуровкой спереди. Качество premium.'},
+
+ {id:30,cat:'Верхняя одежда',name:'Пальто с золотыми пуговицами',sub:'Молочное, свободный крой',price:null,sw:['#efe6d2'],ph:z('g0',6,1,2,3,4,5),
+  desc:'Пальто свободного кроя молочного цвета с золотыми пуговицами-брошами.'}
 ];
 let curColor=null;
 const colorOf=(p,name)=>p.colors&&(p.colors.find(c=>c.name===name)||p.colors[0]);
-const imgs=(p,cn=curColor)=>{const c=colorOf(p,cn);return c?c.ph.map(n=>`img/p${p.id}_${n}.jpg`):Array.from({length:p.n},(_,i)=>`img/p${p.id}_${i+1}.jpg`)};
+const toPath=(p,x)=>typeof x==='number'?`img/p${p.id}_${x}.jpg`:x;
+const imgs=(p,cn=curColor)=>{const c=colorOf(p,cn);if(c)return c.ph.map(x=>toPath(p,x));if(p.ph)return p.ph;return Array.from({length:p.n},(_,i)=>`img/p${p.id}_${i+1}.jpg`)};
+const priceOf=(p,cn)=>{const c=colorOf(p,cn);return c&&c.price!=null?c.price:p.price};
+const priceLabel=p=>{const ps=p.colors?[...new Set(p.colors.map(c=>priceOf(p,c.name)))]:[p.price];if(ps[0]==null)return'По запросу';return(ps.length>1?'от ':'')+rub(Math.min(...ps))};
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
 let filter='Все', cart=[], cur=null, curSize=null;
-try{cart=JSON.parse(localStorage.getItem('erika-cart')||'[]')}catch(e){cart=[]}
+try{cart=JSON.parse(localStorage.getItem('erika-cart')||'[]').filter(c=>{const p=P.find(x=>x.id===c.id);return p&&priceOf(p,c.color)!=null})}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('erika-cart',JSON.stringify(cart))}catch(e){}};
 const $=id=>document.getElementById(id);
 
@@ -532,11 +601,11 @@ function renderGrid(){
   $('grid').innerHTML=P.filter(p=>filter==='Все'||p.cat===filter).map(p=>`
     <article class="card" onclick="openP(${p.id})">
       <div class="ph">${p.badge?`<span class="badge">${p.badge}</span>`:''}
-        <img src="img/p${p.id}_1.jpg" alt="${p.name}" loading="lazy"><img class="alt" src="img/p${p.id}_2.jpg" alt="" loading="lazy">
+        <img src="${imgs(p,null)[0]}" alt="${p.name}" loading="lazy"><img class="alt" src="${imgs(p,null)[1]||imgs(p,null)[0]}" alt="" loading="lazy">
         <div class="quick label">Быстрый просмотр</div></div>
       <div class="info"><div><div class="name">${p.name}</div><div class="sub">${p.sub}</div>
-        <div class="swatches">${p.colors?p.colors.map(c=>`<i title="${c.name}" style="background:${c.hex};cursor:pointer" onclick="event.stopPropagation();openP(${p.id},'${c.name}')"></i>`).join('')+`<span class="sub" style="margin-left:4px;line-height:12px">${p.colors.length} цвета</span>`:p.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
-        <div class="price">${rub(p.price)}</div></div>
+        <div class="swatches">${p.colors?p.colors.map(c=>`<i title="${c.name}" style="background:${c.hex};cursor:pointer" onclick="event.stopPropagation();openP(${p.id},'${c.name}')"></i>`).join('')+`<span class="sub" style="margin-left:4px;line-height:12px">${p.colors.length} ${p.colors.length<5?'цвета':'цветов'}</span>`:p.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
+        <div class="price${p.price==null&&!p.colors?.some(c=>c.price)?' ask':''}">${priceLabel(p)}</div></div>
     </article>`).join('');
 }
 function renderColors(){
@@ -546,15 +615,21 @@ function renderColors(){
 }
 function pickColor(n){
   if(n===curColor)return;curColor=n;renderColors();
-  $('mSub').textContent=n;
+  $('mSub').textContent=n;renderPrice();
   const t=$('thumbs');t.style.opacity=0;
   setTimeout(()=>{t.innerHTML=imgs(cur).map((s,i)=>`<img src="${s}" class="${i?'':'on'}" onclick="showPh(this)" alt="">`).join('');t.style.opacity=1;showPh(t.firstElementChild)},200);
+}
+function renderPrice(){
+  const pr=priceOf(cur,curColor),ask=pr==null;
+  $('mPrice').innerHTML=ask?'Цена по запросу':rub(pr)+(cur.opt?' <span class="opt">оптовая цена</span>':'');
+  document.querySelector('.pinfo .btn').style.display=ask?'none':'';
+  $('mAsk').style.display=ask?'':'none';
 }
 function openP(id,color){
   cur=P.find(p=>p.id===id);curSize=null;curColor=cur.colors?(color||cur.colors[0].name):null;renderColors();
   $('mCat').textContent=cur.cat;$('mName').textContent=cur.name;$('mSub').textContent=curColor||cur.sub;
-  $('mPrice').textContent=rub(cur.price);$('mDesc').textContent=cur.desc;$('mErr').textContent='';
-  $('mSizes').innerHTML=['S','M','L'].map(s=>`<button onclick="pickSize(this,'${s}')">${s}</button>`).join('');
+  renderPrice();$('mDesc').textContent=cur.desc;$('mErr').textContent='';
+  const sz=cur.sizes||['S','M','L'];$('mSizes').innerHTML=sz.map(s=>`<button onclick="pickSize(this,'${s}')">${s}</button>`).join('');if(sz.length===1)pickSize($('mSizes').firstChild,sz[0]);
   $('thumbs').innerHTML=imgs(cur).map((s,i)=>`<img src="${s}" class="${i?'':'on'}" onclick="showPh(this)" alt="">`).join('');
   $('mainPh').src=imgs(cur)[0];
   $('modal').classList.add('on');$('ov').classList.add('on');document.body.style.overflow='hidden';
@@ -577,12 +652,12 @@ function renderCart(){
   $('drBody').innerHTML=cart.length?cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);return`
     <div class="line"><img src="${imgs(p,c.color)[0]}" alt=""><div><div class="n">${p.name}</div><div class="s">${c.color?`<i style="display:inline-block;width:9px;height:9px;background:${colorOf(p,c.color).hex};margin-right:5px"></i>${c.color}`:p.sub} · ${c.size}</div>
     <div class="qty"><button onclick="qty(${i},-1)">−</button>${c.q}<button onclick="qty(${i},1)">+</button></div></div>
-    <div style="text-align:right"><div class="price" style="font:600 14px var(--f-disp)">${rub(p.price*c.q)}</div></div></div>`}).join('')
+    <div style="text-align:right"><div class="price" style="font:600 14px var(--f-disp)">${rub(priceOf(p,c.color)*c.q)}</div></div></div>`}).join('')
     :'<div class="empty">Корзина пуста<br><a href="#catalog" onclick="closeAll()" class="label" style="color:var(--rust);display:inline-block;margin-top:15px">В каталог</a></div>';
   renderFoot();
 }
 function renderFoot(){
-  const items=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+P.find(p=>p.id===c.id).price*c.q,0);
+  const items=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+priceOf(P.find(p=>p.id===c.id),c.color)*c.q,0);
   if(!items){$('drFoot').innerHTML='';return}
   const ship=items>=2?'<b>Доставка по Москве — бесплатно</b>':`Добавьте ещё <b>1 вещь</b> — и доставка по Москве бесплатно`;
   $('drFoot').innerHTML=`<div class="ship">${ship}<div class="bar"><i style="width:${Math.min(items,2)*50}%"></i></div></div>
