@@ -102,7 +102,8 @@ html:not(.js) .pre{display:none}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* carousel */
-.car{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.18)}
+/* карусель: не больше 540px и не выше экрана, на узких окнах уменьшается вместе со страницей */
+.car{width:min(100%,540px,calc(100svh - 190px));justify-self:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.18)}
 .car-vp{overflow:hidden;border-radius:18px;touch-action:pan-y;cursor:grab}
 .car-tr{display:flex;transition:transform .8s cubic-bezier(.7,0,.2,1)}
 .sl{flex:0 0 100%;aspect-ratio:1/1;background:#fff;position:relative;display:grid;place-items:center;overflow:hidden}
