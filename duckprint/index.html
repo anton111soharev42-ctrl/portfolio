@@ -226,6 +226,7 @@ html:not(.js) .pre{display:none}
 .pi-n6,.pi-n10,.pi-n25,.pi-sur{font-family:var(--num);font-weight:400}
 .pi-n6{font-size:12px}.pi-n10{font-size:20px}.pi-n25{font-size:32px}
 .pi-sur{font-size:11px;letter-spacing:.04em}
+.pi-embn{font-family:var(--num);font-size:14px}.pi-embt{font-size:10px}
 .pi-txt{font-size:10px}
 .pi-d25,.pi-d30{background-color:#1b1b1b}
 .pi-d25 em,.pi-d30 em{font-style:normal;background:linear-gradient(90deg,#ff3d00,#ffb800 50%,#2b9bff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -779,9 +780,11 @@ const OPT={
   n10 :{n:'Номер 7–10 см',p:125,c:1},
   n6  :{n:'Номер 3–6 см',p:75,c:1},
   emb :{n:'Эмблема DTF',p:200,d:'до 95×95 мм'},
-  chev:{n:'Сублимационный шеврон',p:300,d:'пришивается по контуру'}
+  chev:{n:'Сублимационный шеврон',p:300,d:'пришивается по контуру'},
+  embn:{n:'Вышивка номера',p:250,c:1,d:'высота 4 см'},
+  embt:{n:'Вышивка надписи',p:0,req:1,c:1,d:'цена по запросу'}
 };
-const PI={sur:'ФАМИЛИЯ',txt:'ЛОГОТИП',d25:'<em>ЛОГОТИП</em>',d30:'<em>ЛОГО<br>ТИП</em>',n25:'24',n10:'24',n6:'24',emb:'<s>★</s>',chev:'<s>★</s>'};
+const PI={sur:'ФАМИЛИЯ',txt:'ЛОГОТИП',d25:'<em>ЛОГОТИП</em>',d30:'<em>ЛОГО<br>ТИП</em>',n25:'24',n10:'24',n6:'24',emb:'<s>★</s>',chev:'<s>★</s>',embn:'24',embt:'НАДПИСЬ'};
 /* цвет нанесения */
 const PC=[['white','Белый','#ffffff'],['black','Чёрный','#111111'],['red','Красный','#e3262b'],['blue','Синий','#1e63e9'],['navy','Тёмно-синий','#16236c'],['yellow','Жёлтый','#ffd400']];
 /* цвет изделия */
@@ -850,10 +853,11 @@ const I={
     brand:{x:-100,y:122},photo:{dir:'img/jumper/',front:{x:-395.5,y:-5.5,w:791.1,h:711},back:{x:-429.7,y:-6,w:859.4,h:712}},
     z:[zc('chL','Грудь, правая сторона — номер','front',-100,170,22,['n6']),zc('chR','На сердце','front',110,150,40,['emb','chev']),{...zc('slR','Правый рукав','front',-323,575,34,SLV),rot:8},{...zc('slL','Левый рукав','front',325,575,34,SLV),rot:-8},zr('bel','Живот','front',0,265,240,55,LOGO3),
        zr('bTop','Спина вверху','back',0,130,247,52,TOP4),zn('bNum','Номер на спине','back',0,300,223,['n25']),zr('bMid','Спина под номером','back',0,470,247,55,LOGO3),zr('bLow','Спина внизу','back',0,565,247,50,LOGO3)]},
-  wind:{n:'Ветровка',long:1,ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90',geo:s=>topGeo('wind',s),vb:[-490,-30,980,860],tb:{front:[100,720],back:[240,730]},prel:1,
-    brand:{x:-110,y:172},photo:{dir:'img/wind/',front:{x:-324.8,y:-6,w:719.6,h:811.9},back:{x:-459.1,y:-6.6,w:918.2,h:803.2}},
-    z:[zc('chL','Грудь, правая сторона — номер','front',-110,220,22,['n6']),zc('chR','На сердце','front',110,205,40,['emb','chev']),{...zc('slR','Правый рукав','front',-252,430,32,SLV),rot:4},{...zc('slL','Левый рукав','front',300,430,32,SLV),rot:-4},
-       zr('bTop','Спина под капюшоном','back',0,300,247,52,TOP4),zn('bNum','Номер на спине','back',0,465,200,['n25']),zr('bLow','Спина внизу','back',0,655,247,55,LOGO3)]},
+  /* ветровка — фото партнёра (JOGEL), 4 цвета; масштаб по ширине корпуса ~47 см; номер 3–6 см — под логотипом */
+  wind:{n:'Ветровка',long:1,cols:['white','black','navy','blue'],ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90',geo:s=>topGeo('wind',s),vb:[-450,-30,900,1040],tb:{front:[120,930],back:[100,950]},
+    photo:{dir:'img/wind/',front:{x:-409.4,y:-10.4,w:838.9,h:970.9},back:{x:-395.3,y:-4.8,w:790.7,h:994.7}},
+    z:[zc('chL','Под логотипом','front',-133,322,24,['embn']),zc('chR','На сердце','front',121,245,46,['chev']),
+       zr('bTop','Спина вверху','back',0,247,300,60,['embt'])]},
   shorts:{n:'Шорты',ic:'M18 20 H82 L90 80 L56 84 L50 46 L44 84 L10 80 Z',geo:s=>botGeo('shorts',s),vb:[-330,-25,660,560],tb:{front:[60,470],back:[60,470]},prel:1,
     photo:{dir:'img/shorts/',front:{x:-291,y:-4.4,w:602,h:508.8},back:{x:-295.2,y:-4.3,w:590.4,h:508.6}},
     z:[zc('lgE','Штанина — эмблема','front',-150,170,38,['emb','chev']),zc('lgN','Штанина — номер','front',150,330,40,['n10','n6']),zr('bW','Сзади под поясом','back',0,110,220,50,['txt']),zc('bN','Сзади на штанине — номер','back',-150,330,40,['n10','n6'])]},
@@ -890,7 +894,7 @@ function ftext(str,x,y,bw,bh,font,attr){
 
 /* ---------- отметки нанесений ---------- */
 const STAR=(r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return p+'Z'};
-const BOX={emb:[100,100],chev:[104,104],n6:[80,62],n10:[140,104],n25:[340,250],sur:[320,74],txt:[236,62],d25:[244,84],d30:[292,104]};
+const BOX={emb:[100,100],chev:[104,104],n6:[80,62],n10:[140,104],n25:[340,250],sur:[320,74],txt:[236,62],d25:[244,84],d30:[292,104],embn:[64,52],embt:[300,60]};
 function markY(z,o,tb){return z.sh==='c'?z.y:Math.min(Math.max(z.y,tb[0]+BOX[o][1]/2),tb[1]-BOX[o][1]/2)}
 function markBox(z,o,tb){const [w,h]=BOX[o],y=markY(z,o,tb);return [z.x-w/2+4,y-h/2+4,z.x+w/2-4,y+h/2-4]}
 function zoneBox(z){if(z.sh==='c')return [z.x-z.r,z.y-z.r,z.x+z.r,z.y+z.r];if(z.sh==='r')return [z.x-z.w/2,z.y-z.h/2,z.x+z.w/2,z.y+z.h/2];return [z.x-150,z.y-z.h/2,z.x+150,z.y+z.h/2]}
@@ -904,6 +908,8 @@ function markArt(z,sel,tb){
     case 'emb':case 'chev':{const R=o==='chev'?48:45;
       h=`<g transform="translate(${x} ${y})"><circle r="${R}" fill="#ff6a1f" stroke="rgba(0,0,0,.18)" stroke-width="2"/>${o==='chev'?`<circle r="${R-6}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.5"/>`:''}<path d="${STAR(21)}" transform="translate(0 -9)" fill="#fff"/>${ftext('ЛОГО',0,24,44,11,LOGOF,'fill="#fff"')}</g>`;break}
     case 'n6':h=ftext(S.num||'24',x,y,70,50,NUMF,`fill="${col}"`);break;
+    case 'embn':h=ftext(S.num||'24',x,y,60,40,NUMF,`fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-dasharray="2 1.5"`);break;
+    case 'embt':h=ftext('НАДПИСЬ',x,y,296,58,WORDF,`fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-dasharray="2 1.5"`);break;
     case 'n10':h=ftext(S.num||'24',x,y,130,90,NUMF,`fill="${col}"`);break;
     case 'n25':h=ftext(S.num||'24',x,y,330,230,NUMF,`fill="${col}"`);break;
     case 'sur':h=ftext(S.name||'ФАМИЛИЯ',x,y,300,58,NUMF,`fill="${col}"`);break;
@@ -918,7 +924,7 @@ function placeholder(z){
   const {x,y}=z;
   if(z.sh==='c'){const s=Math.min(z.r*.42,14);return `<circle class="zpulse" cx="${x}" cy="${y}" r="${z.r}"/><circle class="zf" cx="${x}" cy="${y}" r="${z.r}"/><circle class="zg" cx="${x}" cy="${y}" r="${z.r+6}"/><path class="zp" d="M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}"/>`}
   if(z.sh==='r'){const s=14;return `<rect class="zf" x="${x-z.w/2}" y="${y-z.h/2}" width="${z.w}" height="${z.h}" rx="6"/><rect class="zg" x="${x-z.w/2-6}" y="${y-z.h/2-6}" width="${z.w+12}" height="${z.h+12}" rx="10"/><path class="zp" d="M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}"/>`}
-  return ftext(S.num||'24',x,y,330,z.h,NUMF,'class="zt"')+`<circle cx="${x}" cy="${y}" r="24" fill="var(--acc)"/><circle class="zpulse" cx="${x}" cy="${y}" r="24"/><path class="zpw" d="M${x-11} ${y}H${x+11}M${x} ${y-11}V${y+11}"/>`;
+  return `<rect x="${x-150}" y="${y-z.h/2}" width="300" height="${z.h}" fill="transparent"/>`+ftext(S.num||'24',x,y,330,z.h,NUMF,'class="zt" pointer-events="none"')+`<circle cx="${x}" cy="${y}" r="24" fill="var(--acc)"/><circle class="zpulse" cx="${x}" cy="${y}" r="24"/><path class="zpw" d="M${x-11} ${y}H${x+11}M${x} ${y-11}V${y+11}"/>`;
 }
 
 /* ---------- рисунок изделия ---------- */
@@ -984,7 +990,8 @@ function drawPV(anim){
 }
 function drawColors(){
   const it=I[S.cur],g=it.geo('front');
-  $('#gcol').innerHTML=GC.map(c=>`<button type="button" data-g="${c[0]}" class="${cur().g===c[0]?'on':''}" aria-label="${it.n}: ${c[1].toLowerCase()}" title="${c[1]}">${it.photo?`<img src="${it.photo.dir}t-${c[0]}.webp" alt="" width="54" height="52">`:`<svg viewBox="${it.vb.join(' ')}"><path d="${g.body}" fill="${c[2]}" stroke="rgba(0,0,0,.28)" stroke-width="8"/></svg>`}</button>`).join('');
+  if(it.cols&&!it.cols.includes(cur().g))cur().g=it.cols[0];
+  $('#gcol').innerHTML=GC.filter(c=>!it.cols||it.cols.includes(c[0])).map(c=>`<button type="button" data-g="${c[0]}" class="${cur().g===c[0]?'on':''}" aria-label="${it.n}: ${c[1].toLowerCase()}" title="${c[1]}">${it.photo?`<img src="${it.photo.dir}t-${c[0]}.webp" alt="" width="54" height="52">`:`<svg viewBox="${it.vb.join(' ')}"><path d="${g.body}" fill="${c[2]}" stroke="rgba(0,0,0,.28)" stroke-width="8"/></svg>`}</button>`).join('');
   if(it.photo)['front','back'].forEach(sd=>{const im=new Image();im.src=`${it.photo.dir}${sd}-${cur().g}.webp`});
 }
 $('#gcol').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cur().g=b.dataset.g;save();drawColors();drawPV(false);renderEst()});
@@ -995,7 +1002,7 @@ function openPop(id){
   const z=zoneOf(S.cur,id),sel=cur().z[id];openZ=id;
   pop.innerHTML=`<div class="pop-h"><b>${esc(z.n)}</b><button type="button" class="pop-x" aria-label="Закрыть">×</button></div>`+
     z.o.map(k=>{const o=OPT[k],on=sel&&sel.o===k,cc=on&&sel.c?sel.c:defC();
-      return `<div class="opw${on?' on':''}${on&&o.c?' open':''}" data-o="${k}"><button type="button" class="op"><i class="pi pi-${k}">${PI[k]}</i><span>${o.n}${o.d?`<small>${o.d}</small>`:''}${o.c?'<small>+ выбор цвета</small>':''}</span><b>${o.p} ₽</b></button>`+
+      return `<div class="opw${on?' on':''}${on&&o.c?' open':''}" data-o="${k}"><button type="button" class="op"><i class="pi pi-${k}">${PI[k]}</i><span>${o.n}${o.d?`<small>${o.d}</small>`:''}${o.c?'<small>+ выбор цвета</small>':''}</span><b>${o.req?'по запросу':o.p+' ₽'}</b></button>`+
       (o.c?`<div class="cl"><div class="mono">Цвет нанесения:</div><div class="sws">${PC.map(c=>`<button type="button" class="swc${cc===c[0]?' on':''}" data-c="${c[0]}" style="--sw:${c[2]}" title="${c[1]}" aria-label="${c[1]}"></button>`).join('')}</div></div>`:'')+`</div>`}).join('')+
     (sel?'<button type="button" class="rm">Убрать нанесение</button>':'');
   const mob=innerWidth<=760;pop.classList.toggle('sheet',mob);
@@ -1049,7 +1056,7 @@ function renderEst(){
   KEYS.forEach(k=>{const st=S.items[k],zs=Object.entries(st.z);if(!zs.length&&k!==S.cur)return;
     const it=I[k],G=gc(st.g);let sub=0;
     const rows=zs.map(([id,sel])=>{const z=zoneOf(k,id),o=OPT[sel.o],s=o.p*st.q;sub+=s;
-      return `<tr><td><b>${o.n}</b><small>${esc(z.n)}${o.c?' · цвет: '+pc(sel.c).at(1).toLowerCase():''}</small></td><td class="n">${rub(o.p)}</td><td class="n">${st.q} шт</td><td class="n s">${rub(s)}</td><td class="n"><button type="button" class="x" data-k="${k}" data-z="${id}" aria-label="Убрать: ${o.n}">×</button></td></tr>`}).join('');
+      return `<tr><td><b>${o.n}</b><small>${esc(z.n)}${o.c?' · цвет: '+pc(sel.c).at(1).toLowerCase():''}</small></td><td class="n">${o.req?'по запросу':rub(o.p)}</td><td class="n">${st.q} шт</td><td class="n s">${o.req?'по запросу':rub(s)}</td><td class="n"><button type="button" class="x" data-k="${k}" data-z="${id}" aria-label="Убрать: ${o.n}">×</button></td></tr>`}).join('');
     h+=`<div class="eg" data-k="${k}"><div class="eg-h"><b>${it.n}</b><span class="gdot" style="--sw:${G[2]}"></span><span class="gn">${G[1].toLowerCase()}</span><span class="lbl">Количество:</span><div class="stp"><button type="button" data-a="m" aria-label="Меньше">−</button><input type="number" min="1" max="9999" value="${st.q}" aria-label="Количество: ${it.n}"><button type="button" data-a="p" aria-label="Больше">+</button></div><span class="lbl">шт</span></div>`+
       (zs.length?`<table class="et"><thead><tr><th>Нанесение</th><th class="n">Цена</th><th class="n">Кол-во</th><th class="n">Сумма</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Итого: ${it.n.toLowerCase()} × ${st.q}</td><td class="n s">${rub(sub)}</td><td></td></tr></tfoot></table>`
         :`<p class="eg-e">Нажмите <b class="acc">+</b> на изделии, чтобы добавить нанесение.</p>`)+`</div>`});
