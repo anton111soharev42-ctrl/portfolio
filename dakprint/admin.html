@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Админка — Дак Принт</title>
+<title>Админка — Duck Print</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 <body>
 <section class="login">
   <form id="loginF" autocomplete="off">
-    <a class="logo" href="index.html"><i></i>DAK PRINT</a>
+    <a class="logo" href="index.html"><i></i>DUCK PRINT</a>
     <h1>Вход <b>для студии</b></h1>
     <label class="f">Пароль<input class="inp" type="password" id="lp" autocomplete="current-password" required></label>
     <button class="btn acc" type="submit">Войти</button>
@@ -127,7 +127,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 
 <div class="app">
   <header class="hd">
-    <a class="logo" href="index.html" target="_blank"><i></i>DAK PRINT · админка</a>
+    <a class="logo" href="index.html" target="_blank"><i></i>DUCK PRINT · админка</a>
     <nav class="tabs" role="tablist">
       <button class="tab on" data-t="req" role="tab">Заявки <span class="badge" id="bNew"></span></button>
       <button class="tab" data-t="ph" role="tab">Фото</button>
@@ -196,7 +196,7 @@ $('#rF').onclick=e=>{const b=e.target.closest('button');if(!b)return;rf=b.datase
 function renderReq(){
   const all=DP.requests(),list=rf==='all'?all:all.filter(r=>r.status===rf);
   const nNew=all.filter(r=>r.status==='new').length;$('#bNew').textContent=nNew||'';$('#rCnt').textContent=all.length||'';
-  document.title=(nNew?`(${nNew}) `:'')+'Админка — Дак Принт';
+  document.title=(nNew?`(${nNew}) `:'')+'Админка — Duck Print';
   $('#reqs').innerHTML=list.length?list.map(r=>{
     const d=new Date(r.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const items=(r.items||[]).map(i=>`<div class="it"><b>${esc(i.n)} × ${i.q}</b> — ${rub(i.sum)}<small>${i.zones.map(z=>esc(z.n+(z.v?' ('+z.v+')':''))).join(' · ')}</small></div>`).join('')||'<div class="it"><small>Без расчёта — просит перезвонить</small></div>';

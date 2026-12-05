@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Дак Принт — печать на спортивной форме, Москва</title>
-<meta name="description" content="Студия печати на спортивной экипировке: номера, фамилии, эмблемы, шевроны и вышивка. Онлайн-расчёт стоимости. Москва, Большая Черкизовская, 9к1.">
+<title>Duck Print — нанесение на спортивную экипировку, Москва</title>
+<meta name="description" content="Duck Print — студия печати на спортивной экипировке: эмблемы, фамилии, спонсоры и номера. DTF-печать, термотрансферная плёнка, вышивка. Онлайн-калькулятор. Москва, м. Преображенская площадь.">
+<link rel="icon" href="img/duck.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)</script>
 <style>
-:root{--bg:#f1f0ec;--paper:#fbfaf7;--ink:#0f0f0f;--mute:#6f6d68;--line:rgba(15,15,15,.12);--acc:#ff3d00;--dark:#0f0f0f;--g:#1a2030;--f:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+:root{--bg:#f1f0ec;--paper:#fbfaf7;--ink:#0f0f0f;--mute:#6f6d68;--line:rgba(15,15,15,.12);--acc:#ff3d00;--duck:#ffd21f;--dark:#0f0f0f;--f:'Manrope',system-ui,sans-serif;--c:'Oswald','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -20,50 +21,101 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .wrap{padding:0 40px}
 .acc{color:var(--acc)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 28px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 14px/1 var(--f);letter-spacing:.01em;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 28px;border-radius:99px;background:var(--ink);color:var(--bg);font:600 14px/1 var(--f);letter-spacing:.01em;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .3s,border-color .3s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
 .btn.acc-b{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.out:hover{border-color:var(--ink)}
+.btn.sm{padding:14px 22px}
 .btn .ar{transition:transform .3s}.btn:hover .ar{transform:translateX(4px)}
 .sec-h{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:baseline;margin-bottom:60px}
 .sec-h h2{font:300 clamp(36px,5vw,84px)/1 var(--f);letter-spacing:-.045em}
 .sec-h h2 b{font-weight:700}
+.sec-h p{grid-column:2;color:var(--mute);max-width:620px;margin-top:-30px;font-size:17px}
 
 /* preloader */
 .pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:32px 40px}
+.pre img{height:48px;width:auto}
 .pre .big{font:200 clamp(80px,18vw,300px)/.8 var(--f);letter-spacing:-.06em;align-self:flex-end}
 .pre .ln{height:1px;background:var(--line);position:relative}
 .pre .ln i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
 html:not(.js) .pre{display:none}
 
 /* header */
-.hd{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;transition:background .4s,backdrop-filter .4s}
-.hd.s{background:rgba(241,240,236,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font:800 15px/1 var(--f);letter-spacing:.14em}
-.logo i{width:10px;height:10px;background:var(--acc);border-radius:2px}
-.hd nav{display:flex;gap:32px}
-.hd nav a{font-size:14px;color:var(--mute);transition:color .3s}
-.hd nav a:hover{color:var(--ink)}
-.hd .tel{font:500 14px var(--f)}
+.hd{position:sticky;top:0;z-index:50;background:rgba(241,240,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.hd.s{border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.hd-in{display:flex;align-items:center;gap:26px;padding:12px 40px}
+.brand{display:flex;flex-direction:column;gap:3px;flex:none}
+.brand img{height:44px;width:auto}
+.brand small{font-size:11px;color:var(--mute);letter-spacing:.01em;padding-left:2px}
+.hd nav{display:flex;gap:2px}
+.hd nav a{padding:10px 15px;border-radius:99px;font-size:14px;font-weight:600;color:#3a3936;transition:background .25s,color .25s}
+.hd nav a:hover{background:var(--paper);color:var(--ink)}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:20px}
+.hd .tel{font:700 17px var(--f);white-space:nowrap;letter-spacing:-.01em}
+.burger{display:none;border:0;background:none;font:600 16px var(--f);align-items:center;gap:8px;cursor:pointer;padding:8px 0}
+.burger i{font-style:normal;font-size:22px;line-height:1;transition:transform .3s}
+.hd.open .burger i{transform:rotate(45deg)}
+[hidden]{display:none!important}
+.hd .mnav{display:none}
+
+/* info row */
+.info{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:16px 40px 22px;border-bottom:1px solid var(--line)}
+.info-l{display:flex;flex-direction:column;gap:14px}
+.info-t{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.rate{display:inline-flex;align-items:center;gap:12px;padding:9px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;transition:border-color .3s}
+.rate:hover{border-color:var(--ink)}
+.rate b{font:700 24px/1 var(--f);letter-spacing:-.02em}
+.rate .st{color:#ffb800;letter-spacing:2px;font-size:17px}
+.rate span:last-child{color:var(--mute);font-size:13px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px;color:var(--mute)}
+.facts div{display:flex;flex-direction:column;gap:1px}
+.facts b{color:var(--ink);font-weight:600}
+.facts a b{border-bottom:1px solid var(--line);transition:border-color .3s}
+.facts a:hover b{border-color:var(--ink)}
+.msg{display:flex;gap:10px;flex-wrap:wrap}
+.msg a{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:14px;transition:transform .3s,border-color .3s}
+.msg a:hover{transform:translateY(-2px);border-color:var(--ink)}
+.msg a i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.msg a i svg{width:18px;height:18px}
+.msg .wa i{background:#25d366}.msg .tg i{background:#2aabee}.msg .ph i{background:var(--acc)}
+.minimap{position:relative;height:150px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e6e4de;isolation:isolate}
+.minimap iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.minimap a{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:10px}
+.minimap a span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .3s,color .3s}
+.minimap a:hover span{background:var(--ink);color:var(--bg)}
 
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:120px 40px 60px;position:relative}
-.hero .eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:64px 40px 90px;position:relative}
+.hero .eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:28px}
 .hero .eyebrow i{width:32px;height:1px;background:var(--ink)}
-.hero h1{font:200 clamp(44px,6.4vw,112px)/.98 var(--f);letter-spacing:-.055em}
-.hero h1 b{font-weight:700}
-.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1{font:300 clamp(40px,4.7vw,82px)/1 var(--f);letter-spacing:-.05em}
+.hero h1 b{font-weight:800}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em}
 .hero h1 .l>span{display:inline-block}
-.hero .lead{max-width:460px;margin:34px 0 40px;color:var(--mute);font-size:17px}
+.hero .lead{max-width:540px;margin:30px 0 38px;color:var(--mute);font-size:17px}
+.hero .lead b{color:var(--ink);font-weight:600}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .stage{position:relative;aspect-ratio:1/1.1;display:grid;place-items:center}
-.hero .stage svg{width:100%;height:100%;overflow:visible}
-.hero .tag{position:absolute;display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.hero .tag b{font-weight:700}
-.hero .t1{top:16%;left:-4%}.hero .t2{bottom:16%;right:-2%}
-.hero .meta{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between}
-#press{transform-box:fill-box}
+
+/* carousel */
+.car{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.18)}
+.car-vp{overflow:hidden;border-radius:18px;touch-action:pan-y;cursor:grab}
+.car-tr{display:flex;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.sl{flex:0 0 100%;aspect-ratio:1/1;background:#fff;position:relative;display:grid;place-items:center;overflow:hidden}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:#bdbab3;text-align:center}
+.sl .ph b{font:600 44px/1 var(--c);color:#d6d3cc}
+.sl::after{content:"";position:absolute;inset:14px;border:1.5px dashed #e3e0d9;border-radius:12px;pointer-events:none}
+.sl:has(img)::after{display:none}
+.car-ctl{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 0 6px}
+.cb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px;transition:border-color .3s,background .3s,color .3s}
+.cb:hover{border-color:var(--ink)}
+.cb svg{width:16px;height:16px}
+.dots{display:flex;gap:4px;padding:0 6px}
+.dots button{width:22px;height:22px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#c9c6bf;transition:background .3s,transform .3s}
+.dots button.on::before{background:var(--acc);transform:scale(1.25);box-shadow:0 0 0 5px rgba(255,61,0,.14)}
+.car-cap{text-align:center;font-size:14px;color:var(--mute);padding-bottom:4px;min-height:22px}
 
 /* marquee */
 .mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--paper)}
@@ -74,72 +126,144 @@ html:not(.js) .pre{display:none}
 @keyframes bump{40%{color:var(--acc);transform:scale(1.06)}}
 
 /* calculator */
-.calc{padding:140px 0 120px}
-.steps{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:start}
-.step{margin-bottom:56px}
-.step-h{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.calc{padding:130px 40px 120px}
+.cgrid{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+.cleft{position:sticky;top:104px;display:flex;flex-direction:column;gap:26px}
+.step-h{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .step-h b{font:500 12px var(--mono);color:var(--acc)}
-.step-h h3{font:500 22px/1.2 var(--f);letter-spacing:-.02em}
-.items{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.it{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:border-color .3s,background .3s,transform .3s}
-.it:hover{transform:translateY(-3px)}
-.it svg{width:64px;height:64px}
-.it svg path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;transition:fill .3s}
-.it span{font-size:14px;font-weight:500}
-.it .cnt{position:absolute;top:8px;right:8px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:500 11px/20px var(--mono);text-align:center;padding:0 5px;transform:scale(0);transition:transform .3s}
+.step-h h3{font:600 22px/1.2 var(--f);letter-spacing:-.02em}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.it{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .3s,background .3s,transform .3s,color .3s}
+.it:hover{transform:translateY(-3px);border-color:var(--ink)}
+.it svg{width:50px;height:50px}
+.it svg path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;transition:stroke .3s}
+.it span{font-size:13px;font-weight:600}
+.it .cnt{position:absolute;top:7px;right:7px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:500 11px/20px var(--mono);text-align:center;padding:0 5px;transform:scale(0);transition:transform .3s}
 .it .cnt.on{transform:scale(1)}
 .it.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .it.on svg path{stroke:var(--bg)}
-.zones{display:flex;flex-direction:column}
-.zn{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.sw{position:relative;width:46px;height:26px;border-radius:13px;background:rgba(15,15,15,.12);cursor:pointer;transition:background .3s;border:0}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.zn.on .sw{background:var(--acc)}
-.zn.on .sw::after{transform:translateX(20px)}
-.zn .nm{font-weight:500;cursor:pointer}
-.zn .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
-.zn .pr{font:500 16px var(--f);white-space:nowrap;min-width:70px;text-align:right}
-.zn .ex{grid-column:2/-1;display:none;gap:10px;flex-wrap:wrap}
-.zn.on .ex{display:flex}
-.sel{position:relative;flex:1 1 280px}
-.sel select{appearance:none;-webkit-appearance:none;width:100%;padding:13px 40px 13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:14px}
-.sel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.inp{flex:1 1 160px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:14px;outline:none;transition:border-color .3s}
-.inp:focus{border-color:var(--ink)}
-.qty{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.qty .st{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
-.qty .st button{width:48px;height:48px;border:0;background:none;font-size:22px;cursor:pointer}
-.qty .st input{width:64px;text-align:center;border:0;background:none;font:500 18px var(--f);outline:none}
-.qty p{color:var(--mute);font-size:14px;max-width:340px}
+.howto{list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:h}
+.howto li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14px;color:var(--mute);counter-increment:h}
+.howto li::before{content:counter(h);width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 12px var(--mono);color:var(--ink);background:var(--paper)}
+.howto b{color:var(--ink);font-weight:600}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 16px 16px 20px}
+.mini .mono{color:#9a9893}
+.mini strong{display:block;font:300 30px/1.1 var(--f);letter-spacing:-.03em}
+.mini .btn{padding:12px 16px;font-size:13px}
 
-.side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
-.pv{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden}
-.pv .tg{position:absolute;top:16px;right:16px;display:flex;background:var(--bg);border-radius:99px;padding:3px;z-index:2}
-.pv .tg button{border:0;background:none;padding:7px 14px;border-radius:99px;font-size:12px;cursor:pointer;transition:background .3s,color .3s}
-.pv .tg button.on{background:var(--ink);color:var(--bg)}
-.pv .ttl{position:absolute;top:22px;left:20px}
-.pv svg{width:100%;height:auto;display:block;margin-top:24px}
-.pv .hint{text-align:center;margin-top:6px}
-.g-body{fill:var(--g);stroke:rgba(255,255,255,.08);stroke-width:1}
-.g-det{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2}
-.hot{cursor:pointer}
-.hot circle{fill:rgba(255,61,0,.15);stroke:var(--acc);stroke-width:1.2;stroke-dasharray:3 3}
-.hot path{stroke:var(--acc);stroke-width:1.6}
-.hot .pulse{animation:pl 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pl{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
-.sum{background:var(--ink);color:var(--bg);border-radius:22px;padding:24px}
-.sum .rows{display:flex;flex-direction:column;gap:12px;margin:14px 0 18px;max-height:220px;overflow:auto}
-.sum .row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
-.sum .row small{display:block;color:#9a9893;font-size:12px}
-.sum .empty{color:#9a9893;font-size:14px}
-.sum .tot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
-.sum .tot strong{font:300 46px/1 var(--f);letter-spacing:-.04em}
-.sum .note{color:#9a9893;font-size:12px;margin-top:10px}
-.sum form{display:grid;gap:8px;margin-top:18px}
-.sum form input{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--bg);outline:none}
-.sum form input:focus{border-color:rgba(255,255,255,.5)}
-.sum form .btn{width:100%;margin-top:4px}
-.sum .ok{display:none;padding:16px;border-radius:12px;background:rgba(255,61,0,.14);font-size:14px;margin-top:18px}
+/* preview window */
+.pv{container-type:inline-size;position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(0,0,0,.25)}
+.pv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 0}
+.pv-top h3{font:600 30px/1 var(--c);letter-spacing:.005em}
+.pv-top h3 em{font-style:normal;color:var(--acc)}
+.pv-top .prel{display:inline-block;margin-top:8px}
+.tg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.tg button{border:0;background:none;padding:9px 18px;border-radius:99px;font:600 14px var(--f);cursor:pointer;transition:background .3s,color .3s}
+.tg button.on{background:#7d7d7d;color:#fff}
+.stage{position:relative;height:600px}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.numbox{position:absolute;left:20px;bottom:16px;z-index:3;width:180px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.numbox .mono{color:var(--ink)}
+.numbox label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}
+.numbox input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .3s;font-weight:600}
+.numbox input:focus{border-color:var(--acc)}
+.numbox input.big{font:600 28px/1 var(--c);text-align:center;padding:8px}
+.pv-bot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 18px 20px}
+.gcol{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.gcol button{width:70px;height:62px;border-radius:12px;border:1.5px solid transparent;background:#f6f5f2;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,transform .3s}
+.gcol button:hover{transform:translateY(-2px)}
+.gcol button.on{border-color:var(--ink);background:#fff}
+.gcol svg{width:54px;height:48px}
+
+@container (max-width:960px){.stage>svg{left:190px}.numbox{width:170px}}
+
+/* svg zones */
+.zone{cursor:pointer;outline:none}
+.zf{fill:#c8c8c8;transition:fill .25s}
+.zone:hover .zf,.zone:focus-visible .zf{fill:#b2b2b2}
+.zg{fill:none;stroke:var(--acc);stroke-width:4;stroke-dasharray:14 9;animation:dash 1.1s linear infinite,glow 1.6s ease-in-out infinite}
+.zt{fill:rgba(255,255,255,.05);stroke:var(--acc);stroke-width:3.5;stroke-dasharray:16 8;animation:dash 1.1s linear infinite,glow 1.6s ease-in-out infinite}
+.zp{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round}
+.zpw{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.zpulse{fill:none;stroke:var(--acc);stroke-width:3;animation:pl 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dash{to{stroke-dashoffset:-23}}
+@keyframes glow{50%{stroke-opacity:.2}}
+@keyframes pl{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.zone.on text,.zone.on path,.zone.on circle:not(.mo){pointer-events:none}
+.zone .mo{fill:transparent;stroke:var(--acc);stroke-width:3;stroke-dasharray:8 6;stroke-opacity:0;transition:stroke-opacity .25s}
+.zone.on:hover .mo,.zone.on:focus-visible .mo,.zone.act .mo{stroke-opacity:1}
+.zone.act .zf{fill:#a9a9a9}
+
+/* popover */
+.pop{position:absolute;z-index:10;width:330px;max-width:calc(100% - 16px);background:#fff;border:2px solid #e3262b;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;opacity:0;transform:translateY(6px) scale(.98);pointer-events:none;transition:opacity .2s,transform .2s}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 12px 10px 16px}
+.pop-h b{font:600 18px/1.1 var(--c)}
+.pop-x{width:30px;height:30px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.opw{border-top:1px solid var(--line)}
+.op{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 16px 10px 12px;border:0;background:none;text-align:left;cursor:pointer;transition:background .2s}
+.op:hover{background:#faf6f3}
+.opw.on .op{background:rgba(255,61,0,.08)}
+.op span{font:500 14px/1.25 var(--c);letter-spacing:.01em}
+.op b{font:600 15px var(--f);white-space:nowrap}
+.op span small{display:block;font:400 11px var(--f);color:var(--mute);margin-top:2px}
+.pi{width:60px;height:40px;border-radius:8px;background:#1b1b1b;color:#fff;display:grid;place-items:center;font:600 13px/1 var(--c);font-style:normal;text-align:center;overflow:hidden}
+.pi-emb s,.pi-chev s{width:30px;height:30px;border-radius:50%;background:#ff6a1f;display:grid;place-items:center;text-decoration:none;font-size:14px;color:#fff}
+.pi-chev s{box-shadow:inset 0 0 0 2px #ff6a1f,inset 0 0 0 3.5px #fff}
+.pi-n6{font-size:12px}.pi-n10{font-size:20px}.pi-n25{font-size:32px}
+.pi-sur{font-size:11px;letter-spacing:.04em}
+.pi-txt{font-size:10px}
+.pi-d25,.pi-d30{background-color:#1b1b1b}
+.pi-d25 em,.pi-d30 em{font-style:normal;background:linear-gradient(90deg,#ff3d00,#ffb800 50%,#2b9bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pi-d25{font-size:13px}.pi-d30{font-size:13px;line-height:.95}
+.cl{display:none;padding:2px 16px 14px 84px}
+.opw.open .cl{display:block}
+.cl .mono{color:var(--ink);margin-bottom:8px}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.swc{width:30px;height:30px;border-radius:50%;background:var(--sw);border:1.5px solid rgba(0,0,0,.25);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.swc:hover{transform:scale(1.12)}
+.swc.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc)}
+.pop .rm{width:100%;border:0;border-top:1px solid var(--line);background:none;padding:12px;color:#e3262b;font-weight:600;font-size:14px;cursor:pointer}
+.pop .rm:hover{background:#fff4f2}
+
+/* estimate */
+.est{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px}
+.est-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.est-h h3{font:600 36px/1 var(--c)}
+.est-h .r{display:flex;gap:8px;flex-wrap:wrap}
+.btn.reset{color:#e3262b;border-color:rgba(227,38,43,.35)}
+.btn.reset:hover{border-color:#e3262b;background:#e3262b;color:#fff}
+.eg{border-top:1.5px solid var(--ink);padding:18px 0 10px}
+.eg+.eg{margin-top:12px}
+.eg-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.eg-h>b{font:600 24px/1 var(--c);margin-right:4px}
+.gdot{width:16px;height:16px;border-radius:50%;background:var(--sw);border:1px solid rgba(0,0,0,.2)}
+.eg-h .gn{color:var(--mute);font-size:14px;margin-right:auto}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:#fff}
+.stp button{width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer}
+.stp input{width:62px;text-align:center;border:0;background:none;font:600 17px var(--f);outline:none;-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button{-webkit-appearance:none}
+.eg-h .lbl{font-size:14px;color:var(--mute)}
+.et{width:100%;border-collapse:collapse;font-size:15px}
+.et th{text-align:left;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.et td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.et td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.et .n{text-align:right;white-space:nowrap}
+.et th.n{text-align:right}
+.et td.s{font-weight:700}
+.et tfoot td{border-bottom:0;font-weight:600;padding-top:12px}
+.et .x{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mute);transition:.2s}
+.et .x:hover{border-color:#e3262b;color:#e3262b}
+.eg-e{color:var(--mute);font-size:14px;padding:6px 0 10px}
+.est-tot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:20px;padding:22px 26px;margin-top:18px}
+.est-tot .mono{color:#9a9893}
+.est-tot strong{font:300 52px/1 var(--f);letter-spacing:-.04em}
+.est-tot strong.bump{animation:bump .5s}
+.est-tot form{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px;justify-content:flex-end}
+.est-tot form input{flex:1 1 150px;min-width:0;padding:15px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--bg);outline:none}
+.est-tot form input:focus{border-color:rgba(255,255,255,.55)}
+.est .note{color:var(--mute);font-size:13px;margin-top:12px}
+.est .ok{display:none;padding:16px 18px;border-radius:14px;background:rgba(255,61,0,.1);font-size:14px;margin-top:14px}
 
 .mbar{display:none}
 
@@ -160,11 +284,10 @@ html:not(.js) .pre{display:none}
 .works{background:var(--dark);color:var(--bg);padding:130px 0 120px}
 .works .sec-h .mono{color:#8d8b86}
 .wk{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.wk figure{position:relative;overflow:hidden;border-radius:14px;background:#1b1b1b}
+.wk figure{position:relative;overflow:hidden;border-radius:14px;background:#1b1b1b;cursor:pointer}
 .wk figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .wk figure:hover img{transform:scale(1.05)}
 .wk figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px}
-.wk figure{cursor:pointer}
 .wk figure::after{content:"↗";position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f0f0f;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.3s}
 .wk figure:hover::after{opacity:1;transform:none}
 .wk-more{display:flex;justify-content:center;margin-top:50px}
@@ -210,40 +333,80 @@ html:not(.js) .pre{display:none}
 .map-card p{color:var(--mute);font-size:14px;margin-bottom:12px}
 .wm{font:800 10vw/.8 var(--f);letter-spacing:-.06em;margin-top:100px;white-space:nowrap;display:flex;justify-content:center;overflow:hidden}
 .wm span{display:inline-block}
-.wm .d{color:var(--acc)}
+.wm .d{color:var(--duck)}
 .legal{display:flex;justify-content:space-between;gap:20px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.14);color:#8d8b86}
 
 .js .rv{opacity:0;transform:translateY(36px)}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.js .wk figure{clip-path:none}.mq .tr,.hot .pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.js .wk figure{clip-path:none}.mq .tr,.zpulse,.zg,.zt{animation:none}.car-tr{transition:none}}
 
-/* mobile — в конце */
-@media (max-width:1100px){
-  .steps{display:flex;flex-direction:column;gap:0}
-  .steps>div,.side{display:contents}
-  .step:nth-child(1){order:1}.pv{order:2;margin-bottom:56px}.step:nth-child(2){order:3}.step:nth-child(3){order:4}.sum{order:5}
+/* tablet */
+@media (max-width:1180px){
+  .hd nav a{padding:10px 10px}
+  .cgrid{grid-template-columns:1fr}
+  .cleft{position:static}
   .items{grid-template-columns:repeat(3,1fr)}
+  .howto{display:none}
 }
+@media (max-width:980px){
+  .hd nav{display:none}
+  .burger{display:flex}
+  .hd.open .mnav{display:flex}
+  .hd .mnav{flex-direction:column;padding:4px 16px 16px;gap:2px;border-top:1px solid var(--line)}
+  .mnav a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+  .info{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;gap:36px}
+  .car{max-width:560px;width:100%;margin:0 auto}
+}
+/* mobile — в конце */
 @media (max-width:760px){
   .wrap{padding:0 16px}
-  .hd{padding:14px 16px}
-  .hd nav,.hd .tel{display:none}
+  .hd-in{padding:10px 16px;flex-wrap:wrap;gap:10px 14px}
+  .brand img{height:34px}
+  .hd-r{order:3;width:100%;justify-content:space-between;margin:0}
+  .hd .tel{font-size:16px}
+  .hd-r .btn{padding:13px 18px}
+  .burger{margin-left:auto}
+  .info{padding:14px 16px 18px;gap:14px}
+  .rate{width:100%;justify-content:center}
+  .facts{gap:6px 18px;font-size:13px}
+  .msg a{padding:6px 12px 6px 6px;font-size:13px}
+  .minimap{height:140px}
   .pre{padding:20px 16px}
-  .hero{grid-template-columns:1fr;padding:96px 16px 70px;gap:10px}
-  .hero h1{font-size:clamp(38px,11.5vw,64px)}
-  .hero .lead{margin:22px 0 28px;font-size:15px}
+  .hero{padding:40px 16px 70px}
+  .hero h1{font-size:clamp(34px,10vw,56px)}
+  .hero .lead{margin:20px 0 26px;font-size:15px}
   .hero .ctas .btn{flex:1 1 100%}
-  .hero .stage{max-width:380px;margin:0 auto;width:100%}
-  .hero .t1{left:0;top:0}.hero .t2{right:0}
-  .hero .meta{left:16px;right:16px}
-  .hero .meta span:last-child{display:none}
-  .sec-h{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
-  .calc{padding:90px 0 70px}
-  .items{grid-template-columns:repeat(3,1fr);gap:8px}
-  .it svg{width:48px;height:48px}
-  .it span{font-size:13px}
-  .zn{grid-template-columns:auto 1fr;gap:12px 14px}
-  .zn .pr{grid-column:2;text-align:left}
-  .zn .ex{grid-column:1/-1}
+  .car{padding:10px;border-radius:20px}
+  .sec-h{grid-template-columns:1fr;gap:14px;margin-bottom:30px}
+  .sec-h p{grid-column:1;margin-top:0;font-size:15px}
+  .calc{padding:90px 16px 110px}
+  .items{gap:6px}
+  .it svg{width:42px;height:42px}
+  .it span{font-size:12px}
+  .pv{border-radius:20px}
+  .pv-top{padding:16px 14px 0;flex-wrap:wrap}
+  .pv-top h3{font-size:22px}
+  .tg button{padding:8px 14px;font-size:13px}
+  .stage{height:auto}
+  .stage>svg{position:relative;left:0;height:min(108vw,470px)}
+  .mini,.brand small{display:none}
+  .numbox{position:static;width:auto;margin:0 14px 6px;flex-direction:row;align-items:flex-end;box-shadow:none}
+  .numbox .mono{display:none}
+  .numbox label{flex:1}
+  .numbox label:first-of-type{flex:0 0 86px}
+  .gcol{gap:6px}
+  .gcol button{width:46px;height:44px;border-radius:10px}
+  .gcol svg{width:36px;height:34px}
+  .pop.sheet{position:fixed;left:8px;right:8px;bottom:8px;top:auto!important;width:auto;max-width:none;max-height:75vh;overflow:auto;z-index:80}
+  .est{padding:18px 14px;border-radius:20px}
+  .est-h h3{font-size:28px}
+  .et{font-size:13px}
+  .et th,.et td{padding:9px 4px}
+  .et th:nth-child(2),.et td:nth-child(2){display:none}
+  .est-tot{padding:18px}
+  .est-tot strong{font-size:40px}
+  .est-tot form{flex-basis:100%}
+  .est-tot form .btn{width:100%}
   .price,.proc,.works{padding:90px 0}
   .pl-grp{grid-template-columns:1fr;gap:10px}
   .pl-row .p{font-size:22px}
@@ -261,118 +424,180 @@ html:not(.js) .pre{display:none}
   .fin dl{grid-template-columns:1fr;gap:4px}
   .fin dd{margin-bottom:12px}
   .legal{flex-direction:column}
-  .pv svg{max-height:40vh;width:auto;margin:30px auto 0}
-  .pv .hint{font-size:10px}
   .mbar{display:flex;position:fixed;z-index:60;left:10px;right:10px;bottom:10px;padding:10px 10px 10px 18px;border-radius:18px;background:var(--ink);color:var(--bg);align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
   .mbar.show{transform:none}
   .mbar .mono{color:#9a9893;font-size:10px}
   .mbar strong{display:block;font:300 26px/1.1 var(--f);letter-spacing:-.03em}
   .mbar strong.bump{animation:bump .5s}
   .mbar .btn{padding:14px 18px;font-size:13px;flex:none}
-  .calc{padding-bottom:110px}
   .map{height:auto;margin-top:50px;display:flex;flex-direction:column}
   .map iframe{height:340px;filter:none}
   .map-card{position:static;max-width:none;border-radius:0;box-shadow:none}
+}
+/* печать сметы */
+@media print{
+  body *{visibility:hidden}
+  .est,.est *{visibility:visible}
+  .est{position:absolute;left:0;top:0;width:100%;border:0}
+  .est .r,.est-tot form,.et .x,.stp button,.est .ok{display:none!important}
+  .stp{border:0}
 }
 </style>
 </head>
 <body>
 
 <div class="pre" id="pre" aria-hidden="true">
-  <div class="logo"><i></i>DAK PRINT</div>
+  <img src="img/logo.png" alt="">
   <div class="big" id="preN">00</div>
-  <div><div class="ln"><i id="preL"></i></div><div class="mono" style="margin-top:12px">Готовим пресс…</div></div>
+  <div><div class="ln"><i id="preL"></i></div><div class="mono" style="margin-top:12px">Разогреваем пресс…</div></div>
 </div>
 
+<!-- ======== ШАПКА ======== -->
 <header class="hd" id="hd">
-  <a href="#top" class="logo"><i></i>DAK PRINT</a>
-  <nav><a href="#calc">Расчёт</a><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
-  <a class="tel" href="tel:+79652644599">+7 965 264-45-99</a>
+  <div class="hd-in">
+    <a href="#top" class="brand" aria-label="Duck Print — на главную"><img src="img/logo.png" alt="Duck Print" width="600" height="169"><small>Студия печати на спортивной экипировке</small></a>
+    <nav aria-label="Разделы"><a href="#calc">Калькулятор</a><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+    <div class="hd-r">
+      <a class="tel" href="tel:+79652644599">+7 965 264-45-99</a>
+      <a class="btn acc-b sm" href="#calc">Рассчитать заказ</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav">Меню <i>+</i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Меню"><a href="#calc">Калькулятор</a><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
 </header>
 
+<!-- ======== КОНТАКТЫ ПОД ШАПКОЙ ======== -->
+<div class="info">
+  <div class="info-l">
+    <div class="info-t">
+      <a class="rate" href="https://yandex.ru/maps/org/dak_print/108800886412/reviews/" target="_blank" rel="noopener"><b>4,5</b><span class="st">★★★★★</span><span>Яндекс Карты ↗</span></a>
+      <div class="facts">
+        <!-- ЗАМЕНИТЬ: график работы и почту — пока заглушки -->
+        <a href="https://yandex.ru/maps/org/dak_print/108800886412/" target="_blank" rel="noopener"><div><span>Москва · м. Преображенская площадь</span><b>Б. Черкизовская ул., 9к1</b></div></a>
+        <div><span>График работы</span><b>Пн–Пт 10:00–20:00 · Сб–Вс по записи</b></div>
+        <a href="mailto:info@duckprint.ru"><div><span>Почта</span><b>info@duckprint.ru</b></div></a>
+      </div>
+    </div>
+    <div class="msg">
+      <a class="wa" href="https://wa.me/79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i>WhatsApp</a>
+      <a class="tg" href="https://t.me/+79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5c.3-1.3-.5-1.9-1.6-1.4ZM9.5 14l8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.9"/></svg></i>Telegram</a>
+      <a class="ph" href="tel:+79652644599"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></i>Позвонить</a>
+    </div>
+  </div>
+  <div class="minimap">
+    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.723241%2C55.798338&amp;z=15&amp;pt=37.723241%2C55.798338%2Cpm2rdl" title="Duck Print на Яндекс Картах" loading="lazy" tabindex="-1"></iframe>
+    <a href="https://yandex.ru/maps/org/dak_print/108800886412/" target="_blank" rel="noopener" aria-label="Открыть Duck Print на Яндекс Картах"><span>Открыть на Яндекс Картах ↗</span></a>
+  </div>
+</div>
+
 <main id="top">
+<!-- ======== ПЕРВЫЙ ЭКРАН ======== -->
 <section class="hero">
   <div>
-    <div class="eyebrow mono"><i></i>Студия печати на спортивной экипировке · Москва</div>
+    <div class="eyebrow mono"><i></i>Студия печати на спортивной экипировке и не только · Москва</div>
     <h1>
-      <span class="l"><span>Номера, фамилии</span></span>
-      <span class="l"><span>и эмблемы —</span></span>
-      <span class="l"><span><b>на вашей форме</b></span></span>
+      <span class="l"><span>Нанесение эмблем,</span></span>
+      <span class="l"><span>фамилий, спонсоров</span></span>
+      <span class="l"><span>и номеров <b>на вашу</b></span></span>
+      <span class="l"><span><b>экипировку</b></span></span>
     </h1>
-    <p class="lead">Наносим на футболки, шорты, джемперы, ветровки и куртки. DTF-печать, шевроны и вышивка. Нанесение выдерживает десятки стирок.</p>
+    <p class="lead">Делаем нанесение на футболки, шорты, джемпера, брюки, ветровки, куртки, рюкзаки, сумки. DTF-печать, термотрансферная плёнка, вышивка. <b>Качество, за которое не стыдно.</b></p>
     <div class="ctas">
-      <a href="#calc" class="btn acc-b">Рассчитать стоимость <span class="ar">→</span></a>
-      <a href="#price" class="btn out">Все услуги и цены</a>
+      <a href="#calc" class="btn acc-b">Рассчитать заказ <span class="ar">→</span></a>
+      <a href="#price" class="btn out">Наши цены</a>
     </div>
   </div>
-  <div class="stage">
-    <svg viewBox="0 0 300 340" aria-label="Футболка с номером и фамилией">
-      <path class="g-body" d="M95 20 L128 12 Q150 20 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z"/>
-      <text id="hName" x="150" y="78" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="21" letter-spacing="3">ПРИНТ</text>
-      <text id="hNum" x="150" y="214" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="118" letter-spacing="-4">07</text>
-      <defs><clipPath id="shirtClip"><path d="M95 20 L128 12 Q150 20 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z"/></clipPath>
-        <linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d00" stop-opacity="0"/><stop offset="1" stop-color="#ff3d00" stop-opacity=".45"/></linearGradient></defs>
-      <g clip-path="url(#shirtClip)">
-        <rect id="press" opacity="0" x="78" y="-160" width="144" height="120" rx="4" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
-        <rect id="pressHandle" opacity="0" x="78" y="-52" width="144" height="12" fill="url(#heat)"/>
-      </g>
-    </svg>
-    <div class="tag t1"><span class="acc">●</span> Номер 20–25 см · <b>200 ₽</b></div>
-    <div class="tag t2"><span class="acc">●</span> Фамилия · <b>200 ₽</b></div>
+  <!-- Карусель: чтобы поставить фото, замените <div class="ph">…</div> на <img src="img/hero-1.jpg" alt="…"> -->
+  <div class="car" id="car" aria-roledescription="карусель" aria-label="Фото наших работ">
+    <div class="car-vp">
+      <div class="car-tr">
+        <div class="sl" data-cap="Фамилии и номера на игровую форму"><div class="ph"><b>01</b><span class="mono">Место для фото</span></div></div>
+        <div class="sl" data-cap="Эмблемы клуба — DTF и шевроны"><div class="ph"><b>02</b><span class="mono">Место для фото</span></div></div>
+        <div class="sl" data-cap="Спонсоры на груди и спине"><div class="ph"><b>03</b><span class="mono">Место для фото</span></div></div>
+        <div class="sl" data-cap="Тиражи для целой команды"><div class="ph"><b>04</b><span class="mono">Место для фото</span></div></div>
+        <div class="sl" data-cap="Вышивка и термотрансфер"><div class="ph"><b>05</b><span class="mono">Место для фото</span></div></div>
+        <div class="sl" data-cap="Рюкзаки, сумки и не только"><div class="ph"><b>06</b><span class="mono">Место для фото</span></div></div>
+      </div>
+    </div>
+    <div class="car-ctl">
+      <button class="cb" type="button" id="cPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div class="dots" id="cDots"></div>
+      <button class="cb" type="button" id="cNext" aria-label="Следующее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+      <button class="cb" type="button" id="cPause" aria-label="Пауза"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg></button>
+    </div>
+    <div class="car-cap" id="cCap" aria-live="polite"></div>
   </div>
-  <div class="meta mono"><span>★ 4,5 на Яндекс Картах</span><span>Б. Черкизовская, 9к1 · м. Преображенская площадь</span></div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="tr"><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Инициалы и маркировка</span><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Инициалы и маркировка</span></div></div>
+<div class="mq" aria-hidden="true"><div class="tr"><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Спонсоры</span><span>Игровые номера</span><span>Фамилии</span><span>DTF-логотипы</span><span>Сублимационные шевроны</span><span>Вышивка</span><span>Спонсоры</span></div></div>
 
+<!-- ======== КАЛЬКУЛЯТОР ======== -->
 <section class="calc wrap" id="calc">
-  <div class="sec-h"><div class="mono rv">[01] — Расчёт</div><h2 class="rv">Соберите форму <b>и узнайте цену</b></h2></div>
-  <div class="steps">
-    <div>
-      <div class="step">
-        <div class="step-h"><b>01</b><h3>Что будем наносить на</h3></div>
+  <div class="sec-h"><div class="mono rv">[01] — Калькулятор</div><h2 class="rv">Просчитайте нанесение <b>за минуту</b></h2><p class="rv">Выберите изделие и его цвет, нажмите «+» на месте нанесения и выберите вариант — смета со стоимостью соберётся сама.</p></div>
+  <div class="cgrid">
+    <div class="cleft">
+      <div>
+        <div class="step-h"><b>01</b><h3>Выберите изделие</h3></div>
         <div class="items" id="items"></div>
       </div>
-      <div class="step">
-        <div class="step-h"><b>02</b><h3 id="zTitle">Куда и что наносим</h3></div>
-        <div class="zones" id="zones"></div>
+      <ol class="howto">
+        <li><span><b>Выберите изделие</b> и его цвет под картинкой</span></li>
+        <li><span>Нажмите <b class="acc">+</b> на месте, где нужно нанесение. Переключайте «Перед / Спина»</span></li>
+        <li><span>Выберите <b>вариант</b> и <b>цвет нанесения</b> из списка</span></li>
+        <li><span>Укажите <b>количество</b> изделий в смете ниже</span></li>
+      </ol>
+      <div class="mini"><div><div class="mono">Сейчас в смете</div><strong id="miniTot">0 ₽</strong></div><a class="btn acc-b" href="#est">К смете <span class="ar">↓</span></a></div>
+    </div>
+
+    <div class="pv" id="pv">
+      <div class="pv-top">
+        <div><h3 id="pvT">Футболка <em>*</em> Перед/Спина</h3><div class="prel mono" id="pvPrel" hidden>Предварительная схема — уточняется</div></div>
+        <div class="tg" role="group" aria-label="Сторона"><button type="button" data-s="front" class="on">Перед</button><button type="button" data-s="back">Спина</button></div>
       </div>
-      <div class="step">
-        <div class="step-h"><b>03</b><h3>Сколько вещей</h3></div>
-        <div class="qty"><div class="st"><button type="button" id="qm" aria-label="Меньше">−</button><input id="qv" type="number" min="1" max="500" value="1" aria-label="Количество"><button type="button" id="qp" aria-label="Больше">+</button></div><p>Для команды можно указать общее количество комплектов. Фамилии и номера у каждого игрока свои — пришлёте список после заявки.</p></div>
+      <div class="stage" id="stage">
+        <svg id="pvSvg" viewBox="-380 -20 760 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Схема изделия"></svg>
+        <div class="numbox" id="numbox">
+          <div class="mono">Ваш номер и фамилия</div>
+          <label>Номер<input class="big" id="inNum" inputmode="numeric" maxlength="2" value="24" aria-label="Номер на форме"></label>
+          <label>Фамилия<input id="inName" maxlength="12" placeholder="ИВАНОВ" aria-label="Фамилия на форме" autocomplete="off"></label>
+        </div>
+        <div class="pop" id="pop" role="dialog" aria-modal="false" data-lenis-prevent></div>
+      </div>
+      <div class="pv-bot">
+        <div class="mono">Цвет изделия</div>
+        <div class="gcol" id="gcol"></div>
       </div>
     </div>
-    <aside class="side">
-      <div class="pv">
-        <div class="ttl mono" id="pvT">Футболка</div>
-        <div class="tg"><button type="button" data-s="front" class="on">Перед</button><button type="button" data-s="back">Спина</button></div>
-        <svg id="pvSvg" viewBox="0 0 300 340"></svg>
-        <div class="hint mono">Нажмите <span class="acc">+</span> на вещи, чтобы добавить нанесение</div>
-      </div>
-      <div class="sum" id="sum">
-        <div class="mono" style="color:#9a9893">Ваша заявка</div>
-        <div class="rows" id="rows"></div>
-        <div class="tot"><div><div class="mono" style="color:#9a9893">Итого, примерно</div></div><strong id="total">0 ₽</strong></div>
-        <div class="note">Точную цену подтвердим после макета. Действуют скидки и акции.</div>
-        <form id="form" novalidate>
-          <input name="name" placeholder="Имя" autocomplete="name">
-          <input name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
-          <button class="btn acc-b" type="submit">Отправить заявку <span class="ar">→</span></button>
-        </form>
-        <div class="ok" id="ok"><b>Заявка отправлена!</b> Перезвоним, уточним детали и пришлём макет.<br><span style="color:#9a9893;font-size:12px">Демо: заявка сохранена в этом браузере и видна в <a href="admin.html" style="text-decoration:underline">админке</a>.</span></div>
-      </div>
-    </aside>
+  </div>
+
+  <!-- смета -->
+  <div class="est" id="est">
+    <div class="est-h">
+      <div><div class="mono">[ Смета ]</div><h3>Ваш расчёт</h3></div>
+      <div class="r"><button class="btn out sm" type="button" id="bPrint">Распечатать</button><button class="btn out sm reset" type="button" id="bReset">Сброс</button></div>
+    </div>
+    <div id="estBody"></div>
+    <div class="est-tot" id="sum">
+      <div><div class="mono">Итого</div><strong id="total">0 ₽</strong></div>
+      <form id="form" novalidate>
+        <input name="name" placeholder="Имя" autocomplete="name">
+        <input name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
+        <button class="btn acc-b" type="submit">Отправить заявку <span class="ar">→</span></button>
+      </form>
+    </div>
+    <div class="ok" id="ok"><b>Заявка отправлена!</b> Перезвоним, уточним детали и пришлём макет.<br><span style="color:var(--mute);font-size:12px">Демо: заявка сохранена в этом браузере и видна в <a href="admin.html" style="text-decoration:underline">админке</a>.</span></div>
+    <div class="note">Расчёт предварительный: точную цену подтвердим после макета. Стоимость самих изделий не входит. Действуют скидки и акции.</div>
   </div>
 </section>
 
 <div class="mbar" id="mbar" aria-live="polite">
   <div><div class="mono" id="mCnt">Ничего не выбрано</div><strong id="mTot">0 ₽</strong></div>
-  <a href="#sum" class="btn acc-b">К заявке <span class="ar">↓</span></a>
+  <a href="#est" class="btn acc-b">К смете <span class="ar">↓</span></a>
 </div>
 
 <section class="price" id="price">
   <div class="wrap">
-    <div class="sec-h"><div class="mono rv">[02] — Прайс</div><h2 class="rv">Все услуги <b>и цены</b></h2></div>
+    <div class="sec-h"><div class="mono rv">[02] — Прайс</div><h2 class="rv">Наши <b>цены</b></h2></div>
     <div id="pl"></div>
   </div>
 </section>
@@ -399,9 +624,9 @@ html:not(.js) .pre{display:none}
   <div class="sec-h"><div class="mono rv">[04] — Как работаем</div><h2 class="rv">Четыре шага <b>до готовой формы</b></h2></div>
   <div class="pr-bar" id="prBar"></div>
   <div class="pr-l">
-    <div class="pr-i rv"><div class="n">01</div><h3>Заявка</h3><p>Рассчитайте стоимость на сайте или позвоните — подскажем, как лучше.</p></div>
+    <div class="pr-i rv"><div class="n">01</div><h3>Заявка</h3><p>Посчитайте стоимость в калькуляторе или напишите нам — подскажем, как лучше.</p></div>
     <div class="pr-i rv"><div class="n">02</div><h3>Макет</h3><p>Согласуем шрифт, цвет и расположение. Пришлём фото и видео по запросу.</p></div>
-    <div class="pr-i rv"><div class="n">03</div><h3>Нанесение</h3><p>DTF-печать, сублимационные шевроны, вышивка — под задачу и ткань.</p></div>
+    <div class="pr-i rv"><div class="n">03</div><h3>Нанесение</h3><p>DTF-печать, термотрансферная плёнка, шевроны, вышивка — под задачу и ткань.</p></div>
     <div class="pr-i rv"><div class="n">04</div><h3>Выдача</h3><p>Самовывоз с Большой Черкизовской или доставка. Оплата картой или наличными.</p></div>
   </div>
 </section>
@@ -421,17 +646,19 @@ html:not(.js) .pre{display:none}
       <div>
         <div class="mono rv" style="color:#8d8b86;margin-bottom:28px">[06] — Контакты</div>
         <h2 class="rv">Приносите форму —<br><b>сделаем красиво</b></h2>
-        <div class="ctas rv"><a class="btn acc-b" href="#calc">Рассчитать стоимость <span class="ar">→</span></a><a class="btn out" href="tel:+79652644599">+7 965 264-45-99</a></div>
+        <div class="ctas rv"><a class="btn acc-b" href="#calc">Рассчитать заказ <span class="ar">→</span></a><a class="btn out" href="tel:+79652644599">+7 965 264-45-99</a></div>
       </div>
       <dl class="rv">
         <dt>Адрес</dt><dd><a href="https://yandex.ru/maps/org/dak_print/108800886412/" target="_blank" rel="noopener">Москва, Большая Черкизовская ул., 9, корп. 1</a></dd>
         <dt>Метро</dt><dd>Преображенская площадь — 540 м</dd>
-        <dt>Получение</dt><dd>Самовывоз или доставка</dd>
+        <dt>График</dt><dd>Пн–Пт 10:00–20:00 · Сб–Вс по записи</dd>
+        <dt>Мессенджеры</dt><dd><a href="https://wa.me/79652644599" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79652644599" target="_blank" rel="noopener">Telegram</a></dd>
+        <dt>Почта</dt><dd><a href="mailto:info@duckprint.ru">info@duckprint.ru</a></dd>
         <dt>Оплата</dt><dd>Карта, наличные, безнал, онлайн</dd>
       </dl>
     </div>
     <div class="map rv">
-      <iframe src="https://yandex.ru/map-widget/v1/?ll=37.723241%2C55.798338&amp;z=16&amp;pt=37.723241%2C55.798338%2Cpm2rdl" title="Дак Принт на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
+      <iframe src="https://yandex.ru/map-widget/v1/?ll=37.723241%2C55.798338&amp;z=16&amp;pt=37.723241%2C55.798338%2Cpm2rdl" title="Duck Print на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
       <div class="map-card">
         <div class="mono">Как добраться</div>
         <b>Б. Черкизовская, 9, корп. 1</b>
@@ -439,8 +666,8 @@ html:not(.js) .pre{display:none}
         <a class="btn acc-b" href="https://yandex.ru/maps/?rtext=~55.798338%2C37.723241" target="_blank" rel="noopener">Построить маршрут <span class="ar">→</span></a>
       </div>
     </div>
-    <div class="wm" id="wm" aria-hidden="true"><span>D</span><span>A</span><span>K</span><span>&nbsp;</span><span>P</span><span>R</span><span>I</span><span>N</span><span>T</span><span class="d">.</span></div>
-    <div class="legal mono"><span>© Дак Принт · Печать на ткани</span><span>Демо-версия сайта. Цены и фото — Яндекс Карты · <a href="admin.html" style="color:inherit">Вход для студии</a></span></div>
+    <div class="wm" id="wm" aria-hidden="true"><span>D</span><span>U</span><span>C</span><span>K</span><span>&nbsp;</span><span>P</span><span>R</span><span>I</span><span>N</span><span>T</span><span class="d">.</span></div>
+    <div class="legal mono"><span>© Duck Print · Печать на спортивной экипировке</span><span>Демо-версия сайта · <a href="admin.html" style="color:inherit">Вход для студии</a></span></div>
   </div>
 </section>
 </main>
@@ -460,143 +687,342 @@ document.querySelectorAll('.wk figure').forEach(f=>{const id=(f.querySelector('i
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- данные: прайс с Яндекс Карт ---------- */
-const LOGO=[['1 цвет (надпись / логотип)',175],['Многоцветный DTF до 25×25 см',400],['Многоцветный DTF до 30×30 см',550]];
-const Z={
-  emblem:{n:'Эмблема',d:'Логотип клуба или команды',o:[['DTF-логотип до 95×95 мм',200],['Сублимационный шеврон, пришит по контуру',300]]},
-  chestNum:{n:'Номер на груди',d:'Высота 7–10 см',o:[['Номер 7–10 см',125]],inp:'num'},
-  surname:{n:'Фамилия',d:'На спине, над номером',o:[['Фамилия',200]],inp:'name'},
-  backNum:{n:'Игровой номер',d:'На спине, 20–25 см',o:[['Номер 20–25 см',200]],inp:'num'},
-  chestLogo:{n:'Надпись / логотип на груди',d:'Название команды, спонсор',o:LOGO},
-  backLogo:{n:'Надпись / логотип на спине',d:'Под номером или вместо него',o:LOGO},
-  legNum:{n:'Номер 7–10 см',d:'Игровой номер',o:[['Номер 7–10 см',125]],inp:'num'},
-  initials:{n:'Инициалы / маркировка',d:'Чтобы не перепутать форму',o:[['Печать 3–6 см',75],['Вышивка номера 4 см',250]]}
+/* ---------- меню на телефоне ---------- */
+const hd=$('#hd');
+$('#burger').onclick=()=>{const o=hd.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}));
+
+/* ---------- карусель ---------- */
+(()=>{const car=$('#car'),tr=car.querySelector('.car-tr'),sl=[...tr.children],n=sl.length,dots=$('#cDots'),cap=$('#cCap'),pb=$('#cPause');
+  let i=0,play=!RM,hover=false,t;
+  sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(k+1));b.onclick=()=>{go(k);restart()};dots.appendChild(b)});
+  function go(k){i=(k+n)%n;tr.style.transform=`translateX(${-i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));cap.textContent=sl[i].dataset.cap||''}
+  function restart(){clearInterval(t);if(play)t=setInterval(()=>{if(!hover&&!document.hidden)go(i+1)},4500)}
+  const icon=()=>{pb.innerHTML=play?'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';pb.setAttribute('aria-label',play?'Пауза':'Запустить')};
+  pb.onclick=()=>{play=!play;icon();restart()};
+  $('#cPrev').onclick=()=>{go(i-1);restart()};$('#cNext').onclick=()=>{go(i+1);restart()};
+  car.addEventListener('mouseenter',()=>hover=true);car.addEventListener('mouseleave',()=>hover=false);
+  let x0=null;const vp=car.querySelector('.car-vp');
+  vp.addEventListener('pointerdown',e=>{x0=e.clientX});
+  vp.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){go(i+(d<0?1:-1));restart()}});
+  go(0);icon();restart();
+})();
+
+/* =================================================================
+   КАЛЬКУЛЯТОР
+   Размеры на схеме — в миллиметрах, поэтому номера и логотипы
+   сохраняют реальные пропорции относительно изделия.
+   ================================================================= */
+/* Шрифт номера. Когда заказчик пришлёт свой TTF: положить в fonts/number.ttf,
+   добавить @font-face{font-family:'DuckNum';src:url(fonts/number.ttf)} и заменить 'Oswald' на 'DuckNum'. */
+const NUMF={w:600,f:'Oswald'},LOGOF={w:800,f:'Manrope'};
+
+const OPT={
+  sur :{n:'Фамилия',p:200,c:1},
+  txt :{n:'Надпись / логотип в 1 цвет',p:175,c:1},
+  d25 :{n:'Многоцветный логотип DTF 150×250 мм',p:400},
+  d30 :{n:'Многоцветный логотип DTF 300×300 мм',p:550},
+  n25 :{n:'Номер 20–25 см',p:200,c:1},
+  n10 :{n:'Номер 7–10 см',p:125,c:1},
+  n6  :{n:'Номер 3–6 см',p:75,c:1},
+  emb :{n:'Эмблема DTF',p:200,d:'до 95×95 мм'},
+  chev:{n:'Сублимационный шеврон',p:300,d:'пришивается по контуру'}
 };
-const TOP=c=>`M95 20 L128 12 Q150 ${c} 172 12 L205 20 L265 62 L238 108 L215 95 L215 322 L85 322 L85 95 L62 108 L35 62 Z`;
-const LONG=c=>`M95 20 L128 12 Q150 ${c} 172 12 L205 20 L248 48 L285 252 L256 260 L215 115 L215 322 L85 322 L85 115 L44 260 L15 252 L52 48 Z`;
-const SHORTS=()=>'M78 70 L222 70 L242 236 L162 246 L150 150 L138 246 L58 236 Z';
-const PANTS=()=>'M92 22 L208 22 L224 322 L166 322 L150 96 L134 322 L76 322 Z';
-const topZ=[['emblem','front',186,84],['chestNum','front',114,92],['chestLogo','front',150,160],['initials','front',192,296],['surname','back',150,74],['backNum','back',150,170],['backLogo','back',150,272]];
+const PI={sur:'ФАМИЛИЯ',txt:'ЛОГОТИП',d25:'<em>ЛОГОТИП</em>',d30:'<em>ЛОГО<br>ТИП</em>',n25:'24',n10:'24',n6:'24',emb:'<s>★</s>',chev:'<s>★</s>'};
+/* цвет нанесения */
+const PC=[['white','Белый','#ffffff'],['black','Чёрный','#111111'],['red','Красный','#e3262b'],['blue','Синий','#1e63e9'],['navy','Тёмно-синий','#16236c'],['yellow','Жёлтый','#ffd400']];
+/* цвет изделия */
+const GC=[['black','Чёрная','#171717',1],['white','Белая','#f3f3f0',0],['navy','Тёмно-синяя','#1b2444',1],['blue','Синяя','#1f5fd8',1],['yellow','Жёлтая','#f4cf17',0],['red','Красная','#cf2329',1]];
+const pc=k=>PC.find(c=>c[0]===k)||PC[0], gc=k=>GC.find(c=>c[0]===k)||GC[0];
+
+/* ---------- геометрия изделий (мм) ---------- */
+const mir=p=>p.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>`${-x} ${y}`);
+const NECK=c=>`M-95 18 C-78 ${c} 78 ${c} 95 18`;
+const TEE_SL='M228 60 Q298 130 352 252 L282 324 Q270 292 261 262 Q240 160 228 60Z';
+const LS_SL='M228 60 Q350 230 430 620 L350 650 Q300 420 262 282 Q244 170 228 60Z';
+const teeBody=c=>`M-95 18 C-78 ${c} 78 ${c} 95 18 L228 60 Q298 130 352 252 L282 324 Q270 292 261 262 Q254 500 266 752 Q0 770 -266 752 Q-254 500 -261 262 Q-270 292 -282 324 L-352 252 Q-298 130 -228 60 Z`;
+const lsBody=c=>`M-95 18 C-78 ${c} 78 ${c} 95 18 L228 60 Q350 230 430 620 L350 650 Q300 420 262 282 Q254 500 266 752 Q0 770 -266 752 Q-254 500 -262 282 Q-300 420 -350 650 L-430 620 Q-350 230 -228 60 Z`;
+const SHORTS='M-262 0 L262 0 Q284 240 304 468 Q170 496 36 486 L8 268 Q0 262 -8 268 L-36 486 Q-170 496 -304 468 Q-284 240 -262 0Z';
+const PANTS='M-232 0 L232 0 Q252 520 270 1030 L72 1040 Q40 600 8 320 Q0 312 -8 320 Q-40 600 -72 1040 L-270 1030 Q-252 520 -232 0Z';
+const both=p=>[p,mir(p)];
+
+function topGeo(kind,side){
+  const long=kind!=='tee',f=side==='front';
+  const c=f?(kind==='jacket'?62:(kind==='wind'?70:110)):46;
+  const g={body:long?lsBody(c):teeBody(c),parts:both(long?LS_SL:TEE_SL),under:'',over:'',neck:c,
+    seams:both(long?'M228 60 Q244 170 262 282':'M228 60 Q240 160 261 262'),
+    stitch:['M-262 728 Q0 746 262 728',...both(long?'M422 584 L343 612':'M339 238 L269 310')],
+    folds:[...both('M250 300 Q216 430 232 590'),'M-70 746 Q-50 700 -20 750','M80 750 Q105 702 135 750',...(long?both('M330 330 Q352 450 380 600'):both('M296 140 Q306 200 300 262'))],
+    hl:both('M150 250 Q118 450 150 660')};
+  if(kind==='jumper'){g.stitch.push('M-264 708 Q0 726 264 708',...both('M414 548 L337 578'))}
+  if(kind==='wind'||kind==='jacket'){
+    if(f){g.over+=`<path d="M0 ${kind==='jacket'?48:70} L0 758" stroke="rgba(0,0,0,.45)" stroke-width="7"/><path d="M0 ${kind==='jacket'?48:70} L0 758" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="3 4"/><rect x="-7" y="${kind==='jacket'?52:74}" width="14" height="30" rx="4" fill="#bbb" stroke="rgba(0,0,0,.4)"/>`;
+      g.stitch.push(...both('M-215 540 L-140 488'))}
+    g.stitch.push('M-264 708 Q0 726 264 708');
+  }
+  if(kind==='wind'){
+    if(f)g.under=`<path class="gb" d="M-112 26 Q-122 -72 0 -80 Q122 -72 112 26 Q60 -8 0 -10 Q-60 -8 -112 26Z"/><path d="M-112 26 Q-122 -72 0 -80 Q122 -72 112 26 Q60 -8 0 -10 Q-60 -8 -112 26Z" fill="rgba(0,0,0,.32)"/>`;
+    else g.over+=`<path class="gb" d="M-150 30 Q-160 -58 0 -64 Q160 -58 150 30 Q130 200 0 224 Q-130 200 -150 30Z" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M-150 30 Q-160 -58 0 -64 Q160 -58 150 30 Q130 200 0 224 Q-130 200 -150 30Z" fill="rgba(0,0,0,.1)"/><path d="M0 -64 L0 224" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>`;
+  }
+  if(kind==='jacket'){
+    const col=f?'M-100 22 L-106 -26 Q0 -42 106 -26 L100 22 C70 72 -70 72 -100 22Z':'M-104 22 L-110 -26 Q0 -40 110 -26 L104 22 Q0 42 -104 22Z';
+    g.over+=`<path class="gb" d="${col}" stroke="rgba(0,0,0,.3)" stroke-width="2"/><path d="${col}" fill="rgba(0,0,0,.14)"/>`;g.neck=null;
+  }
+  return g;
+}
+function botGeo(kind,side){
+  const sh=kind==='shorts';
+  const g={body:sh?SHORTS:PANTS,parts:[],under:'',over:'',neck:null,seams:[],folds:[],hl:[],
+    stitch:sh?['M-264 50 L264 50',...both('M290 444 Q170 470 48 462')]:['M-234 52 L234 52',...both('M262 1004 L82 1012')]};
+  g.over=`<path d="M${sh?'-262 0 L262 0 L265 54 L-265 54Z':'-232 0 L232 0 L234 56 L-234 56Z'}" fill="rgba(0,0,0,.12)"/>`;
+  if(side==='front'){g.seams.push(sh?'M0 54 Q14 160 8 266':'M0 56 Q16 200 8 318');
+    g.over+=`<path d="M-12 54 Q-22 100 -34 136 M12 54 Q24 100 36 136" stroke="rgba(255,255,255,.75)" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+  g.folds=sh?[...both('M-160 300 Q-138 380 -168 462'),'M-40 120 Q-20 180 -10 250']:[...both('M-150 540 Q-120 600 -160 660'),...both('M-120 820 Q-100 880 -130 940')];
+  g.hl=sh?both('M-170 100 Q-150 250 -180 420'):both('M-150 120 Q-130 500 -170 980');
+  return g;
+}
+/* зоны: c — круг, r — прямоугольник, num — большой номер */
+const zc=(id,n,side,x,y,r,o)=>({id,n,side,sh:'c',x,y,r,o}),zr=(id,n,side,x,y,w,h,o)=>({id,n,side,sh:'r',x,y,w,h,o}),zn=(id,n,side,x,y,h,o)=>({id,n,side,sh:'num',x,y,h,o});
+const LOGO3=['txt','d25','d30'],SLV=['emb','n10','n6'],TOP4=['sur','txt','d25','d30'];
+const backTee=[zr('bTop','Спина вверху','back',0,134,240,50,TOP4),zn('bNum','Номер на спине','back',0,300,210,['n25']),zr('bMid','Спина под номером','back',0,466,240,55,LOGO3),zr('bLow','Спина внизу','back',0,680,240,55,LOGO3)];
 const I={
-  tee:{n:'Футболка',sh:TOP,z:topZ,ic:'M22 18 L36 12 Q50 20 64 12 L78 18 L92 34 L82 46 L74 40 L74 88 L26 88 L26 40 L18 46 L8 34 Z'},
-  shorts:{n:'Шорты',sh:SHORTS,z:[['emblem','front',196,104],['legNum','front',100,196],['initials','front',204,206]],det:'M78 86 H222',ic:'M18 20 H82 L90 80 L56 84 L50 46 L44 84 L10 80 Z'},
-  jumper:{n:'Джемпер',sh:LONG,z:topZ,det:'M85 300 H215',ic:'M26 16 L40 10 Q50 16 60 10 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z'},
-  pants:{n:'Брюки',sh:PANTS,z:[['emblem','front',182,62],['legNum','front',116,130],['initials','front',186,292]],det:'M92 38 H208',ic:'M28 8 H72 L80 92 L58 92 L50 36 L42 92 L20 92 Z'},
-  wind:{n:'Ветровка',sh:LONG,z:[['emblem','front',186,84],['chestLogo','front',150,160],['initials','front',192,296],['surname','back',150,74],['backNum','back',150,170],['backLogo','back',150,272]],det:'M150 26 V322',hood:true,ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90'},
-  jacket:{n:'Куртка',sh:LONG,z:[['emblem','front',190,84],['chestLogo','front',114,92],['initials','front',192,296],['surname','back',150,74],['backLogo','back',150,200]],det:'M150 22 V322 M95 230 H130 M170 230 H205',collar:true,ic:'M26 16 L38 8 H62 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 10 V90'}
+  tee:{n:'Футболка',ic:'M22 18 L36 12 Q50 20 64 12 L78 18 L92 34 L82 46 L74 40 L74 88 L26 88 L26 40 L18 46 L8 34 Z',geo:s=>topGeo('tee',s),vb:[-390,-30,780,810],tb:{front:[110,735],back:[60,735]},
+    z:[zc('chL','Грудь, правая сторона — номер','front',-84,222,22,['n6']),zc('chR','На сердце','front',107,187,40,['emb','chev']),zc('slR','Правый рукав','front',-302,262,38,SLV),zc('slL','Левый рукав','front',302,262,38,SLV),zr('bel','Живот','front',0,326,240,55,LOGO3),...backTee]},
+  jumper:{n:'Джемпер',ic:'M26 16 L40 10 Q50 16 60 10 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z',geo:s=>topGeo('jumper',s),vb:[-470,-30,940,810],tb:{front:[110,700],back:[60,700]},prel:1,
+    z:[zc('chL','Грудь, правая сторона — номер','front',-84,222,22,['n6']),zc('chR','На сердце','front',107,187,40,['emb','chev']),zc('slR','Правый рукав','front',-314,332,36,SLV),zc('slL','Левый рукав','front',314,332,36,SLV),zr('bel','Живот','front',0,326,240,55,LOGO3),...backTee.slice(0,3),zr('bLow','Спина внизу','back',0,650,240,55,LOGO3)]},
+  wind:{n:'Ветровка',ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90',geo:s=>topGeo('wind',s),vb:[-470,-100,940,880],tb:{front:[110,700],back:[240,700]},prel:1,
+    z:[zc('chL','Грудь, правая сторона — номер','front',-120,215,22,['n6']),zc('chR','На сердце','front',120,200,40,['emb','chev']),zc('slR','Правый рукав','front',-314,332,36,SLV),zc('slL','Левый рукав','front',314,332,36,SLV),
+       zr('bTop','Спина под капюшоном','back',0,290,240,50,TOP4),zn('bNum','Номер на спине','back',0,450,190,['n25']),zr('bLow','Спина внизу','back',0,640,240,55,LOGO3)]},
+  shorts:{n:'Шорты',ic:'M18 20 H82 L90 80 L56 84 L50 46 L44 84 L10 80 Z',geo:s=>botGeo('shorts',s),vb:[-370,-40,740,580],tb:{front:[70,470],back:[70,470]},prel:1,
+    z:[zc('lgE','Штанина — эмблема','front',-160,150,38,['emb','chev']),zc('lgN','Штанина — номер','front',160,330,40,['n10','n6']),zr('bW','Сзади на поясе','back',0,120,220,50,['txt']),zc('bN','Сзади на штанине — номер','back',-160,330,40,['n10','n6'])]},
+  pants:{n:'Брюки',ic:'M28 8 H72 L80 92 L58 92 L50 36 L42 92 L20 92 Z',geo:s=>botGeo('pants',s),vb:[-340,-40,680,1110],tb:{front:[70,1000],back:[70,1000]},prel:1,
+    z:[zc('pE','Бедро — эмблема','front',-140,170,38,['emb','chev']),zc('pN','Бедро — номер','front',140,300,40,['n10','n6']),zr('bW','Сзади на поясе','back',0,130,220,50,['txt'])]},
+  jacket:{n:'Куртка',ic:'M26 16 L38 8 H62 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 10 V90',geo:s=>topGeo('jacket',s),vb:[-470,-60,940,840],tb:{front:[110,700],back:[60,700]},prel:1,
+    z:[zc('chL','Грудь, правая сторона — номер','front',-125,215,22,['n6']),zc('chR','На сердце','front',125,205,40,['emb','chev']),zc('slR','Правый рукав','front',-314,332,36,SLV),zc('slL','Левый рукав','front',314,332,36,SLV),
+       zr('bTop','Спина вверху','back',0,150,240,50,TOP4),zr('bMid','Спина по центру','back',0,380,240,55,LOGO3)]}
 };
-const KEYS=Object.keys(I);
-const S={cur:'tee',side:'front',name:'ИВАНОВ',num:'10',cfg:{}};
-KEYS.forEach(k=>S.cfg[k]={q:1,z:{}});
+const KEYS=['tee','jumper','wind','shorts','pants','jacket'];
+const zoneOf=(k,id)=>I[k].z.find(z=>z.id===id);
 
-/* ---------- шаг 1: вещи ---------- */
+/* ---------- состояние (сохраняется в браузере) ---------- */
+const LSK='duck_calc_v1';
+const fresh=()=>({cur:'tee',side:'front',num:'24',name:'',items:Object.fromEntries(KEYS.map(k=>[k,{g:'black',q:1,z:{}}]))});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(LSK));if(v&&v.items){KEYS.forEach(k=>{const it=v.items[k];if(!it)return;const z={};Object.entries(it.z||{}).forEach(([id,sel])=>{const zz=zoneOf(k,id);if(zz&&OPT[sel.o]&&zz.o.includes(sel.o))z[id]={o:sel.o,c:sel.c}});S.items[k]={g:gc(it.g)[0],q:Math.max(1,Math.min(9999,+it.q||1)),z}});
+  if(I[v.cur])S.cur=v.cur;if(v.side==='back')S.side='back';if(typeof v.num==='string')S.num=v.num.replace(/\D/g,'').slice(0,2);if(typeof v.name==='string')S.name=v.name.slice(0,12)}}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}};
+const cur=()=>S.items[S.cur];
+const defC=()=>gc(cur().g)[3]?'white':'black';
+
+/* ---------- текст «по чернилам»: точная высота цифр в мм ---------- */
+const cv=document.createElement('canvas').getContext('2d');
+function ftext(str,x,y,bw,bh,font,attr){
+  cv.font=`${font.w} 100px ${font.f}`;const m=cv.measureText(str);
+  const a=m.actualBoundingBoxAscent||72,d=m.actualBoundingBoxDescent||0,l=m.actualBoundingBoxLeft||0,r=m.actualBoundingBoxRight||m.width;
+  const k=Math.min(bh/(a+d),bw/(l+r));
+  const x0=x-(r-l)*k/2,y0=y+(a-d)*k/2;
+  return `<text x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" font-family="${font.f}" font-weight="${font.w}" font-size="${(100*k).toFixed(2)}" ${attr||''}>${esc(str)}</text>`;
+}
+
+/* ---------- отметки нанесений ---------- */
+const STAR=(r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return p+'Z'};
+const BOX={emb:[100,100],chev:[104,104],n6:[80,62],n10:[140,104],n25:[340,250],sur:[320,74],txt:[236,62],d25:[262,162],d30:[312,312]};
+function markY(z,o,tb){return z.sh==='c'?z.y:Math.min(Math.max(z.y,tb[0]+BOX[o][1]/2),tb[1]-BOX[o][1]/2)}
+function markBox(z,o,tb){const [w,h]=BOX[o],y=markY(z,o,tb);return [z.x-w/2+4,y-h/2+4,z.x+w/2-4,y+h/2-4]}
+function zoneBox(z){if(z.sh==='c')return [z.x-z.r,z.y-z.r,z.x+z.r,z.y+z.r];if(z.sh==='r')return [z.x-z.w/2,z.y-z.h/2,z.x+z.w/2,z.y+z.h/2];return [z.x-150,z.y-z.h/2,z.x+150,z.y+z.h/2]}
+function mark(z,sel,tb){
+  const o=sel.o,col=pc(sel.c||defC())[2],dk=gc(cur().g)[3];
+  const x=z.x,y=markY(z,o,tb);
+  const area=(w,h)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" fill="none" stroke="${dk?'rgba(255,255,255,.45)':'rgba(0,0,0,.35)'}" stroke-width="2.5" stroke-dasharray="10 7"/>`;
+  let h='';
+  switch(o){
+    case 'emb':case 'chev':{const R=o==='chev'?48:45;
+      h=`<g transform="translate(${x} ${y})"><circle r="${R}" fill="#ff6a1f" stroke="rgba(0,0,0,.18)" stroke-width="2"/>${o==='chev'?`<circle r="${R-6}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.5"/>`:''}<path d="${STAR(21)}" transform="translate(0 -9)" fill="#fff"/>${ftext('ЛОГО',0,24,44,11,LOGOF,'fill="#fff"')}</g>`;break}
+    case 'n6':h=ftext(S.num||'24',x,y,70,50,NUMF,`fill="${col}"`);break;
+    case 'n10':h=ftext(S.num||'24',x,y,130,90,NUMF,`fill="${col}"`);break;
+    case 'n25':h=ftext(S.num||'24',x,y,330,230,NUMF,`fill="${col}"`);break;
+    case 'sur':h=ftext(S.name||'ФАМИЛИЯ',x,y,300,58,NUMF,`fill="${col}"`);break;
+    case 'txt':h=ftext('ЛОГОТИП',x,y,220,48,NUMF,`fill="${col}"`);break;
+    case 'd25':h=area(250,150)+ftext('ЛОГОТИП',x,y,232,80,NUMF,'fill="url(#mcg)"');break;
+    case 'd30':h=area(300,300)+ftext('ЛОГО',x,y-66,270,112,NUMF,'fill="url(#mcg)"')+ftext('ТИП',x,y+66,270,112,NUMF,'fill="url(#mcg)"');break;
+  }
+  const [bw,bh]=BOX[o];
+  return h+`<rect class="mo" x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="10"/>`;
+}
+function placeholder(z){
+  const {x,y}=z;
+  if(z.sh==='c'){const s=Math.min(z.r*.42,14);return `<circle class="zpulse" cx="${x}" cy="${y}" r="${z.r}"/><circle class="zf" cx="${x}" cy="${y}" r="${z.r}"/><circle class="zg" cx="${x}" cy="${y}" r="${z.r+6}"/><path class="zp" d="M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}"/>`}
+  if(z.sh==='r'){const s=14;return `<rect class="zf" x="${x-z.w/2}" y="${y-z.h/2}" width="${z.w}" height="${z.h}" rx="6"/><rect class="zg" x="${x-z.w/2-6}" y="${y-z.h/2-6}" width="${z.w+12}" height="${z.h+12}" rx="10"/><path class="zp" d="M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}"/>`}
+  return ftext(S.num||'24',x,y,330,z.h,NUMF,'class="zt"')+`<circle cx="${x}" cy="${y}" r="24" fill="var(--acc)"/><circle class="zpulse" cx="${x}" cy="${y}" r="24"/><path class="zpw" d="M${x-11} ${y}H${x+11}M${x} ${y-11}V${y+11}"/>`;
+}
+
+/* ---------- рисунок изделия ---------- */
+function garment(it,side,G){
+  const g=it.geo(side),fill=G[2],dk=G[3];
+  const st=dk?'rgba(255,255,255,.17)':'rgba(0,0,0,.2)',sm=dk?'rgba(0,0,0,.55)':'rgba(0,0,0,.2)';
+  let h=`<defs>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".22"/></filter>
+    <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0"/></filter>
+    <linearGradient id="gx" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".30"/><stop offset=".2" stop-color="#000" stop-opacity=".04"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset=".8" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient>
+    <linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="mcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ffb800"/><stop offset="1" stop-color="#2b9bff"/></linearGradient>
+    <clipPath id="cb"><path d="${g.body}"/></clipPath>
+    <style>.gb{fill:${fill}}</style>
+  </defs>`;
+  const [vx,vy,vw,vh]=it.vb;
+  h+=g.under;
+  h+=`<path class="gb" d="${g.body}" filter="url(#ds)"/><path d="${g.body}" fill="none" stroke="rgba(0,0,0,${dk?.35:.16})" stroke-width="2"/>`;
+  h+=`<g clip-path="url(#cb)">`;
+  g.parts.forEach(p=>h+=`<path d="${p}" fill="rgba(0,0,0,${dk?.12:.05})"/>`);
+  h+=`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#gx)"/><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#gy)"/>`;
+  g.folds.forEach(p=>h+=`<path d="${p}" fill="none" stroke="rgba(0,0,0,${dk?.45:.16})" stroke-width="16" filter="url(#bl)"/>`);
+  g.hl.forEach(p=>h+=`<path d="${p}" fill="none" stroke="rgba(255,255,255,${dk?.07:.5})" stroke-width="30" filter="url(#bl)"/>`);
+  g.seams.forEach(p=>h+=`<path d="${p}" fill="none" stroke="${sm}" stroke-width="2.5"/>`);
+  g.stitch.forEach(p=>h+=`<path d="${p}" fill="none" stroke="${st}" stroke-width="2" stroke-dasharray="6 5"/>`);
+  h+=`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" filter="url(#nz)" opacity="${dk?.16:.07}"/>`;
+  h+=`</g>`;
+  if(g.neck){const c=g.neck,N=NECK(c);
+    if(side==='front')h+=`<path class="gb" d="${N} C62 40 -62 40 -95 18Z"/><path d="${N} C62 40 -62 40 -95 18Z" fill="rgba(0,0,0,.38)"/>`;
+    h+=`<path d="${N}" fill="none" stroke="${fill}" stroke-width="17"/><path d="${N}" fill="none" stroke="rgba(0,0,0,${dk?.25:.1})" stroke-width="17"/><path d="${N}" fill="none" stroke="${st}" stroke-width="2" stroke-dasharray="5 4" transform="translate(0 6)"/>`}
+  h+=g.over;
+  return h;
+}
+
+/* ---------- превью ---------- */
+const pvSvg=$('#pvSvg'),stage=$('#stage'),pop=$('#pop');
+let openZ=null;
+function drawPV(anim){
+  const it=I[S.cur],G=gc(cur().g),tb=it.tb[S.side];
+  pvSvg.setAttribute('viewBox',it.vb.join(' '));
+  let h=garment(it,S.side,G)+'<g id="zs">';
+  const zs=it.z.filter(z=>z.side===S.side),boxes=zs.filter(z=>cur().z[z.id]).map(z=>markBox(z,cur().z[z.id].o,tb));
+  zs.sort((a,b)=>(cur().z[b.id]?1:0)-(cur().z[a.id]?1:0)).forEach(z=>{const sel=cur().z[z.id];
+    if(!sel&&openZ!==z.id){const pb=zoneBox(z);if(boxes.some(b=>pb[0]<b[2]&&pb[2]>b[0]&&pb[1]<b[3]&&pb[3]>b[1]))return}
+    h+=`<g class="zone${sel?' on':''}${openZ===z.id?' act':''}" data-z="${z.id}" tabindex="0" role="button" aria-label="${esc(z.n)}${sel?': '+esc(OPT[sel.o].n):' — добавить нанесение'}">${sel?mark(z,sel,tb):placeholder(z)}</g>`});
+  pvSvg.innerHTML=h+'</g>';
+  $$('.pv .tg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.side));
+  $('#pvT').innerHTML=`${it.n} <em>*</em> ${S.side==='front'?'Перед':'Спина'}`;
+  $('#pvPrel').hidden=!it.prel;
+  if(anim&&window.gsap&&!RM)gsap.from('#pvSvg .zone.on',{scale:.6,opacity:0,transformOrigin:'center',transformBox:'fill-box',duration:.5,ease:'back.out(2)',stagger:.04});
+}
+function drawColors(){
+  const it=I[S.cur],g=it.geo('front');
+  $('#gcol').innerHTML=GC.map(c=>`<button type="button" data-g="${c[0]}" class="${cur().g===c[0]?'on':''}" aria-label="${it.n}: ${c[1].toLowerCase()}" title="${c[1]}"><svg viewBox="${it.vb.join(' ')}"><path d="${g.body}" fill="${c[2]}" stroke="rgba(0,0,0,.28)" stroke-width="8"/></svg></button>`).join('');
+}
+$('#gcol').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cur().g=b.dataset.g;save();drawColors();drawPV(false);renderEst()});
+$$('.pv .tg button').forEach(b=>b.onclick=()=>{closePop();S.side=b.dataset.s;save();drawPV(true)});
+
+/* ---------- выпадающий список ---------- */
+function openPop(id){
+  const z=zoneOf(S.cur,id),sel=cur().z[id];openZ=id;
+  pop.innerHTML=`<div class="pop-h"><b>${esc(z.n)}</b><button type="button" class="pop-x" aria-label="Закрыть">×</button></div>`+
+    z.o.map(k=>{const o=OPT[k],on=sel&&sel.o===k,cc=on&&sel.c?sel.c:defC();
+      return `<div class="opw${on?' on':''}${on&&o.c?' open':''}" data-o="${k}"><button type="button" class="op"><i class="pi pi-${k}">${PI[k]}</i><span>${o.n}${o.d?`<small>${o.d}</small>`:''}${o.c?'<small>+ выбор цвета</small>':''}</span><b>${o.p} ₽</b></button>`+
+      (o.c?`<div class="cl"><div class="mono">Цвет нанесения:</div><div class="sws">${PC.map(c=>`<button type="button" class="swc${cc===c[0]?' on':''}" data-c="${c[0]}" style="--sw:${c[2]}" title="${c[1]}" aria-label="${c[1]}"></button>`).join('')}</div></div>`:'')+`</div>`}).join('')+
+    (sel?'<button type="button" class="rm">Убрать нанесение</button>':'');
+  const mob=innerWidth<=760;pop.classList.toggle('sheet',mob);
+  drawPV(false);
+  const zEl=pvSvg.querySelector(`[data-z="${id}"]`);
+  if(!mob&&zEl){const sr=stage.getBoundingClientRect(),zr=zEl.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    let l=zr.right-sr.left+16;if(l+pw>sr.width-8)l=zr.left-sr.left-pw-16;if(l<8)l=Math.max(8,(sr.width-pw)/2);
+    let t=zr.top-sr.top+zr.height/2-ph/2;t=Math.max(8,Math.min(t,sr.height-ph-8));
+    pop.style.left=l+'px';pop.style.top=t+'px'}
+  else{pop.style.left='';pop.style.top=''}
+  requestAnimationFrame(()=>pop.classList.add('show'));
+  const f=pop.querySelector('.op');f&&f.focus({preventScroll:true});
+}
+function closePop(){if(!openZ)return;const id=openZ;openZ=null;pop.classList.remove('show');drawPV(false);const z=pvSvg.querySelector(`[data-z="${id}"]`);z&&z.focus&&z.focus({preventScroll:true})}
+function apply(o,c){cur().z[openZ]={o,c:OPT[o].c?(c||defC()):undefined};const z=zoneOf(S.cur,openZ);openZ=null;pop.classList.remove('show');save();drawPV(false);
+  const el=pvSvg.querySelector(`[data-z="${z.id}"]`);if(el&&window.gsap&&!RM)gsap.from(el.children,{scale:.5,opacity:0,transformOrigin:'center',transformBox:'fill-box',duration:.5,ease:'back.out(2)'});
+  renderItems();renderEst()}
+pop.addEventListener('click',e=>{
+  if(e.target.closest('.pop-x'))return closePop();
+  if(e.target.closest('.rm')){delete cur().z[openZ];openZ=null;pop.classList.remove('show');save();drawPV(false);renderItems();renderEst();return}
+  const sw=e.target.closest('.swc');if(sw)return apply(sw.closest('.opw').dataset.o,sw.dataset.c);
+  const op=e.target.closest('.op');if(!op)return;const w=op.closest('.opw'),k=w.dataset.o;
+  if(OPT[k].c){const was=w.classList.contains('open');pop.querySelectorAll('.opw').forEach(x=>x.classList.remove('open'));if(!was)w.classList.add('open');
+    if(!pop.classList.contains('sheet')){const sr=stage.getBoundingClientRect(),pr=pop.getBoundingClientRect();if(pr.bottom>sr.bottom-8)pop.style.top=Math.max(8,sr.height-pop.offsetHeight-8)+'px'}}
+  else apply(k)});
+pvSvg.addEventListener('click',e=>{const g=e.target.closest('.zone');if(!g)return;e.stopPropagation();openZ===g.dataset.z?closePop():openPop(g.dataset.z)});
+pvSvg.addEventListener('keydown',e=>{const g=e.target.closest('.zone');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(g.dataset.z)}});
+document.addEventListener('click',e=>{if(openZ&&!pop.contains(e.target)&&!e.target.closest('.zone'))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+addEventListener('resize',()=>{if(openZ)closePop()});
+
+/* ---------- окошко «номер и фамилия» ---------- */
+const inNum=$('#inNum'),inName=$('#inName');
+inNum.value=S.num;inName.value=S.name;
+inNum.addEventListener('input',()=>{inNum.value=inNum.value.replace(/\D/g,'').slice(0,2);S.num=inNum.value;save();drawPV(false)});
+inName.addEventListener('input',()=>{inName.value=inName.value.toUpperCase().replace(/[^A-ZА-ЯЁ\- ]/g,'').slice(0,12);S.name=inName.value;save();
+  if(S.side!=='back'&&I[S.cur].z.some(z=>z.side==='back'&&z.o.includes('sur'))){S.side='back'}drawPV(false)});
+
+/* ---------- кнопки изделий ---------- */
 const itemsEl=$('#items');
 KEYS.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='it';b.dataset.k=k;
   b.innerHTML=`<i class="cnt"></i><svg viewBox="0 0 100 100"><path d="${I[k].ic}"/></svg><span>${I[k].n}</span>`;
-  b.onclick=()=>{S.cur=k;S.side='front';render(true)};itemsEl.appendChild(b)});
+  b.onclick=()=>{closePop();S.cur=k;S.side='front';save();renderAll(true)};itemsEl.appendChild(b)});
+function renderItems(){$$('.it').forEach(b=>{const k=b.dataset.k,n=Object.keys(S.items[k].z).length,c=b.querySelector('.cnt');b.classList.toggle('on',k===S.cur);b.setAttribute('aria-pressed',k===S.cur);c.textContent=n;c.classList.toggle('on',n>0)})}
 
-/* ---------- шаг 2: зоны ---------- */
-const zonesEl=$('#zones');
-function zonePrice(k,zk){const v=S.cfg[k].z[zk];return v==null?0:Z[zk].o[v][1]}
-function itemSum(k){return Object.keys(S.cfg[k].z).reduce((a,zk)=>a+zonePrice(k,zk),0)}
-function renderZones(){
-  const it=I[S.cur];zonesEl.innerHTML='';$('#zTitle').textContent='Куда и что наносим — '+it.n.toLowerCase();
-  it.z.forEach(([zk,side])=>{const z=Z[zk],on=S.cfg[S.cur].z[zk]!=null,v=S.cfg[S.cur].z[zk]??0;
-    const name=zk==='legNum'&&S.cur==='pants'?'Номер на бедре':z.n;
-    const row=document.createElement('div');row.className='zn'+(on?' on':'');row.dataset.z=zk;
-    const sel=z.o.length>1?`<label class="sel"><select aria-label="Вариант: ${name}">${z.o.map((o,i)=>`<option value="${i}" ${i===v?'selected':''}>${o[0]} — ${rub(o[1])}</option>`).join('')}</select></label>`:'';
-    const inp=z.inp==='name'?`<input class="inp" data-i="name" maxlength="14" value="${S.name}" placeholder="Фамилия для макета">`:z.inp==='num'?`<input class="inp" data-i="num" maxlength="2" inputmode="numeric" value="${S.num}" placeholder="Номер">`:'';
-    row.innerHTML=`<button type="button" class="sw" aria-label="${name}" aria-pressed="${on}"></button><div class="nm">${name}<small>${z.d} · ${side==='front'?'перед':'спина'}</small></div><div class="pr">${z.o.length>1&&!on?'от ':''}${rub(on?z.o[v][1]:z.o[0][1])}</div>${sel||inp?`<div class="ex">${sel}${inp}</div>`:''}`;
-    zonesEl.appendChild(row)});
-}
-zonesEl.addEventListener('click',e=>{const r=e.target.closest('.zn');if(!r)return;if(e.target.closest('.sw')||e.target.closest('.nm'))toggle(r.dataset.z)});
-zonesEl.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const zk=e.target.closest('.zn').dataset.z;S.cfg[S.cur].z[zk]=+e.target.value;focusSide(zk);render()}});
-zonesEl.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i)return;
-  if(i==='num'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,2);S.num=e.target.value}else{S.name=e.target.value.toUpperCase()}
-  $$('.inp[data-i="'+i+'"]').forEach(x=>{if(x!==e.target)x.value=i==='num'?S.num:S.name});
-  if(i==='name')S.side='back';drawPreview(false)});
-function focusSide(zk){const z=I[S.cur].z.find(a=>a[0]===zk);if(z)S.side=z[1]}
-function toggle(zk){const c=S.cfg[S.cur].z;if(c[zk]!=null)delete c[zk];else c[zk]=0;focusSide(zk);render()}
-
-/* ---------- превью ---------- */
-const pv=$('#pvSvg');
-function mark(zk,v,x,y){
-  const W='#fff';
-  switch(zk){
-    case 'emblem':return v===0?`<g transform="translate(${x} ${y})"><circle r="15" fill="${W}"/><path d="M0 -9 L3 -2 L10 -2 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -2 L-3 -2Z" fill="var(--acc)"/></g>`
-      :`<g transform="translate(${x} ${y})"><path d="M-15 -16 H15 V2 Q15 14 0 20 Q-15 14 -15 2 Z" fill="var(--acc)" stroke="${W}" stroke-width="1.4" stroke-dasharray="2 2"/><text y="5" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="10">FC</text></g>`;
-    case 'chestNum':case 'legNum':return `<text x="${x}" y="${y+10}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="30">${S.num||'10'}</text>`;
-    case 'backNum':return `<text x="${x}" y="${y+40}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="112" letter-spacing="-4">${S.num||'10'}</text>`;
-    case 'surname':{const t=(S.name||'ФАМИЛИЯ').slice(0,14);const fs=Math.min(22,190/(t.length*.78));return `<text x="${x}" y="${y+7}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="800" font-size="${fs.toFixed(1)}" letter-spacing="2">${t}</text>`}
-    case 'chestLogo':case 'backLogo':{if(v===0)return `<text x="${x}" y="${y+6}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="700" font-size="17" letter-spacing="4">TEAM</text>`;
-      const s=v===1?60:74;return `<g transform="translate(${x} ${y})"><rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="url(#mc)"/><text y="5" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="13">LOGO</text></g>`}
-    case 'initials':return v===0?`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${W}" font-family="Manrope" font-weight="700" font-size="11">И.И.</text>`
-      :`<g><text x="${x}" y="${y+4}" text-anchor="middle" fill="var(--acc)" font-family="Manrope" font-weight="800" font-size="13">${S.num||'10'}</text><path d="M${x-10} ${y+8} H${x+10}" stroke="var(--acc)" stroke-dasharray="1.5 1.5"/></g>`;
-  }return ''
-}
-function drawPreview(anim){
-  const it=I[S.cur],c=S.side==='front'?30:18;
-  let h=`<defs><linearGradient id="mc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d00"/><stop offset=".5" stop-color="#ffb800"/><stop offset="1" stop-color="#2b6bff"/></linearGradient></defs>`;
-  if(it.hood&&S.side==='back')h+=`<path class="g-body" d="M118 14 Q150 -18 182 14 Q150 30 118 14Z"/>`;
-  h+=`<path class="g-body" d="${it.sh(c)}"/>`;
-  if(it.det&&(S.side==='front'||!/V322/.test(it.det)))h+=`<path class="g-det" d="${S.side==='front'?it.det:it.det.replace(/M150 \d+ V322/,'')}"/>`;
-  if(it.collar)h+=`<path class="g-det" d="M128 12 L136 0 H164 L172 12"/>`;
-  h+='<g id="mk">';
-  it.z.filter(z=>z[1]===S.side).forEach(([zk,,x,y])=>{const v=S.cfg[S.cur].z[zk];
-    if(v!=null)h+=`<g class="m" data-z="${zk}" style="cursor:pointer">${mark(zk,v,x,y)}</g>`;
-    else h+=`<g class="hot" data-z="${zk}"><circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle cx="${x}" cy="${y}" r="9"/><path d="M${x-4} ${y}H${x+4}M${x} ${y-4}V${y+4}"/><title>${Z[zk].n}</title></g>`});
-  h+='</g>';pv.innerHTML=h;
-  $$('.pv .tg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.side));
-  $('#pvT').textContent=it.n+' · '+(S.side==='front'?'перед':'спина');
-  if(anim&&window.gsap&&!RM)gsap.from('#pvSvg #mk .m',{scale:.6,opacity:0,transformOrigin:'center',duration:.5,ease:'back.out(2)',stagger:.04});
-}
-pv.addEventListener('click',e=>{const g=e.target.closest('[data-z]');if(g)toggle(g.dataset.z)});
-$$('.pv .tg button').forEach(b=>b.onclick=()=>{S.side=b.dataset.s;drawPreview(true)});
-
-/* ---------- кол-во и итог ---------- */
-const qv=$('#qv');
-const setQ=n=>{S.cfg[S.cur].q=Math.max(1,Math.min(500,n||1));render()};
-$('#qm').onclick=()=>setQ(S.cfg[S.cur].q-1);$('#qp').onclick=()=>setQ(S.cfg[S.cur].q+1);qv.onchange=()=>setQ(+qv.value);
-const totEl=$('#total');let shown=0;
-function renderSum(){
-  const rows=$('#rows');let tot=0,h='';
-  KEYS.forEach(k=>{const s=itemSum(k);if(!s)return;const q=S.cfg[k].q;tot+=s*q;
-    const list=Object.keys(S.cfg[k].z).map(zk=>Z[zk].n.toLowerCase()).join(', ');
-    h+=`<div class="row"><div>${I[k].n} × ${q}<small>${list}</small></div><div>${rub(s*q)}</div></div>`});
-  rows.innerHTML=h||'<div class="empty">Выберите вещь и включите нанесения — здесь появится расчёт.</div>';
-  const mT=$('#mTot'),nz=KEYS.reduce((a,k)=>a+(itemSum(k)?Object.keys(S.cfg[k].z).length*S.cfg[k].q:0),0);
-  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>{totEl.textContent=mT.textContent=rub(Math.round(o.v))}});}else totEl.textContent=mT.textContent=rub(tot);
+/* ---------- смета ---------- */
+const estBody=$('#estBody'),totEl=$('#total'),mT=$('#mTot'),miniT=$('#miniTot');let shown=0;
+function calc(){let tot=0,cnt=0;KEYS.forEach(k=>{const st=S.items[k];Object.values(st.z).forEach(s=>{tot+=OPT[s.o].p*st.q;cnt+=st.q})});return {tot,cnt}}
+function renderEst(){
+  let h='';
+  KEYS.forEach(k=>{const st=S.items[k],zs=Object.entries(st.z);if(!zs.length&&k!==S.cur)return;
+    const it=I[k],G=gc(st.g);let sub=0;
+    const rows=zs.map(([id,sel])=>{const z=zoneOf(k,id),o=OPT[sel.o],s=o.p*st.q;sub+=s;
+      return `<tr><td><b>${o.n}</b><small>${esc(z.n)}${o.c?' · цвет: '+pc(sel.c).at(1).toLowerCase():''}</small></td><td class="n">${rub(o.p)}</td><td class="n">${st.q} шт</td><td class="n s">${rub(s)}</td><td class="n"><button type="button" class="x" data-k="${k}" data-z="${id}" aria-label="Убрать: ${o.n}">×</button></td></tr>`}).join('');
+    h+=`<div class="eg" data-k="${k}"><div class="eg-h"><b>${it.n}</b><span class="gdot" style="--sw:${G[2]}"></span><span class="gn">${G[1].toLowerCase()}</span><span class="lbl">Количество:</span><div class="stp"><button type="button" data-a="m" aria-label="Меньше">−</button><input type="number" min="1" max="9999" value="${st.q}" aria-label="Количество: ${it.n}"><button type="button" data-a="p" aria-label="Больше">+</button></div><span class="lbl">шт</span></div>`+
+      (zs.length?`<table class="et"><thead><tr><th>Нанесение</th><th class="n">Цена</th><th class="n">Кол-во</th><th class="n">Сумма</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">Итого: ${it.n.toLowerCase()} × ${st.q}</td><td class="n s">${rub(sub)}</td><td></td></tr></tfoot></table>`
+        :`<p class="eg-e">Нажмите <b class="acc">+</b> на изделии, чтобы добавить нанесение.</p>`)+`</div>`});
+  estBody.innerHTML=h;
+  const {tot,cnt}=calc();
+  const set=v=>{totEl.textContent=mT.textContent=miniT.textContent=rub(v)};
+  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>set(Math.round(o.v))})}else set(tot);
   const w=n=>n%10===1&&n%100!==11?'нанесение':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'нанесения':'нанесений');
-  $('#mCnt').textContent=nz?`Итого · ${nz} ${w(nz)}`:'Ничего не выбрано';
-  if(tot!==shown){mT.classList.remove('bump');void mT.offsetWidth;mT.classList.add('bump')}
+  $('#mCnt').textContent=cnt?`Итого · ${cnt} ${w(cnt)}`:'Ничего не выбрано';
+  if(tot!==shown)[mT,totEl].forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});
   shown=tot;
 }
-function render(anim){
-  $$('.it').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',k===S.cur);const n=Object.keys(S.cfg[k].z).length;const c=b.querySelector('.cnt');c.textContent=n;c.classList.toggle('on',n>0)});
-  qv.value=S.cfg[S.cur].q;renderZones();drawPreview(anim!==false);renderSum();
-}
-render(false);
-/* плавающий итог на телефоне: виден, пока калькулятор на экране, а блок заявки — нет */
-const vis={calc:false,sum:false},mbar=$('#mbar');
-const upd=()=>mbar.classList.toggle('show',vis.calc&&!vis.sum);
-new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id==='sum'?'sum':'calc']=e.isIntersecting);upd()},{rootMargin:'0px 0px -15% 0px'}).observe($('#calc .steps'));
-new IntersectionObserver(es=>{es.forEach(e=>vis.sum=e.isIntersecting);upd()},{threshold:.25}).observe($('#sum'));
+estBody.addEventListener('click',e=>{
+  const x=e.target.closest('.x');if(x){delete S.items[x.dataset.k].z[x.dataset.z];save();renderAll(false);return}
+  const b=e.target.closest('.stp button');if(!b)return;const k=b.closest('.eg').dataset.k,st=S.items[k];
+  st.q=Math.max(1,Math.min(9999,st.q+(b.dataset.a==='p'?1:-1)));save();renderEst()});
+estBody.addEventListener('change',e=>{if(!e.target.matches('.stp input'))return;const k=e.target.closest('.eg').dataset.k;S.items[k].q=Math.max(1,Math.min(9999,parseInt(e.target.value)||1));save();renderEst()});
+$('#bReset').onclick=()=>{closePop();S=fresh();inNum.value=S.num;inName.value='';save();renderAll(true);$('#form').style.display='';$('#ok').style.display='none'};
+$('#bPrint').onclick=()=>print();
+
+function renderAll(anim){renderItems();drawColors();drawPV(anim);renderEst()}
+renderAll(false);
+/* перерисовать, когда загрузятся шрифты — для точных размеров цифр */
+if(document.fonts){Promise.all([document.fonts.load('600 100px Oswald'),document.fonts.load('800 100px Manrope')]).then(()=>drawPV(false)).catch(()=>{})}
+
+/* плавающий итог на телефоне */
+const vis={calc:false,est:false},mbar=$('#mbar');
+const upd=()=>mbar.classList.toggle('show',vis.calc&&!vis.est);
+new IntersectionObserver(es=>{es.forEach(e=>vis.calc=e.isIntersecting);upd()},{rootMargin:'0px 0px -15% 0px'}).observe($('#calc .cgrid'));
+new IntersectionObserver(es=>{es.forEach(e=>vis.est=e.isIntersecting);upd()},{threshold:.15}).observe($('#est'));
+
+/* заявка */
 $('#form').onsubmit=e=>{e.preventDefault();const f=e.target,ph=f.phone.value.trim();
   if(ph.replace(/\D/g,'').length<10){f.phone.focus();f.phone.style.borderColor='var(--acc)';return}
   const items=[];let total=0,usesName=false,usesNum=false;
-  KEYS.forEach(k=>{const s=itemSum(k);if(!s)return;const q=S.cfg[k].q;total+=s*q;
-    items.push({n:I[k].n,q,sum:s*q,zones:Object.entries(S.cfg[k].z).map(([zk,v])=>{if(zk==='surname')usesName=true;if(Z[zk].inp==='num')usesNum=true;
-      return {n:Z[zk].n,v:Z[zk].o.length>1?Z[zk].o[v][0]:'',p:Z[zk].o[v][1]}})})});
-  try{window.DP&&DP.addRequest({name:f.name.value.trim(),phone:ph,items,total,printName:usesName?S.name:'',printNum:usesNum?S.num:''})}catch(err){}
+  KEYS.forEach(k=>{const st=S.items[k],zs=Object.entries(st.z);if(!zs.length)return;let sum=0;
+    const zones=zs.map(([id,sel])=>{const o=OPT[sel.o];sum+=o.p*st.q;if(sel.o==='sur')usesName=true;if(/^n/.test(sel.o))usesNum=true;
+      return {n:zoneOf(k,id).n,v:o.n+(o.c?', '+pc(sel.c)[1].toLowerCase():''),p:o.p}});
+    total+=sum;items.push({n:I[k].n+' ('+gc(st.g)[1].toLowerCase()+')',q:st.q,sum,zones})});
+  try{window.DP&&DP.addRequest({name:f.name.value.trim(),phone:ph,items,total,printName:usesName?(S.name||''):'',printNum:usesNum?S.num:''})}catch(err){}
   f.style.display='none';$('#ok').style.display='block'};
 
 /* ---------- прайс ---------- */
 const PL=[
- ['Номера',[['Номер 20–25 см','Игровой номер на футболку',200],['Номер 7–10 см','Игровой номер на шорты',125],['Номер 3–6 см / инициалы','Маркировочный номер на разные изделия',75]]],
- ['Фамилии и надписи',[['Фамилия','Нанесение фамилии на игровую футболку',200],['Надпись на груди','Надпись или логотип в 1 цвет',175],['Надпись на спине','Надпись или логотип в 1 цвет',175]]],
- ['Логотипы и эмблемы',[['Эмблема (DTF-логотип до 95×95 мм)','Эмблема или логотип на вашу форму',200],['Многоцветный логотип DTF до 25×25 см','На груди или спине',400],['Многоцветный логотип DTF до 30×30 см','На груди или спине',550]]],
- ['Шевроны и вышивка',[['Сублимационный шеврон','Вырезается лазером и пришивается по контуру на вышивальной машине',300],['Вышивка номера 4 см','Маркировочный номер вышивкой',250]]]
+ ['Номера',[['Номер 20–25 см','Игровой номер на спину',200],['Номер 7–10 см','На рукав, шорты, брюки',125],['Номер 3–6 см','На грудь, рукав, маркировка',75]]],
+ ['Фамилии и надписи',[['Фамилия','Над номером на спине',200],['Надпись / логотип в 1 цвет','Грудь, живот или спина',175]]],
+ ['Логотипы и эмблемы',[['Эмблема DTF','Логотип клуба до 95×95 мм',200],['Многоцветный логотип DTF 150×250 мм','Грудь, живот или спина',400],['Многоцветный логотип DTF 300×300 мм','Грудь, живот или спина',550]]],
+ ['Шевроны и вышивка',[['Сублимационный шеврон','Вырезается лазером и пришивается по контуру',300],['Вышивка номера 4 см','Маркировочный номер вышивкой',250]]]
 ];
 $('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b>${b}</b><p>${p}</p></div><div class="p"><small>за 1 шт.</small>${rub(c)}</div></div>`).join('')}</div></div>`).join('');
 
@@ -606,47 +1032,30 @@ function start(){if(started)return;started=true;
   if(!window.gsap){pre.remove();return}
   gsap.to(pre,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut',onComplete:()=>pre.remove()});
   gsap.from('.hero h1 .l>span',{yPercent:110,duration:1.2,ease:'expo.out',stagger:.1,delay:.35});
-  gsap.from('.hero .eyebrow,.hero .lead,.hero .ctas,.hero .meta',{opacity:0,y:20,duration:1,stagger:.08,delay:.7});
-  gsap.from('.hero .stage svg .g-body',{opacity:0,y:30,duration:1.2,ease:'expo.out',delay:.5});
-  gsap.from('.hero .tag',{opacity:0,scale:.8,duration:.8,ease:'back.out(2)',stagger:.15,delay:1.6});
-  heroLoop();
+  gsap.from('.hero .eyebrow,.hero .lead,.hero .ctas',{opacity:0,y:20,duration:1,stagger:.08,delay:.7});
+  gsap.from('.car',{opacity:0,y:40,duration:1.2,ease:'expo.out',delay:.5});
 }
 setTimeout(start,4000);
-if(window.gsap&&!RM){const o={v:0};gsap.to('#preL',{scaleX:1,duration:1.5,ease:'power2.inOut'});
-  gsap.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>$('#preN').textContent=String(Math.round(o.v)).padStart(2,'0'),onComplete:()=>setTimeout(start,150)})}
+if(window.gsap&&!RM){const o={v:0};gsap.to('#preL',{scaleX:1,duration:1.3,ease:'power2.inOut'});
+  gsap.to(o,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:()=>$('#preN').textContent=String(Math.round(o.v)).padStart(2,'0'),onComplete:()=>setTimeout(start,150)})}
 else start();
-
-/* hero: пресс печатает номер и фамилию */
-function heroLoop(){
-  if(RM||!window.gsap)return;
-  const nums=['07','10','23','45','99'],names=['ПРИНТ','ИВАНОВ','КАПИТАН','ДАК','СМИРНОВ'];let i=0;
-  const tl=gsap.timeline({repeat:-1,repeatDelay:1.4,delay:1.2});
-  gsap.set(['#press','#pressHandle'],{opacity:0});
-  tl.to(['#press','#pressHandle'],{opacity:1,duration:.25})
-    .to(['#press','#pressHandle'],{y:205,duration:.55,ease:'power3.in'},'<')
-    .add(()=>{i=(i+1)%nums.length;$('#hNum').textContent=nums[i];$('#hName').textContent=names[i]})
-    .fromTo(['#hNum','#hName'],{fill:'#ff3d00'},{fill:'#ffffff',duration:.9,ease:'power1.in'})
-    .to(['#press','#pressHandle'],{y:0,duration:.8,ease:'power3.out'},'<.15')
-    .to(['#press','#pressHandle'],{opacity:0,duration:.3},'-=.3')
-    .fromTo(['#hNum','#hName'],{opacity:.2},{opacity:1,duration:.6},'<-.5');
-}
 
 if(!window.gsap||!window.ScrollTrigger){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('.wk figure').forEach(f=>f.style.clipPath='none');return}
 gsap.registerPlugin(ScrollTrigger);
 
 if(window.Lenis&&!RM){const l=new Lenis({lerp:.1});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-70})}}))}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-(hd.offsetHeight+10)})}})}
 
-ScrollTrigger.create({start:80,end:'max',onToggle:s=>$('#hd').classList.toggle('s',s.isActive)});
+ScrollTrigger.create({start:10,end:'max',onToggle:s=>hd.classList.toggle('s',s.isActive)});
 
 if(RM){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
 else ScrollTrigger.batch('.rv',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.08})});
 
 if(!RM)ScrollTrigger.batch('.wk figure',{start:'top 92%',onEnter:b=>gsap.to(b,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',stagger:.1})});
+else $$('.wk figure').forEach(f=>f.style.clipPath='none');
 gsap.to('#prBar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.pr-l',start:'top 85%',end:'bottom 60%',scrub:true}});
 gsap.from('#wm span',{yPercent:100,opacity:0,stagger:.05,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#wm',start:'top 95%'}});
 
-/* вордмарк по ширине */
 const wm=$('#wm');
 const fit=()=>{wm.style.fontSize='100px';const w=[...wm.children].reduce((a,s)=>a+s.getBoundingClientRect().width,0);wm.style.fontSize=(100*wm.clientWidth*.98/w)+'px'};
 fit();document.fonts&&document.fonts.ready.then(()=>{fit();ScrollTrigger.refresh()});addEventListener('resize',fit);
