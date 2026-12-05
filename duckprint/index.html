@@ -379,7 +379,7 @@ html:not(.js) .pre{display:none}
   .mnav a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
   .info{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:36px}
-  .car{max-width:560px;width:100%;margin:0 auto}
+  .car{width:min(100%,calc(2.2vw + 378px));margin:0 auto}
 }
 /* mobile — в конце */
 @media (max-width:760px){
@@ -405,7 +405,7 @@ html:not(.js) .pre{display:none}
   .hero h1{font-size:clamp(34px,10vw,56px)}
   .hero .lead{margin:20px 0 26px;font-size:15px}
   .hero .ctas .btn{flex:1 1 100%}
-  .car{padding:10px;border-radius:20px}
+  .car{padding:10px;border-radius:20px;width:min(100%,calc(2.2vw + 370px))}
   .sec-h{grid-template-columns:1fr;gap:14px;margin-bottom:30px}
   .sec-h p{grid-column:1;margin-top:0;font-size:15px}
   .calc{padding:90px 16px 110px}
@@ -440,9 +440,7 @@ html:not(.js) .pre{display:none}
   .price,.proc,.works{padding:90px 0}
   .pl-grp{grid-template-columns:1fr;gap:10px}
   .pl-row .p{font-size:22px}
-  .wk{grid-template-columns:1fr 1fr;gap:8px}
-  .wk figure{grid-column:span 1!important;aspect-ratio:3/4!important}
-  .wk figure.w1,.wk figure.w5{grid-column:1/-1!important;aspect-ratio:4/3!important}
+  .wk{gap:8px}
   .pr-l{grid-template-columns:1fr 1fr}
   .pr-i,.pr-i+.pr-i{padding:24px 14px 10px 0;border-left:0}
   .pr-i:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
@@ -463,6 +461,10 @@ html:not(.js) .pre{display:none}
   .map{height:auto;margin-top:50px;display:flex;flex-direction:column}
   .map iframe{height:340px;filter:none}
   .map-card{position:static;max-width:none;border-radius:0;box-shadow:none}
+}
+@media (max-width:520px){
+  .wk{grid-template-columns:1fr 1fr}
+  .wk figure{grid-column:span 1!important;aspect-ratio:3/4!important}
 }
 /* печать сметы */
 @media print{
