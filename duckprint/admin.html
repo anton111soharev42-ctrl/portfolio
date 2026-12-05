@@ -68,6 +68,16 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .rq .it{font-size:14px;margin-bottom:8px}
 .rq .it b{font-weight:600}
 .rq .it small{display:block;color:var(--mute)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fl .mono{width:100%}
+.fa{display:inline-flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;text-decoration:none;max-width:100%;transition:border-color .2s}
+.fa:hover{border-color:var(--ink)}
+.fa img,.fa i{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#eee}
+.fa i{display:grid;place-items:center;background:#0f0f0f;color:#fff;font:500 10px var(--mono);font-style:normal;text-transform:uppercase}
+.fa span{display:flex;flex-direction:column;min-width:0}
+.fa b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.fa small{color:var(--mute);font-size:11px}
+.fa.miss{opacity:.5;pointer-events:none}
 .rq .tot{font:300 30px/1 var(--f);letter-spacing:-.03em;text-align:right;margin-bottom:10px;white-space:nowrap}
 .rq .act{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .rq select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
@@ -203,10 +213,17 @@ function renderReq(){
     const extra=[r.printName&&'Фамилия: '+esc(r.printName),r.printNum&&'Номер: '+esc(r.printNum)].filter(Boolean).join(' · ');
     return `<article class="rq s-${r.status}" data-id="${r.id}">
       <div class="who"><span class="mono">${d}</span><b>${esc(r.name||'Без имени')}</b><a href="tel:${esc(String(r.phone).replace(/[^\d+]/g,''))}">${esc(r.phone)}</a></div>
-      <div>${items}${extra?`<div class="mono" style="margin-top:6px">${extra}</div>`:''}</div>
+      <div>${items}${extra?`<div class="mono" style="margin-top:6px">${extra}</div>`:''}${(r.files||[]).length?`<div class="fl"><div class="mono">Файлы клиента · ${r.files.length}</div>${r.files.map(f=>`<a class="fa" data-file="${esc(f.id)}" data-type="${esc(f.type)}" download="${esc(f.name)}" href="#" title="Скачать ${esc(f.name)}">${/^image\//.test(f.type)?'<img alt="">':`<i>${esc((f.name.split('.').pop()||'файл').slice(0,4))}</i>`}<span><b>${esc(f.name)}</b><small>${fsz(f.size)} · скачать</small></span></a>`).join('')}</div>`:''}</div>
       <div><div class="tot">${rub(r.total)}</div><div class="act"><select aria-label="Статус">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===r.status?'selected':''}>${v}</option>`).join('')}</select><button class="btn del sm" data-del>Удалить</button></div></div>
     </article>`}).join(''):`<div class="empty">${rf==='all'?'Заявок пока нет. Отправьте тестовую заявку с <a href="index.html#calc" target="_blank">калькулятора на сайте</a> — она появится здесь.':'В этом статусе заявок нет.'}</div>`;
+  loadFiles();
 }
+/* файлы клиента: превью и ссылки на скачивание */
+const fsz=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
+const furls=new Map();
+async function loadFiles(){for(const a of $$('#reqs [data-file]')){const id=a.dataset.file;
+  let u=furls.get(id);if(!u){const b=await DP.getFile(id);if(!b){a.classList.add('miss');a.querySelector('small').textContent='файл недоступен';continue}u=URL.createObjectURL(b);furls.set(id,u)}
+  a.href=u;const im=a.querySelector('img');if(im)im.src=u}}
 $('#reqs').onchange=e=>{if(e.target.tagName==='SELECT'){DP.updateRequest(e.target.closest('.rq').dataset.id,{status:e.target.value});renderReq()}};
 $('#reqs').onclick=e=>{if(e.target.matches('[data-del]')&&confirm('Удалить заявку? Это нельзя отменить.')){DP.deleteRequest(e.target.closest('.rq').dataset.id);renderReq()}};
 addEventListener('storage',e=>{if(e.key==='dp_req'&&document.body.classList.contains('authed'))renderReq()});

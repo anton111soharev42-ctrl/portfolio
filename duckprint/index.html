@@ -268,6 +268,24 @@ html:not(.js) .pre{display:none}
 .est-tot form{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px;justify-content:flex-end}
 .est-tot form input{flex:1 1 150px;min-width:0;padding:15px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--bg);outline:none}
 .est-tot form input:focus{border-color:rgba(255,255,255,.55)}
+.att{margin-top:18px;border:1.5px dashed rgba(15,15,15,.22);border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:#fff;transition:border-color .2s,background .2s}
+.att.ov{border-color:var(--acc);background:#fff6f2}
+.att input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.att .btn svg{width:16px;height:16px}
+.att p{color:var(--mute);font-size:13px;flex:1 1 260px;line-height:1.45}
+.att p b{color:var(--ink);font-weight:600}
+.att-l{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.att-l:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13px;max-width:100%}
+.chip img,.chip i{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none}
+.chip i{display:grid;place-items:center;background:var(--ink);color:#fff;font:500 9px var(--mono);font-style:normal;text-transform:uppercase}
+.chip span{display:flex;flex-direction:column;min-width:0}
+.chip span b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.chip span small{color:var(--mute);font-size:11px}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--mute);font-size:16px;flex:none}
+.chip button:hover{color:#e3262b;background:#fff1ef}
+.att-e{width:100%;color:#e3262b;font-size:13px}
+.att-e:empty{display:none}
 .est .note{color:var(--mute);font-size:13px;margin-top:12px}
 .est .ok{display:none;padding:16px 18px;border-radius:14px;background:rgba(255,61,0,.1);font-size:14px;margin-top:14px}
 
@@ -451,7 +469,7 @@ html:not(.js) .pre{display:none}
   body *{visibility:hidden}
   .est,.est *{visibility:visible}
   .est{position:absolute;left:0;top:0;width:100%;border:0}
-  .est .r,.est-tot form,.et .x,.stp button,.est .ok{display:none!important}
+  .est .r,.est-tot form,.et .x,.stp button,.est .ok,.att{display:none!important}
   .stp{border:0}
 }
 </style>
@@ -484,10 +502,9 @@ html:not(.js) .pre{display:none}
     <div class="info-t">
       <a class="rate" href="https://yandex.ru/maps/org/108800886412/reviews/" target="_blank" rel="noopener"><b>4,5</b><span class="st">★★★★★</span><span>Яндекс Карты ↗</span></a>
       <div class="facts">
-        <!-- ЗАМЕНИТЬ: график работы и почту — пока заглушки -->
         <a href="https://yandex.ru/maps/org/108800886412/" target="_blank" rel="noopener"><div><span>Москва · м. Преображенская площадь</span><b>Б. Черкизовская ул., 9к1</b></div></a>
-        <div><span>График работы</span><b>Пн–Пт 10:00–20:00 · Сб–Вс по записи</b></div>
-        <a href="mailto:info@duckprint.ru"><div><span>Почта</span><b>info@duckprint.ru</b></div></a>
+        <div><span>График работы</span><b>Пн–Пт 10:00–19:00</b></div>
+        <a href="mailto:duckprint.msk@gmail.com"><div><span>Почта</span><b>duckprint.msk@gmail.com</b></div></a>
       </div>
     </div>
     <div class="msg">
@@ -589,6 +606,13 @@ html:not(.js) .pre{display:none}
       <div class="r"><button class="btn out sm" type="button" id="bPrint">Распечатать</button><button class="btn out sm reset" type="button" id="bReset">Сброс</button></div>
     </div>
     <div id="estBody"></div>
+    <div class="att" id="att">
+      <label class="btn out sm" for="attIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 11-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6L15.5 6"/></svg>Прикрепить файлы</label>
+      <input type="file" id="attIn" multiple accept="image/*,.pdf,.ai,.eps,.cdr,.svg,.psd,.tif,.tiff,.xls,.xlsx,.csv,.doc,.docx,.txt,.zip,.rar">
+      <p><b>Логотипы, макеты, список фамилий и номеров</b> — прикрепите или перетащите сюда. До 10 файлов, до 25 МБ каждый.</p>
+      <div class="att-l" id="attL"></div>
+      <div class="att-e" id="attE" aria-live="polite"></div>
+    </div>
     <div class="est-tot" id="sum">
       <div><div class="mono">Итого</div><strong id="total">0 ₽</strong></div>
       <form id="form" novalidate>
@@ -663,9 +687,9 @@ html:not(.js) .pre{display:none}
       <dl class="rv">
         <dt>Адрес</dt><dd><a href="https://yandex.ru/maps/org/108800886412/" target="_blank" rel="noopener">Москва, Большая Черкизовская ул., 9, корп. 1</a></dd>
         <dt>Метро</dt><dd>Преображенская площадь — 540 м</dd>
-        <dt>График</dt><dd>Пн–Пт 10:00–20:00 · Сб–Вс по записи</dd>
+        <dt>График</dt><dd>Пн–Пт 10:00–19:00</dd>
         <dt>Мессенджеры</dt><dd><a href="https://wa.me/79652644599" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79652644599" target="_blank" rel="noopener">Telegram</a></dd>
-        <dt>Почта</dt><dd><a href="mailto:info@duckprint.ru">info@duckprint.ru</a></dd>
+        <dt>Почта</dt><dd><a href="mailto:duckprint.msk@gmail.com">duckprint.msk@gmail.com</a></dd>
         <dt>Оплата</dt><dd>Карта, наличные, безнал, онлайн</dd>
       </dl>
     </div>
@@ -1003,7 +1027,7 @@ estBody.addEventListener('click',e=>{
   const b=e.target.closest('.stp button');if(!b)return;const k=b.closest('.eg').dataset.k,st=S.items[k];
   st.q=Math.max(1,Math.min(9999,st.q+(b.dataset.a==='p'?1:-1)));save();renderEst()});
 estBody.addEventListener('change',e=>{if(!e.target.matches('.stp input'))return;const k=e.target.closest('.eg').dataset.k;S.items[k].q=Math.max(1,Math.min(9999,parseInt(e.target.value)||1));save();renderEst()});
-$('#bReset').onclick=()=>{closePop();S=fresh();inNum.value=S.num;inName.value='';save();renderAll(true);$('#form').style.display='';$('#ok').style.display='none'};
+$('#bReset').onclick=()=>{closePop();clearAtt();S=fresh();inNum.value=S.num;inName.value='';save();renderAll(true);$('#form').style.display='';$('#ok').style.display='none'};
 $('#bPrint').onclick=()=>print();
 
 function renderAll(anim){renderItems();drawColors();drawPV(anim);renderEst()}
@@ -1017,15 +1041,38 @@ const upd=()=>mbar.classList.toggle('show',vis.calc&&!vis.est);
 new IntersectionObserver(es=>{es.forEach(e=>vis.calc=e.isIntersecting);upd()},{rootMargin:'0px 0px -15% 0px'}).observe($('#calc .cgrid'));
 new IntersectionObserver(es=>{es.forEach(e=>vis.est=e.isIntersecting);upd()},{threshold:.15}).observe($('#est'));
 
+/* файлы к заявке */
+let att=[];const attEl=$('#att'),attIn=$('#attIn'),attL=$('#attL'),attE=$('#attE');
+const FMAX=25*1024*1024,FN=10;
+const kb=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
+function addAtt(list){const errs=[];
+  for(const f of list){if(att.length>=FN){errs.push(`Можно прикрепить до ${FN} файлов`);break}
+    if(f.size>FMAX){errs.push(`«${f.name}» больше 25 МБ`);continue}
+    if(att.some(a=>a.f.name===f.name&&a.f.size===f.size))continue;
+    att.push({f,url:/^image\//.test(f.type)?URL.createObjectURL(f):''})}
+  attE.textContent=errs.join(' · ');renderAtt()}
+function renderAtt(){attL.innerHTML=att.map((a,i)=>`<div class="chip">${a.url?`<img src="${a.url}" alt="">`:`<i>${esc((a.f.name.split('.').pop()||'файл').slice(0,4))}</i>`}<span><b title="${esc(a.f.name)}">${esc(a.f.name)}</b><small>${kb(a.f.size)}</small></span><button type="button" data-i="${i}" aria-label="Убрать файл ${esc(a.f.name)}">×</button></div>`).join('')}
+function clearAtt(){att.forEach(a=>a.url&&URL.revokeObjectURL(a.url));att=[];attE.textContent='';renderAtt()}
+attIn.onchange=()=>{addAtt(attIn.files);attIn.value=''};
+attL.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=att.splice(+b.dataset.i,1)[0];a&&a.url&&URL.revokeObjectURL(a.url);attE.textContent='';renderAtt()});
+['dragenter','dragover'].forEach(t=>attEl.addEventListener(t,e=>{e.preventDefault();attEl.classList.add('ov')}));
+['dragleave','drop'].forEach(t=>attEl.addEventListener(t,e=>{e.preventDefault();attEl.classList.remove('ov')}));
+attEl.addEventListener('drop',e=>addAtt(e.dataTransfer.files));
+
 /* заявка */
-$('#form').onsubmit=e=>{e.preventDefault();const f=e.target,ph=f.phone.value.trim();
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,ph=f.phone.value.trim();
   if(ph.replace(/\D/g,'').length<10){f.phone.focus();f.phone.style.borderColor='var(--acc)';return}
   const items=[];let total=0,usesName=false,usesNum=false;
   KEYS.forEach(k=>{const st=S.items[k],zs=Object.entries(st.z);if(!zs.length)return;let sum=0;
     const zones=zs.map(([id,sel])=>{const o=OPT[sel.o];sum+=o.p*st.q;if(sel.o==='sur')usesName=true;if(/^n/.test(sel.o))usesNum=true;
       return {n:zoneOf(k,id).n,v:o.n+(o.c?', '+pc(sel.c)[1].toLowerCase():''),p:o.p}});
     total+=sum;items.push({n:I[k].n+' ('+gc(st.g)[1].toLowerCase()+')',q:st.q,sum,zones})});
-  try{window.DP&&DP.addRequest({name:f.name.value.trim(),phone:ph,items,total,printName:usesName?(S.name||''):'',printNum:usesNum?S.num:''})}catch(err){}
+  const btn=f.querySelector('button');btn.disabled=true;
+  let files=[];
+  try{if(att.length&&window.DP){attE.textContent='Сохраняем файлы…';files=await DP.saveFiles(att.map(a=>a.f))}}
+  catch(err){attE.textContent='Не удалось сохранить файлы: '+err.message;btn.disabled=false;return}
+  try{window.DP&&DP.addRequest({name:f.name.value.trim(),phone:ph,items,total,printName:usesName?(S.name||''):'',printNum:usesNum?S.num:'',files})}catch(err){}
+  btn.disabled=false;clearAtt();
   f.style.display='none';$('#ok').style.display='block'};
 
 /* ---------- прайс ---------- */
