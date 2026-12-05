@@ -1135,7 +1135,7 @@ const PL=[
   ['Вышивка логотипа','Зависит от размера и сложности логотипа','индив.']]]
 ];
 let pn=0;
-$('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b><span class="pl-n">${++pn}</span>${b}</b>${p?`<p>${p}</p>`:''}</div><div class="p">${typeof c==='number'?`<small>за 1 шт.</small>${rub(c)}`:`<span class="pl-ind">индивидуально</span>`}</div></div>`).join('')}</div></div>`).join('');
+$('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b><span class="pl-n">${++pn}</span>${b}</b>${p?`<p>${p}</p>`:''}</div><div class="p">${typeof c==='number'?rub(c):`<span class="pl-ind">индивидуально</span>`}</div></div>`).join('')}</div></div>`).join('');
 
 /* ---------- прелоадер ---------- */
 const pre=$('#pre');let started=false;
