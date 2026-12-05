@@ -755,6 +755,10 @@ $$('#mnav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('op
   vp.addEventListener('pointerdown',e=>{x0=e.clientX});
   vp.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){go(i+(d<0?1:-1));restart()}});
   go(0);icon();restart();
+  /* фото и подписи из админки (вкладка «Карусель») */
+  if(window.DP&&DP.hero)DP.hero().then(list=>list.forEach(h=>{const el=sl[h.i];if(!el)return;el.dataset.cap=h.cap;
+    if(h.src){el.querySelector('.ph')?.remove();let im=el.querySelector('img');if(!im){im=document.createElement('img');el.appendChild(im)}im.src=h.src;im.alt=h.cap}
+    if(h.i===i)cap.textContent=h.cap})).catch(()=>{});
 })();
 
 /* =================================================================

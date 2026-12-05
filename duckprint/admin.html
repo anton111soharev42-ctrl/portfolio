@@ -105,6 +105,19 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .saved{font-size:12px;color:var(--ok);opacity:0;transition:opacity .3s}
 .saved.on{opacity:1}
 
+/* carousel */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cs{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cs .im{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;cursor:pointer}
+.cs .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs .im .nm{position:absolute;left:10px;top:10px;z-index:1;background:var(--paper);padding:4px 9px;border-radius:99px;font:500 12px var(--mono)}
+.cs .im .ph0{color:var(--mute);text-align:center;font-size:13px;line-height:1.5;border:1.5px dashed var(--line);border-radius:12px;position:absolute;inset:14px;display:grid;place-items:center}
+.cs .im.ov{outline:2px solid var(--acc);outline-offset:-2px}
+.cs .im input{display:none}
+.cs .bd{padding:12px;display:grid;gap:8px}
+.cs .bd .inp{padding:9px 11px;font-size:14px}
+.cs .bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
 /* password */
 .pw{max-width:420px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
 
@@ -121,6 +134,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
   .up{grid-template-columns:1fr}
   .up .row{grid-template-columns:1fr}
   .pg{grid-template-columns:1fr 1fr;gap:8px}
+  .cg{grid-template-columns:1fr 1fr;gap:8px}
 }
 </style>
 </head>
@@ -141,6 +155,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
     <nav class="tabs" role="tablist">
       <button class="tab on" data-t="req" role="tab">Заявки <span class="badge" id="bNew"></span></button>
       <button class="tab" data-t="ph" role="tab">Фото</button>
+      <button class="tab" data-t="car" role="tab">Карусель</button>
       <button class="tab" data-t="pw" role="tab">Пароль</button>
     </nav>
     <div class="r"><a class="btn out sm" href="works.html" target="_blank">Страница фото ↗</a><button class="btn out sm" id="out">Выйти</button></div>
@@ -169,6 +184,11 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
     <div class="pg" id="pg"></div>
   </section>
 
+  <section class="pane" id="p-car">
+    <div class="ph"><h2>Карусель <b>на главной</b></h2><span class="mono">6 слайдов · квадратные фото смотрятся лучше всего</span></div>
+    <div class="cg" id="cg"></div>
+  </section>
+
   <section class="pane" id="p-pw">
     <div class="ph"><h2>Смена <b>пароля</b></h2></div>
     <form class="pw" id="pwF">
@@ -190,7 +210,7 @@ const rub=n=>(+n||0).toLocaleString('ru-RU')+' ₽';
 const ST={new:'Новая',work:'В работе',done:'Готово'};
 
 /* ---------- вход ---------- */
-function enter(){document.body.classList.add('authed');renderReq();renderPh()}
+function enter(){document.body.classList.add('authed');renderReq();renderPh();renderCar()}
 if(DP.session.get())enter();
 $('#loginF').onsubmit=async e=>{e.preventDefault();const ok=await DP.checkPassword($('#lp').value);
   if(ok){DP.session.set(true);$('#lp').value='';$('#lm').textContent='';enter()}
@@ -254,6 +274,24 @@ async function renderPh(){
       <select class="inp" data-f="cat">${Object.entries(DP.CATS).map(([k,v])=>`<option value="${k}" ${k===p.cat?'selected':''}>${v}</option>`).join('')}</select>
       <div class="bt"><span class="saved">Сохранено ✓</span>${p.custom?'<button class="btn del sm" data-a="del">Удалить</button>':`<button class="btn out sm" data-a="hide">${p.hidden?'Показать':'Скрыть'}</button>`}</div></div></div>`).join('');
 }
+/* ---------- карусель ---------- */
+async function renderCar(){
+  const list=await DP.hero();
+  $('#cg').innerHTML=list.map(s=>`<div class="cs" data-i="${s.i}">
+    <label class="im"><span class="nm">${String(s.i+1).padStart(2,'0')}</span>${s.src?`<img src="${s.src}" alt="">`:'<span class="ph0"><span><b>Выберите фото</b><br>или перетащите сюда</span></span>'}<input type="file" accept="image/*"></label>
+    <div class="bd"><input class="inp" data-f="cap" value="${esc(s.cap)}" maxlength="80" placeholder="Подпись под фото">
+      <div class="bt"><button class="btn out sm" type="button" data-a="pick">${s.src?'Заменить фото':'Загрузить фото'}</button>${s.src?'<button class="btn del sm" type="button" data-a="clr">Убрать фото</button>':''}<span class="saved">Сохранено ✓</span></div></div></div>`).join('');
+}
+async function carSet(card,file){if(!file)return;const s=card.querySelector('.saved');s.textContent='Загружаю…';s.classList.add('on');
+  try{await DP.setHeroImage(+card.dataset.i,file);await renderCar();flash($(`#cg .cs[data-i="${card.dataset.i}"]`))}catch(err){s.textContent='Ошибка: '+err.message}}
+$('#cg').addEventListener('change',e=>{if(e.target.type==='file'){carSet(e.target.closest('.cs'),e.target.files[0])}});
+$('#cg').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.cs');
+  if(b.dataset.a==='pick')c.querySelector('input[type=file]').click();
+  if(b.dataset.a==='clr'&&confirm('Убрать фото из этого слайда?')){await DP.clearHeroImage(+c.dataset.i);await renderCar()}});
+let capT;$('#cg').addEventListener('input',e=>{if(e.target.dataset.f!=='cap')return;const c=e.target.closest('.cs');clearTimeout(capT);capT=setTimeout(()=>{DP.setHeroCap(+c.dataset.i,e.target.value.trim());const s=c.querySelector('.saved');s.textContent='Сохранено ✓';flash(c)},400)});
+['dragenter','dragover'].forEach(t=>$('#cg').addEventListener(t,e=>{const im=e.target.closest('.im');if(im){e.preventDefault();im.classList.add('ov')}}));
+['dragleave','drop'].forEach(t=>$('#cg').addEventListener(t,e=>{const im=e.target.closest('.im');if(im){e.preventDefault();im.classList.remove('ov');if(t==='drop')carSet(im.closest('.cs'),e.dataTransfer.files[0])}}));
+
 const flash=c=>{const s=c.querySelector('.saved');s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1400)};
 $('#pg').addEventListener('change',async e=>{const f=e.target.dataset.f;if(!f)return;const c=e.target.closest('.pc');await DP.updatePhoto(c.dataset.id,{[f]:e.target.value.trim()});flash(c)});
 $('#pg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.f==='cap'){e.preventDefault();e.target.blur()}});

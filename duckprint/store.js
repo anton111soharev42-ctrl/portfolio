@@ -23,10 +23,11 @@ window.DP = (() => {
   let dbp;
   const db = () => dbp || (dbp = new Promise((res, rej) => {
     if (!window.indexedDB) return rej(new Error('IndexedDB недоступен'));
-    const r = indexedDB.open('dakprint', 2);
+    const r = indexedDB.open('dakprint', 3);
     r.onupgradeneeded = () => { const d = r.result;
       if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
-      if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' }) };
+      if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('hero')) d.createObjectStore('hero', { keyPath: 'id' }) };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   }));
   const txs = async (store, mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction(store, mode), s = t.objectStore(store), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error) }) };
@@ -74,6 +75,26 @@ window.DP = (() => {
     LS.set('dp_req', requests().filter(r => r.id !== id))
   }
 
+  /* ---------- карусель на первом экране: 6 слайдов, фото + подпись ---------- */
+  const HERO_N = 6;
+  const HERO_DEF = ['Фамилии и номера на игровую форму', 'Эмблемы клуба — DTF и шевроны', 'Спонсоры на груди и спине', 'Тиражи для целой команды', 'Вышивка и термотрансфер', 'Рюкзаки, сумки и не только'];
+  async function hero() {
+    const caps = LS.get('dp_hero', {});
+    let imgs = [];
+    try { imgs = await txs('hero', 'readonly', s => s.getAll()) || [] } catch (e) { }
+    return Array.from({ length: HERO_N }, (_, i) => {
+      const im = imgs.find(x => x.id === 'h' + i);
+      return { i, cap: caps[i] != null ? caps[i] : HERO_DEF[i], src: im ? blobUrl('h' + i + ':' + im.ts, im.blob) : '' };
+    });
+  }
+  async function setHeroImage(i, file) {
+    if (!/^image\//.test(file.type)) throw new Error('Это не изображение');
+    const blob = await compress(file, 1400);
+    await txs('hero', 'readwrite', s => s.put({ id: 'h' + i, blob, ts: Date.now() }));
+  }
+  async function clearHeroImage(i) { await txs('hero', 'readwrite', s => s.delete('h' + i)) }
+  function setHeroCap(i, cap) { const c = LS.get('dp_hero', {}); c[i] = String(cap).slice(0, 80); LS.set('dp_hero', c) }
+
   /* ---------- файлы клиента к заявке (макеты, логотипы, списки фамилий) ---------- */
   const FILE_MAX = 25 * 1024 * 1024, FILES_MAX = 10;
   async function saveFiles(list) {
@@ -101,5 +122,5 @@ window.DP = (() => {
     set: v => { try { v ? sessionStorage.setItem('dp_auth', '1') : sessionStorage.removeItem('dp_auth') } catch (e) { } }
   };
 
-  return { CATS, photos, addPhoto, updatePhoto, deletePhoto, requests, addRequest, updateRequest, deleteRequest, saveFiles, getFile, FILE_MAX, FILES_MAX, checkPassword, setPassword, session };
+  return { CATS, photos, addPhoto, updatePhoto, deletePhoto, requests, addRequest, updateRequest, deleteRequest, saveFiles, getFile, FILE_MAX, FILES_MAX, hero, setHeroImage, clearHeroImage, setHeroCap, HERO_DEF, checkPassword, setPassword, session };
 })();
