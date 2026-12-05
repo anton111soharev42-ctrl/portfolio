@@ -201,7 +201,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
   </section>
 </div>
 
-<script src="store.js"></script>
+<script src="store.js?v=3"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -276,11 +276,15 @@ async function renderPh(){
 }
 /* ---------- карусель ---------- */
 async function renderCar(){
-  const list=await DP.hero();
+  if(!DP.hero){$('#cg').innerHTML='<div class="empty">Браузер открыл старую версию админки. Обновите страницу: Ctrl+Shift+R (на телефоне — потяните вниз).</div>';return}
+  let list,err='';
+  try{list=await DP.hero()}catch(e){err=e.message}
+  if(!list){list=Array.from({length:6},(_,i)=>({i,cap:(DP.HERO_DEF||[])[i]||'',src:''}))}
   $('#cg').innerHTML=list.map(s=>`<div class="cs" data-i="${s.i}">
     <label class="im"><span class="nm">${String(s.i+1).padStart(2,'0')}</span>${s.src?`<img src="${s.src}" alt="">`:'<span class="ph0"><span><b>Выберите фото</b><br>или перетащите сюда</span></span>'}<input type="file" accept="image/*"></label>
     <div class="bd"><input class="inp" data-f="cap" value="${esc(s.cap)}" maxlength="80" placeholder="Подпись под фото">
       <div class="bt"><button class="btn out sm" type="button" data-a="pick">${s.src?'Заменить фото':'Загрузить фото'}</button>${s.src?'<button class="btn del sm" type="button" data-a="clr">Убрать фото</button>':''}<span class="saved">Сохранено ✓</span></div></div></div>`).join('');
+  if(err)$('#cg').insertAdjacentHTML('afterbegin',`<div class="msg err" style="grid-column:1/-1">${esc(err)}</div>`);
 }
 async function carSet(card,file){if(!file)return;const s=card.querySelector('.saved');s.textContent='Загружаю…';s.classList.add('on');
   try{await DP.setHeroImage(+card.dataset.i,file);await renderCar();flash($(`#cg .cs[data-i="${card.dataset.i}"]`))}catch(err){s.textContent='Ошибка: '+err.message}}

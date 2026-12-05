@@ -28,7 +28,10 @@ window.DP = (() => {
       if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('hero')) d.createObjectStore('hero', { keyPath: 'id' }) };
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); dbp = null }; res(d) };
+    r.onerror = () => { dbp = null; rej(r.error) };
+    /* базу держит открытой другая вкладка со старой версией сайта — не ждём вечно */
+    r.onblocked = () => setTimeout(() => { dbp = null; rej(new Error('База занята другой вкладкой — закройте другие вкладки сайта и обновите страницу')) }, 2500);
   }));
   const txs = async (store, mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction(store, mode), s = t.objectStore(store), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error) }) };
   const tx = (mode, fn) => txs('photos', mode, fn);
