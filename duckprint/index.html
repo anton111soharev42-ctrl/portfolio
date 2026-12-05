@@ -63,7 +63,7 @@ html:not(.js) .pre{display:none}
 .hd .mnav{display:none}
 
 /* info row */
-.info{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:16px 40px 22px;border-bottom:1px solid var(--line)}
+.info{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:16px 40px 22px;border-bottom:1px solid var(--line)}
 .info-l{display:flex;flex-direction:column;gap:14px}
 .info-t{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
 .rate{display:inline-flex;align-items:center;gap:12px;padding:9px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;transition:border-color .3s}
@@ -76,18 +76,12 @@ html:not(.js) .pre{display:none}
 .facts b{color:var(--ink);font-weight:600}
 .facts a b{border-bottom:1px solid var(--line);transition:border-color .3s}
 .facts a:hover b{border-color:var(--ink)}
-.msg{display:flex;gap:10px;flex-wrap:wrap}
+.msg{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .msg a{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:14px;transition:transform .3s,border-color .3s}
 .msg a:hover{transform:translateY(-2px);border-color:var(--ink)}
 .msg a i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .msg a i svg{width:18px;height:18px}
 .msg .wa i{background:#25d366}.msg .tg i{background:#2aabee}.msg .ph i{background:var(--acc)}
-.minimap{position:relative;height:150px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e6e4de;isolation:isolate}
-/* окно карты больше рамки: кнопки и подпись Яндекса уходят за края, метка — по центру */
-.minimap iframe{position:absolute;left:-90px;top:-90px;width:calc(100% + 180px);height:calc(100% + 180px);border:0;display:block;pointer-events:none}
-.minimap a{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:10px}
-.minimap a span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .3s,color .3s}
-.minimap a:hover span{background:var(--ink);color:var(--bg)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:64px 40px 90px;position:relative}
@@ -412,7 +406,6 @@ html:not(.js) .pre{display:none}
   .msg a i svg{width:16px;height:16px}
   .facts{flex-direction:column;gap:8px}
   .facts div{flex-direction:row;flex-wrap:wrap;column-gap:8px}
-  .minimap{height:130px}
   .pre{padding:20px 16px}
   .hero{padding:40px 16px 70px}
   .hero h1{font-size:clamp(34px,10vw,56px)}
@@ -523,15 +516,11 @@ html:not(.js) .pre{display:none}
         <a href="mailto:duckprint.msk@gmail.com"><div><span>Почта</span><b>duckprint.msk@gmail.com</b></div></a>
       </div>
     </div>
-    <div class="msg">
-      <a class="wa" href="https://wa.me/79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i>WhatsApp</a>
-      <a class="tg" href="https://t.me/+79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5c.3-1.3-.5-1.9-1.6-1.4ZM9.5 14l8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.9"/></svg></i>Telegram</a>
-      <a class="ph" href="tel:+79652644599"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></i>Позвонить</a>
-    </div>
   </div>
-  <div class="minimap">
-    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.723241%2C55.798338&amp;z=15&amp;pt=37.723241%2C55.798338%2Cpm2rdl" title="Duck Print на Яндекс Картах" loading="lazy" tabindex="-1"></iframe>
-    <a href="https://yandex.ru/maps/org/108800886412/" target="_blank" rel="noopener" aria-label="Открыть Duck Print на Яндекс Картах"><span>Открыть на Яндекс Картах ↗</span></a>
+  <div class="msg">
+    <a class="wa" href="https://wa.me/79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i>WhatsApp</a>
+    <a class="tg" href="https://t.me/+79652644599" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5c.3-1.3-.5-1.9-1.6-1.4ZM9.5 14l8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.9"/></svg></i>Telegram</a>
+    <a class="ph" href="tel:+79652644599"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></i>Позвонить</a>
   </div>
 </div>
 
