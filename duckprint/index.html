@@ -308,6 +308,7 @@ html:not(.js) .pre{display:none}
 .pl-row:hover::before{width:3px}
 .pl-row b{font:500 19px/1.3 var(--f);letter-spacing:-.01em}
 .pl-row:has(.pl-n) p{padding-left:34px}
+.pl-ind{font:500 16px/1 var(--f);letter-spacing:0;color:var(--mute);white-space:nowrap}
 .pl-n{display:inline-block;min-width:34px;font:500 13px var(--mono);color:var(--acc);vertical-align:2px}
 .pl-row p{color:var(--mute);font-size:14px;margin-top:4px}
 .pl-row .p{font:300 30px/1 var(--f);letter-spacing:-.03em;white-space:nowrap}
@@ -1130,10 +1131,11 @@ const PL=[
   ['Нанесение многоцветного логотипа на груди / спине (DTF)','Размер до 300×300 мм',550]]],
  ['Вышивка',[
   ['Обшитый сублимационный шеврон на вышивальной машине','',300],
-  ['Вышивка номера','',250]]]
+  ['Вышивка номера','',250],
+  ['Вышивка логотипа','Зависит от размера и сложности логотипа','индив.']]]
 ];
 let pn=0;
-$('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b><span class="pl-n">${++pn}</span>${b}</b>${p?`<p>${p}</p>`:''}</div><div class="p"><small>за 1 шт.</small>${rub(c)}</div></div>`).join('')}</div></div>`).join('');
+$('#pl').innerHTML=PL.map(([g,r])=>`<div class="pl-grp rv"><h3>${g}</h3><div>${r.map(([b,p,c])=>`<div class="pl-row"><div><b><span class="pl-n">${++pn}</span>${b}</b>${p?`<p>${p}</p>`:''}</div><div class="p">${typeof c==='number'?`<small>за 1 шт.</small>${rub(c)}`:`<span class="pl-ind">индивидуально</span>`}</div></div>`).join('')}</div></div>`).join('');
 
 /* ---------- прелоадер ---------- */
 const pre=$('#pre');let started=false;
