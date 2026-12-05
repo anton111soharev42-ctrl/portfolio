@@ -6,12 +6,15 @@
 <title>Duck Print — нанесение на спортивную экипировку, Москва</title>
 <meta name="description" content="Duck Print — студия печати на спортивной экипировке: эмблемы, фамилии, спонсоры и номера. DTF-печать, термотрансферная плёнка, вышивка. Онлайн-калькулятор. Москва, м. Преображенская площадь.">
 <link rel="icon" href="img/duck.png">
+<link rel="preload" href="fonts/rpl-kit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)</script>
 <style>
-:root{--bg:#f1f0ec;--paper:#fbfaf7;--ink:#0f0f0f;--mute:#6f6d68;--line:rgba(15,15,15,.12);--acc:#ff3d00;--duck:#ffd21f;--dark:#0f0f0f;--f:'Manrope',system-ui,sans-serif;--c:'Oswald','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+/* шрифт номеров и фамилий — RPL Kit Condensed (файл заказчика; в подмножестве цифры и русские заглавные) */
+@font-face{font-family:'RPL Kit';src:url(fonts/rpl-kit.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--num:'RPL Kit','Oswald',sans-serif;--bg:#f1f0ec;--paper:#fbfaf7;--ink:#0f0f0f;--mute:#6f6d68;--line:rgba(15,15,15,.12);--acc:#ff3d00;--duck:#ffd21f;--dark:#0f0f0f;--f:'Manrope',system-ui,sans-serif;--c:'Oswald','Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -167,7 +170,8 @@ html:not(.js) .pre{display:none}
 .numbox label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}
 .numbox input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .3s;font-weight:600}
 .numbox input:focus{border-color:var(--acc)}
-.numbox input.big{font:600 28px/1 var(--c);text-align:center;padding:8px}
+.numbox input.big{font:400 34px/1 var(--num);text-align:center;padding:6px 8px}
+.numbox input#inName{font:400 18px/1 var(--num);letter-spacing:.03em}
 .pv-bot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 18px 20px}
 .gcol{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .gcol button{width:70px;height:62px;border-radius:12px;border:1.5px solid transparent;background:#f6f5f2;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,transform .3s}
@@ -210,6 +214,7 @@ html:not(.js) .pre{display:none}
 .pi{width:60px;height:40px;border-radius:8px;background:#1b1b1b;color:#fff;display:grid;place-items:center;font:600 13px/1 var(--c);font-style:normal;text-align:center;overflow:hidden}
 .pi-emb s,.pi-chev s{width:30px;height:30px;border-radius:50%;background:#ff6a1f;display:grid;place-items:center;text-decoration:none;font-size:14px;color:#fff}
 .pi-chev s{box-shadow:inset 0 0 0 2px #ff6a1f,inset 0 0 0 3.5px #fff}
+.pi-n6,.pi-n10,.pi-n25,.pi-sur{font-family:var(--num);font-weight:400}
 .pi-n6{font-size:12px}.pi-n10{font-size:20px}.pi-n25{font-size:32px}
 .pi-sur{font-size:11px;letter-spacing:.04em}
 .pi-txt{font-size:10px}
@@ -715,9 +720,8 @@ $$('#mnav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('op
    Размеры на схеме — в миллиметрах, поэтому номера и логотипы
    сохраняют реальные пропорции относительно изделия.
    ================================================================= */
-/* Шрифт номера. Когда заказчик пришлёт свой TTF: положить в fonts/number.ttf,
-   добавить @font-face{font-family:'DuckNum';src:url(fonts/number.ttf)} и заменить 'Oswald' на 'DuckNum'. */
-const NUMF={w:600,f:'Oswald'},LOGOF={w:800,f:'Manrope'};
+/* NUMF — шрифт номеров и фамилий (RPL Kit, латиницу подставит Oswald); WORDF — слово «ЛОГОТИП» */
+const NUMF={w:400,f:"'RPL Kit',Oswald"},WORDF={w:600,f:'Oswald'},LOGOF={w:800,f:'Manrope'};
 
 const OPT={
   sur :{n:'Фамилия',p:200,c:1},
@@ -844,9 +848,9 @@ function mark(z,sel,tb){
     case 'n10':h=ftext(S.num||'24',x,y,130,90,NUMF,`fill="${col}"`);break;
     case 'n25':h=ftext(S.num||'24',x,y,330,230,NUMF,`fill="${col}"`);break;
     case 'sur':h=ftext(S.name||'ФАМИЛИЯ',x,y,300,58,NUMF,`fill="${col}"`);break;
-    case 'txt':h=ftext('ЛОГОТИП',x,y,220,48,NUMF,`fill="${col}"`);break;
-    case 'd25':h=area(250,150)+ftext('ЛОГОТИП',x,y,232,80,NUMF,'fill="url(#mcg)"');break;
-    case 'd30':h=area(300,300)+ftext('ЛОГО',x,y-66,270,112,NUMF,'fill="url(#mcg)"')+ftext('ТИП',x,y+66,270,112,NUMF,'fill="url(#mcg)"');break;
+    case 'txt':h=ftext('ЛОГОТИП',x,y,220,48,WORDF,`fill="${col}"`);break;
+    case 'd25':h=area(250,150)+ftext('ЛОГОТИП',x,y,232,80,WORDF,'fill="url(#mcg)"');break;
+    case 'd30':h=area(300,300)+ftext('ЛОГО',x,y-66,270,112,WORDF,'fill="url(#mcg)"')+ftext('ТИП',x,y+66,270,112,WORDF,'fill="url(#mcg)"');break;
   }
   const [bw,bh]=BOX[o];
   return h+`<rect class="mo" x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="10"/>`;
@@ -998,7 +1002,7 @@ $('#bPrint').onclick=()=>print();
 function renderAll(anim){renderItems();drawColors();drawPV(anim);renderEst()}
 renderAll(false);
 /* перерисовать, когда загрузятся шрифты — для точных размеров цифр */
-if(document.fonts){Promise.all([document.fonts.load('600 100px Oswald'),document.fonts.load('800 100px Manrope')]).then(()=>drawPV(false)).catch(()=>{})}
+if(document.fonts){Promise.all([document.fonts.load("400 100px 'RPL Kit'"),document.fonts.load('600 100px Oswald'),document.fonts.load('800 100px Manrope')]).then(()=>drawPV(false)).catch(()=>{})}
 
 /* плавающий итог на телефоне */
 const vis={calc:false,est:false},mbar=$('#mbar');
