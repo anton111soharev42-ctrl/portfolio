@@ -125,7 +125,7 @@ html:not(.js) .pre{display:none}
 @keyframes bump{40%{color:var(--acc);transform:scale(1.06)}}
 
 /* calculator */
-.calc{padding:130px 40px 120px}
+.calc{padding:130px 40px 120px;background:#fff}
 .cgrid{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
 .cleft{position:sticky;top:104px;display:flex;flex-direction:column;gap:26px}
 .step-h{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -152,16 +152,16 @@ html:not(.js) .pre{display:none}
 
 /* preview window */
 /* окно калькулятора: графит со студийной подсветкой */
-.pv{container-type:inline-size;position:relative;background:radial-gradient(ellipse 60% 55% at 55% 48%,#3a3b41 0%,#232428 55%,#151619 100%);color:#fff;border:0;border-radius:26px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.pv{container-type:inline-size;position:relative;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;box-shadow:0 30px 60px -34px rgba(0,0,0,.28)}
 .pv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 0}
 .pv-top h3{font:600 30px/1 var(--c);letter-spacing:.005em}
 .pv-top h3 em{font-style:normal;color:var(--duck)}
-.pv-top .prel{display:inline-block;margin-top:8px;color:rgba(255,255,255,.6)}
-.pv-bot .mono{color:rgba(255,255,255,.7)}
+.pv-top .prel{display:inline-block;margin-top:8px;color:var(--mute)}
+.pv-bot .mono{color:var(--mute)}
 .tg{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:3px;flex:none}
-.tg button{border:0;background:none;color:#fff;padding:9px 18px;border-radius:99px;font:600 14px var(--f);cursor:pointer;transition:background .3s,color .3s}
+.tg button{border:0;background:none;color:var(--ink);padding:9px 18px;border-radius:99px;font:600 14px var(--f);cursor:pointer;transition:background .3s,color .3s}
 .tg button.on{background:var(--duck);color:var(--ink)}
-.stage{position:relative;height:600px}
+.stage{position:relative;height:600px;background:#e8eaed;border-radius:20px;margin:6px 16px}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .numbox{color:var(--ink);position:absolute;left:20px;bottom:16px;z-index:3;width:180px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
 .numbox .mono{color:var(--ink)}
@@ -172,7 +172,7 @@ html:not(.js) .pre{display:none}
 .numbox input#inName{font:400 18px/1 var(--num);letter-spacing:.03em}
 .pv-bot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 18px 20px}
 .gcol{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.gcol button{width:70px;height:62px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,255,255,.82);cursor:pointer;display:grid;place-items:center;transition:border-color .3s,transform .3s}
+.gcol button{width:70px;height:62px;border-radius:12px;border:1.5px solid var(--line);background:#eef0f2;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,transform .3s}
 .gcol button:hover{transform:translateY(-2px)}
 .gcol button.on{border-color:var(--duck);background:#fff;box-shadow:0 0 0 2px var(--duck)}
 .gcol svg{width:54px;height:48px}
@@ -853,13 +853,13 @@ const I={
   /* остальные вещи — тоже фото; масштаб по типичной длине вещи, координаты в мм */
   jumper:{n:'Джемпер',long:1,cols:['navy','black','red','blue','grey'],ic:'M26 16 L40 10 Q50 16 60 10 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z',geo:s=>topGeo('jumper',s),vb:[-470,-30,940,770],tb:{front:[80,600],back:[60,600]},prel:1,
     photo:{dir:'img/jumper/',front:{x:-400.6,y:-10,w:805.8,h:722.6},back:{x:-431.5,y:-4.6,w:863,h:709.7}},
-    z:[zc('chL','Номер на груди — под логотипом','front',-112,235,22,['n6']),zc('chR','На сердце','front',110,150,40,['emb','chev']),{...zc('slR','Правый рукав','front',-323,575,34,SLV),rot:8},{...zc('slL','Левый рукав','front',325,575,34,SLV),rot:-8},zr('bel','Живот','front',0,265,240,55,LOGO3),
+    z:[zc('chL','Номер на груди — под логотипом','front',-112,235,22,['n6']),zc('chR','На сердце','front',110,150,40,['emb','chev']),{...zc('slR','Правый рукав','front',-323,575,34,SLV),rot:8},{...zc('slL','Левый рукав','front',325,575,34,SLV),rot:-8},zr('bel','Живот','front',0,355,240,55,LOGO3),
        zr('bTop','Спина вверху','back',0,150,247,54,TOP4),zr('bLow','Спина внизу','back',0,560,247,54,LOGO3)]},
   /* ветровка — фото партнёра (JOGEL), 4 цвета; масштаб по ширине корпуса ~47 см; номер 3–6 см — под логотипом */
   wind:{n:'Ветровка',long:1,cols:['blue','black','grey','red','navy'],ic:'M26 16 L40 8 Q50 2 60 8 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 14 V90',geo:s=>topGeo('wind',s),vb:[-450,-30,900,1040],tb:{front:[120,930],back:[100,950]},
     photo:{dir:'img/wind/',front:{x:-409.4,y:-14.1,w:847.7,h:980.1},back:{x:-398.7,y:-7.8,w:797.5,h:1000.7}},
     z:[zc('chL','Под логотипом','front',-133,322,24,['embn']),zc('chR','На сердце','front',121,245,46,['chev']),
-       zr('bTop','Спина вверху','back',0,247,300,60,['embt'])]},
+       zr('bTop','Спина вверху','back',0,440,300,60,['embt'])]},
   shorts:{n:'Шорты',cols:['black','white','red','blue','yellow','green'],noBack:1,ic:'M18 20 H82 L90 80 L56 84 L50 46 L44 84 L10 80 Z',geo:s=>botGeo('shorts',s),vb:[-330,-25,660,560],tb:{front:[60,470],back:[60,470]},prel:1,
     photo:{dir:'img/shorts/',front:{x:-292.9,y:-4,w:612.2,h:513.9}},
     z:[zc('lgE','Штанина — эмблема','front',-150,170,38,['emb','chev']),zc('lgN','Штанина — номер','front',150,330,40,['n10','n6'])]},
@@ -868,8 +868,8 @@ const I={
     z:[zc('pE','Бедро — эмблема','front',-120,170,36,['emb','chev']),zc('pN','Бедро — номер','front',110,290,40,['n10','n6'])]},
   jacket:{n:'Куртка',long:1,cols:['black','navy'],ic:'M26 16 L38 8 H62 L74 16 L88 26 L96 84 L86 86 L74 40 L74 90 L26 90 L26 40 L14 86 L4 84 L12 26 Z M50 10 V90',geo:s=>topGeo('jacket',s),vb:[-440,-30,880,810],tb:{front:[100,720],back:[100,690]},prel:1,
     photo:{dir:'img/jacket/',front:{x:-386.5,y:-3.8,w:793.1,h:770.2},back:{x:-408.3,y:-4.7,w:816.7,h:749.4}},
-    z:[zc('chL','Грудь, правая сторона — номер','front',-120,210,22,['n6']),zc('chR','На сердце','front',120,200,40,['emb','chev']),{...zc('slR','Правый рукав','front',-308,648,34,SLV),rot:6},{...zc('slL','Левый рукав','front',326,648,34,SLV),rot:-6},
-       zr('bTop','Спина вверху','back',0,170,247,52,TOP4),zr('bMid','Спина по центру','back',0,400,247,55,LOGO3)]}
+    z:[zc('chL','Номер на груди — под логотипом','front',-116,320,22,['n6']),zc('chR','На сердце','front',120,200,40,['emb','chev']),{...zc('slR','Правый рукав','front',-308,648,34,SLV),rot:6},{...zc('slL','Левый рукав','front',326,648,34,SLV),rot:-6},
+       zr('bTop','Спина вверху','back',0,255,247,52,TOP4),zr('bMid','Спина по центру','back',0,430,247,55,LOGO3)]}
 };
 const KEYS=['tee','jumper','wind','shorts','pants','jacket'];
 const zoneOf=(k,id)=>I[k].z.find(z=>z.id===id);
