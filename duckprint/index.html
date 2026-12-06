@@ -327,6 +327,14 @@ html:not(.js) .pre{display:none}
 .wk figure::after{content:"↗";position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f0f0f;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.3s}
 .wk figure:hover::after{opacity:1;transform:none}
 .wk-more{display:flex;justify-content:center;margin-top:50px}
+.wcar{width:min(100%,600px,calc(100svh - 150px));margin:0 auto;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.wcar .sl{background:#e4e2dc}
+.wcar .cnt{font:500 13px var(--mono);color:var(--mute);min-width:64px;text-align:center}
+@media (max-width:760px){.wcar [data-a=pause]{display:none}.wcar .dots{padding:0 2px}.wcar .dots button{width:16px}}
+.wcar .sl img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wcar .sl:hover img{transform:scale(1.04)}
+.wcar .sl::before{content:"↗";position:absolute;z-index:1;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f0f0f;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.3s}
+.wcar .sl:hover::before{opacity:1;transform:none}
 .w1{grid-column:span 5;aspect-ratio:4/5}.w2{grid-column:span 4;aspect-ratio:3/4}.w3{grid-column:span 3;aspect-ratio:3/4}
 .w4{grid-column:span 3;aspect-ratio:3/4}.w5{grid-column:span 5;aspect-ratio:4/3}.w6{grid-column:span 4;aspect-ratio:3/4}
 .w7{grid-column:span 4;aspect-ratio:3/4}.w8{grid-column:span 4;aspect-ratio:3/4}.w9{grid-column:span 4;aspect-ratio:3/4}
@@ -657,16 +665,27 @@ html:not(.js) .pre{display:none}
 <section class="works" id="works">
   <div class="wrap">
     <div class="sec-h"><div class="mono rv">[03] — Работы</div><h2 class="rv">Из нашей <b>мастерской</b></h2></div>
-    <div class="wk">
-      <figure class="w1"><img src="img/p08.jpg" alt="Фамилия и номер на игровой футболке" loading="lazy"><figcaption>Фамилия + номер</figcaption></figure>
-      <figure class="w2"><img src="img/p04.jpg" alt="Игровой номер крупным планом" loading="lazy"><figcaption>Игровой номер</figcaption></figure>
-      <figure class="w3"><img src="img/p05.jpg" alt="Круглый шеврон" loading="lazy"><figcaption>Шеврон</figcaption></figure>
-      <figure class="w4"><img src="img/p09.jpg" alt="Комплект формы с номером" loading="lazy"><figcaption>Комплект формы</figcaption></figure>
-      <figure class="w5"><img src="img/p06.jpg" alt="DTF-печать на плёнке" loading="lazy"><figcaption>DTF-печать</figcaption></figure>
-      <figure class="w6"><img src="img/p07.jpg" alt="Партия шевронов" loading="lazy"><figcaption>Тираж шевронов</figcaption></figure>
-      <figure class="w7"><img src="img/p01.jpg" alt="Принт на футболке" loading="lazy"><figcaption>Принт на футболке</figcaption></figure>
-      <figure class="w8"><img src="img/p10.jpg" alt="Тираж футболок" loading="lazy"><figcaption>Тираж для команды</figcaption></figure>
-      <figure class="w9"><img src="img/p02.jpg" alt="Материалы для печати" loading="lazy"><figcaption>Материалы</figcaption></figure>
+    <div class="car wcar rv" id="wcar" aria-roledescription="карусель" aria-label="Фото из мастерской">
+      <div class="car-vp">
+      <div class="car-tr">
+        <a class="sl" href="works.html#p08" data-cap="Фамилия + номер"><img src="img/p08.jpg" alt="Фамилия и номер на игровой футболке" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p04" data-cap="Игровой номер"><img src="img/p04.jpg" alt="Игровой номер крупным планом" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p05" data-cap="Шеврон"><img src="img/p05.jpg" alt="Круглый шеврон" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p09" data-cap="Комплект формы"><img src="img/p09.jpg" alt="Комплект формы с номером" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p06" data-cap="DTF-печать"><img src="img/p06.jpg" alt="DTF-печать на плёнке" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p07" data-cap="Тираж шевронов"><img src="img/p07.jpg" alt="Партия шевронов" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p01" data-cap="Принт на футболке"><img src="img/p01.jpg" alt="Принт на футболке" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p10" data-cap="Тираж для команды"><img src="img/p10.jpg" alt="Тираж футболок" loading="lazy" draggable="false"></a>
+        <a class="sl" href="works.html#p02" data-cap="Материалы"><img src="img/p02.jpg" alt="Материалы для печати" loading="lazy" draggable="false"></a>
+      </div>
+      </div>
+      <div class="car-ctl">
+        <button class="cb" type="button" data-a="prev" aria-label="Предыдущее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="dots"></div>
+        <button class="cb" type="button" data-a="next" aria-label="Следующее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="cb" type="button" data-a="pause" aria-label="Пауза"></button>
+      </div>
+      <div class="car-cap" aria-live="polite"></div>
     </div>
     <div class="wk-more rv"><a class="btn acc-b" href="works.html">Все фото работ <span class="ar">→</span></a></div>
   </div>
@@ -763,6 +782,30 @@ $$('#mnav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('op
   if(window.DP&&DP.hero)DP.hero().then(list=>list.forEach(h=>{const el=sl[h.i];if(!el)return;el.dataset.cap=h.cap;
     if(h.src){el.querySelector('.ph')?.remove();let im=el.querySelector('img');if(!im){im=document.createElement('img');el.appendChild(im)}im.src=h.src;im.alt=h.cap}
     if(h.i===i)cap.textContent=h.cap})).catch(()=>{});
+})();
+
+/* ---------- карусель «Из нашей мастерской» ---------- */
+(()=>{const car=$('#wcar');if(!car)return;
+  const tr=car.querySelector('.car-tr'),dots=car.querySelector('.dots'),cap=car.querySelector('.car-cap'),pb=car.querySelector('[data-a=pause]'),vp=car.querySelector('.car-vp');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let many=false,sl=[],n=0,i=0,play=!RM,hover=false,seen=false,t,x0=null,swiped=false;
+  function build(){sl=[...tr.children];n=sl.length;dots.innerHTML='';many=n>10;if(many){dots.innerHTML='<span class="cnt"></span>'}else 
+    sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(k+1));b.onclick=()=>{go(k);restart()};dots.appendChild(b)});go(0)}
+  function go(k){if(!n)return;i=(k+n)%n;if(many)dots.firstChild.textContent=(i+1)+" / "+n;tr.style.transform=`translateX(${-i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));cap.textContent=sl[i].dataset.cap||''}
+  function restart(){clearInterval(t);if(play)t=setInterval(()=>{if(seen&&!hover&&!document.hidden)go(i+1)},4500)}
+  const icon=()=>{pb.innerHTML=play?'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';pb.setAttribute('aria-label',play?'Пауза':'Запустить')};
+  pb.onclick=()=>{play=!play;icon();restart()};
+  car.querySelector('[data-a=prev]').onclick=()=>{go(i-1);restart()};car.querySelector('[data-a=next]').onclick=()=>{go(i+1);restart()};
+  car.addEventListener('mouseenter',()=>hover=true);car.addEventListener('mouseleave',()=>hover=false);
+  vp.addEventListener('pointerdown',e=>{x0=e.clientX;swiped=false});
+  vp.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){swiped=true;go(i+(d<0?1:-1));restart()}});
+  vp.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}},true);
+  /* автопрокрутка — только когда блок на экране */
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.4}).observe(car);
+  build();icon();restart();
+  /* фото и подписи из админки (раздел «Работы») */
+  if(window.DP&&DP.photos)DP.photos().then(list=>{const w=list.filter(p=>p.cat==='works');if(!w.length)return;
+    tr.innerHTML=w.map(p=>`<a class="sl" href="works.html#${esc(p.id)}" data-cap="${esc(p.cap)}"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy" draggable="false"></a>`).join('');build()}).catch(()=>{});
 })();
 
 /* =================================================================
