@@ -948,7 +948,7 @@ function garment(it,side,G){
   if(it.photo){const P=it.photo[side],im=c=>`href="${it.photo.dir}${side}-${c}.webp" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" preserveAspectRatio="none"`;
     /* надпись «Brand» — логотип производителя футболки: номер 3–6 см ставится под ним */
     const br=it.brand&&side==='front'?ftext('Brand',it.brand.x,it.brand.y,90,26,{w:700,f:'Manrope'},`fill="${dk?'rgba(255,255,255,.92)':'rgba(20,20,20,.85)'}" pointer-events="none"`):'';
-    return h+`<defs><mask id="gm" ${MU}><image ${im(G[0])}/></mask></defs><image ${im(G[0])} filter="url(#ds)"/>${br}`}
+    return h+`<defs><mask id="gm" ${MU}><image ${im(G[0])}/></mask></defs><image ${im(G[0])}/>${br}`}
   h+=`<defs><mask id="gm" ${MU}><path d="${g.body}" fill="#fff"/></mask></defs>`;
   h+=g.under;
   h+=`<path class="gb" d="${g.body}" filter="url(#ds)"/><path d="${g.body}" fill="none" stroke="rgba(0,0,0,${dk?.35:.16})" stroke-width="2"/>`;
