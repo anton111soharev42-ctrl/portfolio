@@ -4,64 +4,467 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Портфолио — сайты и приложения</title>
+<meta name="description" content="Живые проекты, моушен-сайты, мобильные приложения и лендинги.">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#0e0e10;--ink:#f2efe8;--muted:#8e8e93;--gold:#c8a97e;--line:#26262a}
+:root{--bg:#0b0b0c;--bg2:#131315;--ink:#f1eee8;--muted:#8b8a90;--line:#242428;--acc:#ff5a1f;--pad:clamp(18px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-header{padding:90px 0 60px}
-.k{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
-.k:before{content:"";width:48px;height:2px;background:var(--gold)}
-h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:76px;line-height:1.02;margin:22px 0 18px}
-h1 em{color:var(--gold)}
-p.l{color:var(--muted);font-size:18px;max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding-bottom:100px}
-a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,transform .2s}
-a.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
-.card div{padding:22px 24px}
-.card small{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-.card h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;margin:4px 0}
-.card p{color:var(--muted);font-size:15px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
-@media (max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:48px}.wrap{padding:0 18px}header{padding:56px 0 36px}}
+html{overflow-x:clip;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--acc);color:#000}
+.d{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.03em}
+.lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.acc{color:var(--acc)}
+
+/* grain */
+body:after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* preloader */
+.pre{display:none}
+.js .pre{display:flex;position:fixed;inset:0;z-index:100;background:var(--bg);flex-direction:column;justify-content:space-between;padding:var(--pad)}
+.pre-n{font-family:Unbounded;font-weight:800;font-size:clamp(90px,22vw,320px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink);align-self:flex-end}
+.pre-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+/* header */
+.hd{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(11,11,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100% - 24px)}
+.hd a{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);transition:color .25s,background .25s;white-space:nowrap}
+.hd a:hover{color:var(--ink)}
+.hd a.on{background:var(--ink);color:#000}
+.hd a i{font-style:normal;font-size:10px;opacity:.55;margin-right:6px}
+.hd .logo{color:var(--ink);font-family:Unbounded;font-weight:600;font-size:13px}
+.prog{position:fixed;right:0;top:0;width:3px;height:100vh;z-index:60;background:var(--acc);transform-origin:top;transform:scaleY(0)}
+
+/* hero */
+.hero{min-height:100svh;padding:calc(110px + 4vh) var(--pad) 0;display:flex;flex-direction:column;position:relative}
+.hero-top{display:flex;justify-content:space-between;gap:20px}
+.hero h1{font-family:Unbounded;font-weight:800;font-size:clamp(44px,10.4vw,190px);line-height:.92;letter-spacing:-.055em;margin-top:auto;padding-top:6vh}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero-bot{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;align-items:end;padding:5vh 0 4vh;border-bottom:1px solid var(--line)}
+.hero-bot p{color:var(--muted);font-size:clamp(15px,1.25vw,18px);max-width:440px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats a{border-left:1px solid var(--line);padding:6px 0 4px 20px;display:block;transition:color .3s}
+.stats b{display:block;font-family:Unbounded;font-weight:600;font-size:clamp(30px,3.6vw,58px);line-height:1;letter-spacing:-.04em}
+.stats span{font-size:12px;color:var(--muted)}
+.stats a:hover b{color:var(--acc)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:8px;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 1.8s infinite;vertical-align:1px}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+/* marquee */
+.mq{overflow:hidden;border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.mq-t{display:inline-flex;animation:mq 38s linear infinite}
+.mq-t span{font-family:Unbounded;font-size:clamp(20px,2.6vw,38px);font-weight:400;letter-spacing:-.02em;padding-right:.9em}
+.mq-t span:nth-child(even){color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:clamp(80px,12vw,170px) var(--pad) 0}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:end;margin-bottom:clamp(36px,5vw,70px)}
+.sh .no{font-family:Unbounded;font-size:13px;color:var(--acc);padding-bottom:1.2em}
+.sh h2{font-family:Unbounded;font-weight:800;font-size:clamp(34px,7.4vw,136px);line-height:.88;letter-spacing:-.055em}
+.sh h2 .ch{display:inline-block;will-change:transform}
+.sh .cnt{grid-column:2;color:var(--muted);font-size:14px;max-width:360px;display:flex;gap:16px;align-items:end}
+.sh .cnt b{flex:none}
+.sh .cnt b{color:var(--ink);font-family:Unbounded;font-size:clamp(26px,3vw,44px);font-weight:400;letter-spacing:-.04em;line-height:1}
+
+/* media reveal */
+.media{position:relative;overflow:hidden;background:var(--bg2)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .rv{clip-path:inset(100% 0 0 0)}
+
+/* live */
+.live{display:grid;gap:clamp(22px,3vw,40px)}
+.lc{display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2);transition:border-color .4s}
+.lc:hover{border-color:var(--acc)}
+.lc .media{aspect-ratio:16/10}
+.lc .media img{height:116%;will-change:transform}
+.lc:hover .media img{transform:scale(1.04)}
+.lc-b{padding:clamp(24px,3vw,46px);display:flex;flex-direction:column;gap:18px}
+.lc-b h3{font-family:Unbounded;font-weight:600;font-size:clamp(26px,2.8vw,46px);line-height:1;letter-spacing:-.04em}
+.lc-b p{color:var(--muted);font-size:16px}
+.lc-b ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.lc-b li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.url{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-family:Unbounded;font-size:clamp(15px,1.3vw,19px)}
+.url .ar{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-size:20px;transition:transform .5s cubic-bezier(.16,1,.3,1);flex:none}
+.lc:hover .url .ar{transform:rotate(-45deg)}
+
+/* motion grid */
+.mg{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,44px);row-gap:clamp(50px,6vw,90px)}
+.mg .card:nth-child(even){margin-top:clamp(0px,9vw,140px)}
+.card{display:block;min-width:0}
+.card-b h3{overflow-wrap:anywhere}
+.card .media{aspect-ratio:4/3;border-radius:18px}
+.card .media img{height:112%}
+.card:hover .media img{transform:scale(1.06)}
+.card .tg{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.card .tg span{font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(11,11,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:5px 11px}
+.card-b{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding-top:20px}
+.card-b .n{font-family:Unbounded;font-size:12px;color:var(--acc);padding-top:.7em}
+.card-b h3{font-family:Unbounded;font-weight:600;font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;line-height:1.1}
+.card-b p{grid-column:2;color:var(--muted);font-size:15px;max-width:520px}
+
+/* apps */
+.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+.app{border:1px solid var(--line);border-radius:22px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.app:hover{border-color:var(--acc);transform:translateY(-6px)}
+.app .scr{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#1d1d21,#111113)}
+.phone{width:34%;aspect-ratio:9/19;border-radius:26px;border:6px solid #2a2a2f;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px #000;transform:translateY(14%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.app:hover .phone{transform:translateY(6%)}
+.scr>img.full{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.app:hover .scr>img.full{transform:scale(1.06)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.icon{width:38%;border-radius:24%;box-shadow:0 30px 60px -20px #000;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.app:hover .icon{transform:scale(1.07) rotate(-4deg)}
+.app-b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.app-b .lbl{color:var(--acc)}
+.app-b h3{font-family:Unbounded;font-weight:600;font-size:22px;letter-spacing:-.04em}
+.app-b p{color:var(--muted);font-size:14px}
+
+/* basic list */
+.bl{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1.3fr 1.6fr 40px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative}
+.row:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:-1}
+.row{z-index:0}
+.row .n{font-family:Unbounded;font-size:12px;color:var(--muted)}
+.row h3{font-family:Unbounded;font-weight:600;font-size:clamp(20px,2.4vw,36px);letter-spacing:-.04em;line-height:1.1;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.row p{color:var(--muted);font-size:14px}
+.row p small{display:block;color:var(--acc);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+.row .ar{font-size:22px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.row .th{display:none}
+@media (hover:hover){
+ .row:hover:before{transform:scaleY(1)}
+ .row:hover,.row:hover p,.row:hover .n{color:#000}
+ .row:hover h3{transform:translateX(14px)}
+ .row:hover .ar{transform:rotate(-45deg)}
+}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:3/2;border-radius:14px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 60px -10px rgba(0,0,0,.6)}
+.peek.on{opacity:1;transform:scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;z-index:45;transform:scale(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cur.on{transform:scale(1)}
+
+/* footer */
+footer{padding:clamp(100px,14vw,200px) var(--pad) 26px;overflow:hidden}
+.ft-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:5vw}
+.ft-top p{color:var(--muted);max-width:430px;font-size:15px}
+.up{font-family:Unbounded;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:14px 22px;transition:background .3s,color .3s}
+.up:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.wm{font-family:Unbounded;font-weight:800;font-size:10.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;margin-left:-.05em}
+.wm span{display:inline-block}
+.ft-b{display:flex;justify-content:space-between;gap:20px;margin-top:28px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+ .mq-t,body:after,.dot{animation:none}
+ .js .rv{clip-path:none}
+}
+@media (max-width:1100px){.ag{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+ .hd .nav-t{display:none}
+ .hd a{padding:9px 12px}
+ .hero-bot{grid-template-columns:1fr;gap:28px}
+ .lc{grid-template-columns:1fr}
+ .sh{grid-template-columns:1fr;gap:10px}
+ .sh .no{padding:0}
+ .sh .cnt{grid-column:1}
+ .row{grid-template-columns:96px 1fr 30px;gap:14px;padding:18px 0}
+ .row .n{display:none}
+ .row .th{display:block;width:96px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--bg2)}
+ .row .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+ .row>*{min-width:0}
+ .row h3{font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}
+ .row p{grid-column:2}
+ .row .ar{grid-row:1;grid-column:3}
+ .peek,.cur{display:none}
+}
+@media (max-width:640px){
+ .stats{grid-template-columns:repeat(2,1fr);row-gap:18px}
+ .mg{grid-template-columns:1fr}
+ .mg .card:nth-child(even){margin-top:0}
+ .ag{grid-template-columns:1fr 1fr;gap:12px}
+ .app-b{padding:14px}
+ .app-b h3{font-size:17px}
+ .app-b p{font-size:13px}
+ .hd .logo{display:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
- <header>
-  <div class="k">Web &amp; Mobile Development</div>
-  <h1>Сайты и приложения <em>для вашего бизнеса</em></h1>
-  <p class="l">Подборка работ: реальные проекты и демо-лендинги. Все сайты адаптивные — откройте их с телефона.</p>
- </header>
- <div class="grid">
-  <a class="card" href="https://sibneftetrans.ru/"><img src="shots/sib.jpg" alt=""><div><small>Реальный проект</small><h2>Сеть АЗС «Сибнефтетранс»</h2><p>Сайт сети АЗС: цены на топливо, карта заправок, онлайн-запись на СТО, админ-панель.</p></div></a>
-  <a class="card" href="kuzbass/"><img src="shots/kuzbass.jpg" alt=""><div><small>Корпоративный сайт · RU / EN</small><h2>«КузбассСтройМонтаж»</h2><p>Сайт строительно-монтажной компании: объекты с фотогалереями, перечень работ, оборудование, две языковые версии.</p></div></a>
-  <a class="card" href="ksm-premium/"><img src="shots/ksm-premium.jpg" alt=""><div><small>Концепт · Моушен-дизайн</small><h2>«КузбассСтройМонтаж» — спуск в шахту</h2><p>Премиальный сайт с нуля: глубиномер при скролле, растровые фото, объекты по горизонтам, анимированная типографика.</p></div></a>
-  <a class="card" href="sib-motion/"><img src="shots/sib-motion.jpg" alt=""><div><small>Концепт редизайна · Моушен</small><h2>«Сибнефтетранс» — Ночная трасса</h2><p>Редизайн сети АЗС: ночная эстетика, цены топлива, калькулятор и онлайн-запись на СТО в новой подаче.</p></div></a>
-  <a class="card" href="sib-premium/"><img src="shots/sib-premium.jpg" alt=""><div><small>Концепт редизайна · Premium</small><h2>«Сибнефтетранс» Premium</h2><p>Альтернативная премиальная версия: крупные фото станций, тёмная палитра, запись на СТО и шиномонтаж.</p></div></a>
-  <a class="card" href="torq/"><img src="shots/torq.jpg" alt=""><div><small>Демо · WebGL + GSAP</small><h2>TORQ — индустриальные масла</h2><p>Моушен-лендинг: глянцевое масло на WebGL, канистра с «рентгеном», счётчики, барабан отраслей, стопка карточек.</p></div></a>
-  <a class="card" href="shapka/"><img src="shots/shapka.jpg" alt=""><div><small>Концепт · Моушен-дизайн</small><h2>«Шапка» — домики в Шерегеше</h2><p>Сайт для гостиницы из домиков в лесу: падающий снег, гирлянда, лоадер-шапка, горизонтальный скролл домиков, параллакс-галерея и форма брони с расчётом стоимости.</p></div></a>
-  <a class="card" href="manya-bar/"><img src="shots/manya-bar.jpg" alt=""><div><small>Концепт · Моушен-дизайн</small><h2>Manya Bar — три зала</h2><p>Неоновый сайт бара-клуба: побуквенная анимация, горизонтальная галерея при скролле, афиша с превью за курсором, барная карта и живой статус «открыто».</p></div></a>
-  <a class="card" href="bez-kupyur/"><img src="shots/bez-kupyur.jpg" alt=""><div><small>Демо · Моушен-дизайн</small><h2>«Без купюр» — кальян-бар</h2><p>Премиальный сайт кальян-бара в Новокузнецке: живой дым на canvas, побуквенный прелоадер, горизонтальная галерея при скролле, манифест по словам и барная карта с реальными ценами.</p></div></a>
-  <a class="card" href="duckprint/"><img src="shots/duckprint.jpg" alt=""><div><small>Демо · Калькулятор + моушен</small><h2>Duck Print — печать на форме</h2><p>Сайт студии печати на спортивной экипировке: калькулятор с реалистичной футболкой, местами нанесения в реальных пропорциях, выбором цвета изделия и нанесения, своим номером и фамилией и сметой-таблицей.</p></div></a>
-  <a class="card" href="kakadu/"><img src="shots/kakadu.jpg" alt=""><div><small>Демо · WebGL + GSAP</small><h2>Лаунж-бар «Какаду»</h2><p>Моушен-сайт кальян-бара в Новокузнецке: живой WebGL-дым за курсором, кальян, который «раскуривается» по скроллу, барабан меню с реальными ценами, счётчики рейтинга и горизонтальная галерея.</p></div></a>
-  <a class="card" href="kuznya/"><img src="shots/kuznya.jpg" alt=""><div><small>Демо · Моушен-дизайн</small><h2>«Кузня» — караоке и боулинг</h2><p>Сайт караоке-клуба в Новокузнецке: искры кузницы на первом экране, побуквенный заголовок, карточки залов стопкой при скролле, галерея и анимированные отзывы.</p></div></a>
-  <a class="card" href="kosmos/"><img src="shots/kosmos.jpg" alt=""><div><small>Концепт редизайна · Моушен</small><h2>Лазертаг клуб «Космос»</h2><p>Лёгкий космический лендинг без фреймворков: планета с лазерными выстрелами, звёздное небо на canvas, счётчики, появление блоков при скролле и подсветка карточек за курсором.</p></div></a>
-  <a class="card" href="manya-bar-mono/"><img src="shots/manya-bar-mono.jpg" alt=""><div><small>Концепт · Типографический брутализм</small><h2>Manya Bar — Mono</h2><p>Альтернативная версия: чёрный холст, гигантская типографика во всю ширину и один розовый акцент. Шторки, дрейф строк при скролле, ч/б фото с цветом при наведении.</p></div></a>
-  <a class="card" href="erika-style/"><img src="shots/erika-style.jpg" alt=""><div><small>Демо · Интернет-магазин + моушен</small><h2>Erika Style — женская одежда</h2><p>Магазин по профилю в Threads: 30 товаров, каталог с фильтрами по категориям, карточка с галереей, выбором цвета и размера, корзина с бесплатной доставкой от двух вещей. Интро-шторки, слайдер с наездом камеры, параллакс и полёт товара в корзину.</p></div></a>
-  <a class="card" href="iskra/"><img src="shots/iskra.jpg" alt=""><div><small>В разработке · Android + iOS</small><h2>«Искра» — знакомства</h2><p>Мобильное приложение: лента по совместимости, чат с голосовыми, верификация по селфи, админка с онлайном. React Native + свой сервер.</p></div></a>
-  <a class="card" href="https://anton111soharev42-ctrl.github.io/odds-lab/"><img src="shots/oddslab.jpg" alt=""><div><small>Приложение · Android + iPhone</small><h2>OddsLab</h2><p>Калькулятор вероятностей для покера и блэкджека: точный перебор, Монте-Карло, счёт карт.</p></div></a>
-  <a class="card" href="autoservice/"><img src="shots/autoservice.jpg" alt=""><div><small>Демо · Лендинг + калькулятор</small><h2>Автосервис «Гараж 42»</h2><p>Онлайн-калькулятор стоимости ТО и запись с фиксированной ценой.</p></div></a>
-  <a class="card" href="renovation/"><img src="shots/renovation.jpg" alt=""><div><small>Демо · Лендинг + калькулятор</small><h2>Ремонт квартир «Квадрат»</h2><p>Расчёт стоимости ремонта по площади и типу работ.</p></div></a>
-  <a class="card" href="dental/"><img src="shots/dental.jpg" alt=""><div><small>Демо · Лендинг</small><h2>Стоматология «Белая линия»</h2><p>Услуги, честный прайс и запись на приём за минуту.</p></div></a>
-  <a class="card" href="coffee/"><img src="shots/coffee.jpg" alt=""><div><small>Демо · Лендинг</small><h2>Кофейня «Зерно»</h2><p>Меню с ценами, часы работы и бронирование стола.</p></div></a>
-  <a class="card" href="email/showcase.html"><img src="shots/email.jpg" alt=""><div><small>Email-рассылки</small><h2>HTML-письма</h2><p>Пять адаптивных писем: приветственное, распродажа, подтверждение записи, напоминание о ТО, промо. Табличная вёрстка, адаптив под телефон.</p></div></a>
-  <a class="card" href="schema/showcase.html"><img src="shots/schema.jpg" alt=""><div><small>SEO · Schema.org</small><h2>Микроразметка</h2><p>JSON-LD для организации, услуг, товаров и FAQ: звёзды рейтинга, цены и вопросы прямо в поисковой выдаче.</p></div></a>
- </div>
+
+<div class="pre" aria-hidden="true">
+ <div class="lbl">Портфолио · сайты и приложения</div>
+ <div class="pre-n"><span id="pn">0</span></div>
+ <div class="pre-bar"></div>
 </div>
-<footer><div class="wrap">Демо-проекты сделаны для портфолио, компании в них вымышленные.</div></footer>
+
+<nav class="hd" aria-label="Разделы">
+ <a class="logo" href="#top">Портфолио</a>
+ <a href="#live"><i>01</i><span class="nav-t">Живые</span></a>
+ <a href="#motion"><i>02</i><span class="nav-t">Моушен</span></a>
+ <a href="#apps"><i>03</i><span class="nav-t">Приложения</span></a>
+ <a href="#sites"><i>04</i><span class="nav-t">Сайты</span></a>
+</nav>
+<div class="prog"></div>
+<div class="cur">Открыть</div>
+<div class="peek"><img alt=""></div>
+
+<header class="hero" id="top">
+ <div class="hero-top">
+  <div class="lbl">Web · Motion · Mobile</div>
+  <div class="lbl"><span class="dot"></span>Принимаю заказы · <span id="clock">—</span></div>
+ </div>
+ <h1>
+  <span class="ln"><span>Сайты,</span></span>
+  <span class="ln"><span>которые</span></span>
+  <span class="ln"><span><em>двигаются</em></span></span>
+ </h1>
+ <div class="hero-bot">
+  <p>Реальные проекты, моушен-сайты на WebGL и GSAP, мобильные приложения и лендинги с калькуляторами. Всё адаптивно: откройте с телефона.</p>
+  <div class="stats">
+   <a href="#live"><b data-n="2">2</b><span>живых проекта</span></a>
+   <a href="#motion"><b data-n="12">12</b><span>моушен-сайтов</span></a>
+   <a href="#apps"><b data-n="4">4</b><span>приложения</span></a>
+   <a href="#sites"><b data-n="7">7</b><span>сайтов и сервисов</span></a>
+  </div>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-t">
+ <span>WebGL</span><span>×</span><span>GSAP</span><span>×</span><span>Scroll-анимации</span><span>×</span><span>Калькуляторы</span><span>×</span><span>Админ-панели</span><span>×</span><span>Android + iOS</span><span>×</span>
+ <span>WebGL</span><span>×</span><span>GSAP</span><span>×</span><span>Scroll-анимации</span><span>×</span><span>Калькуляторы</span><span>×</span><span>Админ-панели</span><span>×</span><span>Android + iOS</span><span>×</span>
+</div></div>
+
+<!-- 01 LIVE -->
+<section class="s" id="live">
+ <div class="sh">
+  <div class="no">[01]</div>
+  <h2 class="split">Живые проекты</h2>
+  <div class="cnt"><b>02</b>Работают на своих доменах, ими пользуются клиенты</div>
+ </div>
+ <div class="live">
+  <a class="lc" href="https://sibneftetrans.ru/" target="_blank" rel="noopener">
+   <div class="media rv"><img src="shots/sib.jpg" alt="Сайт сети АЗС «Сибнефтетранс»" loading="lazy"></div>
+   <div class="lc-b">
+    <div class="lbl"><span class="dot"></span>Онлайн · реальный клиент</div>
+    <h3>Сеть АЗС «Сибнефтетранс»</h3>
+    <p>Сайт сети АЗС: актуальные цены на топливо, карта заправок, онлайн-запись на СТО и админ-панель для сотрудников.</p>
+    <ul><li>Цены топлива</li><li>Карта АЗС</li><li>Запись на СТО</li><li>Админка</li></ul>
+    <div class="url"><span>sibneftetrans.ru</span><span class="ar">→</span></div>
+   </div>
+  </a>
+  <a class="lc" href="https://duckprint.ru/" target="_blank" rel="noopener">
+   <div class="media rv"><img src="shots/duckprint.jpg" alt="Сайт студии печати Duck Print" loading="lazy"></div>
+   <div class="lc-b">
+    <div class="lbl"><span class="dot"></span>Онлайн · реальный клиент</div>
+    <h3>Duck Print — печать на форме</h3>
+    <p>Сайт студии печати на спортивной экипировке: калькулятор с реалистичными изделиями, места нанесения в реальных пропорциях, свой номер и фамилия, смета-таблица и админка с ценами.</p>
+    <ul><li>Калькулятор</li><li>Смета</li><li>Админка цен</li><li>SSL + домен</li></ul>
+    <div class="url"><span>duckprint.ru</span><span class="ar">→</span></div>
+   </div>
+  </a>
+ </div>
+</section>
+
+<!-- 02 MOTION -->
+<section class="s" id="motion">
+ <div class="sh">
+  <div class="no">[02]</div>
+  <h2 class="split">Моушен-дизайн</h2>
+  <div class="cnt"><b>12</b>Демо и концепты: WebGL, скролл-сцены, кинетическая типографика</div>
+ </div>
+ <div class="mg">
+  <a class="card" href="torq/"><div class="media rv"><div class="tg"><span>WebGL</span><span>GSAP</span></div><img src="shots/torq.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">01</span><h3>TORQ — индустриальные масла</h3><p>Глянцевое масло на WebGL, канистра с «рентгеном», счётчики, барабан отраслей и стопка карточек.</p></div></a>
+  <a class="card" href="bez-kupyur/"><div class="media rv"><div class="tg"><span>Canvas</span><span>Скролл</span></div><img src="shots/bez-kupyur.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">02</span><h3>«Без купюр» — кальян-бар</h3><p>Живой дым на canvas, побуквенный прелоадер, горизонтальная галерея при скролле и манифест по словам.</p></div></a>
+  <a class="card" href="kakadu/"><div class="media rv"><div class="tg"><span>WebGL</span><span>GSAP</span></div><img src="shots/kakadu.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">03</span><h3>Лаунж-бар «Какаду»</h3><p>WebGL-дым за курсором, кальян «раскуривается» по скроллу, барабан меню и счётчики рейтинга.</p></div></a>
+  <a class="card" href="shapka/"><div class="media rv"><div class="tg"><span>Параллакс</span><span>Бронь</span></div><img src="shots/shapka.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">04</span><h3>«Шапка» — домики в Шерегеше</h3><p>Падающий снег, гирлянда, горизонтальный скролл домиков и форма брони с расчётом стоимости.</p></div></a>
+  <a class="card" href="ksm-premium/"><div class="media rv"><div class="tg"><span>Скролл-сцена</span></div><img src="shots/ksm-premium.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">05</span><h3>«КузбассСтройМонтаж» — спуск в шахту</h3><p>Глубиномер при скролле, растровые фото, объекты по горизонтам и анимированная типографика.</p></div></a>
+  <a class="card" href="sib-motion/"><div class="media rv"><div class="tg"><span>Редизайн</span></div><img src="shots/sib-motion.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">06</span><h3>«Сибнефтетранс» — Ночная трасса</h3><p>Ночная эстетика, цены топлива, калькулятор и онлайн-запись на СТО в новой подаче.</p></div></a>
+  <a class="card" href="manya-bar/"><div class="media rv"><div class="tg"><span>Неон</span><span>Hover-превью</span></div><img src="shots/manya-bar.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">07</span><h3>Manya Bar — три зала</h3><p>Побуквенная анимация, горизонтальная галерея, афиша с превью за курсором и живой статус «открыто».</p></div></a>
+  <a class="card" href="kuznya/"><div class="media rv"><div class="tg"><span>Частицы</span><span>Стопка</span></div><img src="shots/kuznya.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">08</span><h3>«Кузня» — караоке и боулинг</h3><p>Искры кузницы на первом экране, карточки залов стопкой при скролле и анимированные отзывы.</p></div></a>
+  <a class="card" href="erika-style/"><div class="media rv"><div class="tg"><span>Магазин</span><span>Корзина</span></div><img src="shots/erika-style.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">09</span><h3>Erika Style — женская одежда</h3><p>Магазин на 30 товаров: фильтры, карточка с галереей, корзина, интро-шторки и полёт товара в корзину.</p></div></a>
+  <a class="card" href="kosmos/"><div class="media rv"><div class="tg"><span>Canvas</span><span>Без фреймворков</span></div><img src="shots/kosmos.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">10</span><h3>Лазертаг-клуб «Космос»</h3><p>Планета с лазерными выстрелами, звёздное небо на canvas и подсветка карточек за курсором.</p></div></a>
+  <a class="card" href="manya-bar-mono/"><div class="media rv"><div class="tg"><span>Брутализм</span></div><img src="shots/manya-bar-mono.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">11</span><h3>Manya Bar — Mono</h3><p>Гигантская типографика во всю ширину, шторки, дрейф строк при скролле и ч/б фото с цветом при наведении.</p></div></a>
+  <a class="card" href="sib-premium/"><div class="media rv"><div class="tg"><span>Premium</span></div><img src="shots/sib-premium.jpg" alt="" loading="lazy"></div><div class="card-b"><span class="n">12</span><h3>«Сибнефтетранс» Premium</h3><p>Альтернативная премиальная версия: крупные фото станций, тёмная палитра, запись на СТО и шиномонтаж.</p></div></a>
+ </div>
+</section>
+
+<!-- 03 APPS -->
+<section class="s" id="apps">
+ <div class="sh">
+  <div class="no">[03]</div>
+  <h2 class="split">Приложения</h2>
+  <div class="cnt"><b>04</b>Android, iPhone и PWA, которые ставятся с сайта</div>
+ </div>
+ <div class="ag">
+  <a class="app" href="iskra/"><div class="scr"><img class="full" src="shots/iskra.jpg" alt="" loading="lazy"></div><div class="app-b"><span class="lbl">В разработке · Android + iOS</span><h3>«Искра»</h3><p>Знакомства: лента по совместимости, чат с голосовыми, верификация по селфи. React Native + свой сервер.</p></div></a>
+  <a class="app" href="https://anton111soharev42-ctrl.github.io/odds-lab/"><div class="scr"><img class="full" src="shots/oddslab.jpg" alt="" loading="lazy"></div><div class="app-b"><span class="lbl">Android + iPhone</span><h3>OddsLab</h3><p>Вероятности для покера и блэкджека: точный перебор, Монте-Карло, счёт карт.</p></div></a>
+  <a class="app" href="https://anton111soharev42-ctrl.github.io/raspisanie/"><div class="scr"><div class="phone"><img src="shots/raspisanie.png" alt="" loading="lazy"></div></div><div class="app-b"><span class="lbl">PWA · телефон</span><h3>Расписание</h3><p>Расписание пар для студентов: поиск группы, запоминает выбор, работает как приложение.</p></div></a>
+  <a class="app" href="https://anton111soharev42-ctrl.github.io/podhod/"><div class="scr" style="background:radial-gradient(120% 80% at 50% 0%,#3a1b10,#111113)"><img class="icon" src="shots/podhod-icon.png" alt="" loading="lazy"></div><div class="app-b"><span class="lbl">PWA · телефон</span><h3>«Подход»</h3><p>Тренировки в игровом формате: подходы, прогресс и мотивация.</p></div></a>
+ </div>
+</section>
+
+<!-- 04 SITES -->
+<section class="s" id="sites">
+ <div class="sh">
+  <div class="no">[04]</div>
+  <h2 class="split">Сайты</h2>
+  <div class="cnt"><b>07</b>Корпоративные сайты, лендинги с калькуляторами, письма и SEO</div>
+ </div>
+ <div class="bl">
+  <a class="row" href="kuzbass/" data-img="shots/kuzbass.jpg"><span class="n">01</span><span class="th"><img src="shots/kuzbass.jpg" alt="" loading="lazy"></span><h3>«КузбассСтройМонтаж»</h3><p><small>Корпоративный · RU / EN</small>Объекты с фотогалереями, перечень работ, оборудование, две языковые версии.</p><span class="ar">→</span></a>
+  <a class="row" href="autoservice/" data-img="shots/autoservice.jpg"><span class="n">02</span><span class="th"><img src="shots/autoservice.jpg" alt="" loading="lazy"></span><h3>Автосервис «Гараж 42»</h3><p><small>Лендинг + калькулятор</small>Калькулятор стоимости ТО и запись с фиксированной ценой.</p><span class="ar">→</span></a>
+  <a class="row" href="renovation/" data-img="shots/renovation.jpg"><span class="n">03</span><span class="th"><img src="shots/renovation.jpg" alt="" loading="lazy"></span><h3>Ремонт квартир «Квадрат»</h3><p><small>Лендинг + калькулятор</small>Расчёт стоимости ремонта по площади и типу работ.</p><span class="ar">→</span></a>
+  <a class="row" href="dental/" data-img="shots/dental.jpg"><span class="n">04</span><span class="th"><img src="shots/dental.jpg" alt="" loading="lazy"></span><h3>Стоматология «Белая линия»</h3><p><small>Лендинг</small>Услуги, честный прайс и запись на приём за минуту.</p><span class="ar">→</span></a>
+  <a class="row" href="coffee/" data-img="shots/coffee.jpg"><span class="n">05</span><span class="th"><img src="shots/coffee.jpg" alt="" loading="lazy"></span><h3>Кофейня «Зерно»</h3><p><small>Лендинг</small>Меню с ценами, часы работы и бронирование стола.</p><span class="ar">→</span></a>
+  <a class="row" href="email/showcase.html" data-img="shots/email.jpg"><span class="n">06</span><span class="th"><img src="shots/email.jpg" alt="" loading="lazy"></span><h3>HTML-письма</h3><p><small>Email-рассылки</small>Пять адаптивных писем: приветствие, распродажа, запись, напоминание о ТО, промо.</p><span class="ar">→</span></a>
+  <a class="row" href="schema/showcase.html" data-img="shots/schema.jpg"><span class="n">07</span><span class="th"><img src="shots/schema.jpg" alt="" loading="lazy"></span><h3>Микроразметка Schema.org</h3><p><small>SEO</small>JSON-LD для организации, услуг, товаров и FAQ: звёзды, цены и вопросы в выдаче.</p><span class="ar">→</span></a>
+ </div>
+</section>
+
+<footer>
+ <div class="ft-top">
+  <p>Демо-проекты сделаны для портфолио, компании в них вымышленные или используются как концепт. Живые проекты в разделе [01] работают у реальных клиентов.</p>
+  <a class="up" href="#top">Наверх ↑</a>
+ </div>
+ <div class="wm split-wm" aria-label="Портфолио">ПОРТФОЛИО<span class="acc">.</span></div>
+ <div class="ft-b"><span>Сайты · Моушен · Приложения</span><span>© 2026</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function(){
+ var root=document.documentElement;
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+ // live clock
+ var ck=document.getElementById('clock');
+ function tick(){var d=new Date();ck.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+ tick();setInterval(tick,15000);
+
+ // no GSAP → show everything
+ if(!window.gsap||!window.ScrollTrigger){root.classList.remove('js');return}
+ gsap.registerPlugin(ScrollTrigger);
+
+ // split helpers
+ function splitChars(el){
+  var words=el.textContent.trim().split(/\s+/);el.textContent='';
+  words.forEach(function(w,wi){
+   var ws=document.createElement('span');ws.style.display='inline-block';ws.style.whiteSpace='nowrap';
+   w.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;ws.appendChild(s)});
+   el.appendChild(ws);if(wi<words.length-1)el.appendChild(document.createTextNode(' '));
+  });
+  return el.querySelectorAll('.ch');
+ }
+
+ // smooth scroll
+ var lenis=null;
+ if(!reduce&&window.Lenis){
+  lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var t=id==='#top'?0:document.querySelector(id);if(t!==null){e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-40})}})});
+ }
+
+ var pre=document.querySelector('.pre'),pn=document.getElementById('pn');
+ var started=false;
+ function start(){
+  if(started)return;started=true;
+  gsap.to(pre,{yPercent:-100,duration:.9,ease:'expo.inOut',onComplete:function(){pre.remove()}});
+  if(reduce){showAll();return}
+  gsap.from('.hero h1 .ln>span',{yPercent:110,rotate:4,duration:1.3,ease:'expo.out',stagger:.09,delay:.45});
+  gsap.from('.hero-top>*,.hero-bot p,.stats a',{y:24,opacity:0,duration:1,ease:'power3.out',stagger:.06,delay:.8});
+  document.querySelectorAll('.stats b').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.n,duration:1.6,delay:.9,ease:'power2.out',onUpdate:function(){b.textContent=Math.round(o.v)}})});
+  setupScroll();
+ }
+ function showAll(){document.querySelectorAll('.rv').forEach(function(e){e.style.clipPath='none'})}
+
+ // preloader counter
+ if(reduce){pre.remove();started=true;showAll();setupScroll()}
+ else{
+  var c={v:0};
+  gsap.to(c,{v:100,duration:1.6,ease:'power2.inOut',onUpdate:function(){pn.textContent=Math.round(c.v)}});
+  gsap.to('.pre-bar',{scaleX:1,duration:1.6,ease:'power2.inOut',onComplete:start});
+  setTimeout(start,4000);
+ }
+
+ function setupScroll(){
+  // progress bar
+  gsap.to('.prog',{scaleY:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+
+  // active nav
+  var links=document.querySelectorAll('.hd a[href^="#"]:not(.logo)');
+  ['live','motion','apps','sites'].forEach(function(id,i){
+   ScrollTrigger.create({trigger:'#'+id,start:'top 50%',end:'bottom 50%',onToggle:function(s){if(s.isActive){links.forEach(function(l){l.classList.remove('on')});links[i].classList.add('on')}else if(i===0&&s.direction<0){links[0].classList.remove('on')}}});
+  });
+
+  if(reduce)return;
+
+  // section titles: letters gather from spread
+  document.querySelectorAll('.split').forEach(function(h){
+   var ch=splitChars(h),mid=(ch.length-1)/2;
+   gsap.fromTo(ch,{x:function(i){return (i-mid)*18},opacity:.15},{x:0,opacity:1,ease:'none',scrollTrigger:{trigger:h,start:'top 98%',end:'top 55%',scrub:.6}});
+  });
+
+  // footer wordmark
+  var wm=document.querySelector('.split-wm');
+  var first=wm.firstChild;var txt=first.textContent;wm.removeChild(first);
+  var frag=document.createDocumentFragment();txt.split('').forEach(function(c){var s=document.createElement('span');s.textContent=c;frag.appendChild(s)});
+  wm.insertBefore(frag,wm.firstChild);
+  gsap.from(wm.querySelectorAll('span'),{yPercent:100,opacity:0,stagger:.04,duration:1,ease:'expo.out',scrollTrigger:{trigger:wm,start:'top 92%'}});
+
+  // media reveals + inner parallax
+  document.querySelectorAll('.rv').forEach(function(m){
+   gsap.to(m,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 88%'}});
+   var img=m.querySelector('img');
+   gsap.fromTo(img,{yPercent:-6},{yPercent:0,ease:'none',scrollTrigger:{trigger:m,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  gsap.utils.toArray('.card-b,.lc-b>*').forEach(function(e){gsap.from(e,{y:30,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%'}})});
+
+  // apps & rows stagger in
+  gsap.from('.app',{y:60,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.ag',start:'top 85%'}});
+  gsap.from('.row',{y:40,opacity:0,duration:1,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:'.bl',start:'top 88%'}});
+
+  // marquee skew by scroll velocity
+  var mq=document.querySelector('.mq-t'),sk=gsap.quickTo(mq,'skewX',{duration:.4,ease:'power3'});
+  ScrollTrigger.create({onUpdate:function(s){sk(gsap.utils.clamp(-12,12,s.getVelocity()/-180))}});
+
+  // header shrinks after hero
+  ScrollTrigger.create({start:120,onToggle:function(s){gsap.to('.hd',{scale:s.isActive?.94:1,duration:.4,ease:'power3.out'})}});
+
+  ScrollTrigger.refresh();
+ }
+
+ // cursor + hover preview (desktop)
+ if(fine&&!reduce){
+  var cur=document.querySelector('.cur'),peek=document.querySelector('.peek'),pimg=peek.querySelector('img');
+  var cx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+  var px=gsap.quickTo(peek,'x',{duration:.6,ease:'power3'}),py=gsap.quickTo(peek,'y',{duration:.6,ease:'power3'});
+  addEventListener('mousemove',function(e){cx(e.clientX);cy(e.clientY);px(e.clientX+30);py(e.clientY-110)});
+  document.querySelectorAll('.card,.lc,.app').forEach(function(a){
+   a.addEventListener('mouseenter',function(){cur.textContent=a.target==='_blank'||/^https?:/.test(a.getAttribute('href'))?'Перейти':'Открыть';cur.classList.add('on')});
+   a.addEventListener('mouseleave',function(){cur.classList.remove('on')});
+  });
+  document.querySelectorAll('.row').forEach(function(r){
+   r.addEventListener('mouseenter',function(){pimg.src=r.dataset.img;peek.classList.add('on')});
+   r.addEventListener('mouseleave',function(){peek.classList.remove('on')});
+  });
+ }
+})();
+</script>
 </body>
 </html>
