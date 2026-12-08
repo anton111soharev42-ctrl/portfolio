@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медис — стоматология у Автово</title>
+<meta name="claude:search" content="Демо-сайт стоматологической клиники Медис на проспекте Стачек: при прокрутке тревожная кардиограмма успокаивается в ровную волну, пульс падает со 118 до 64. Обещания клиники, услуги, оценки по темам отзывов, отзывы, фото, маршрут от метро Автово и запись. Тёмно-бирюзовый с песочным лендинг с моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a calm neighbourhood clinic by Avtovo: warm, plain-spoken, honest about prices and pain
+   IDEA   "from fear to calm": the visitor's anxious pulse settles as they read
+   PICTURE a full-width cardiogram; scrolling turns its jittery coral spikes into a slow mint wave, a bpm counter drops 118 to 64
+   COLOUR deep sea-teal #0e3533 hero, sand-stone #f3ece1 page (the Stalin-era facade), coral #e8664a anxiety, mint #7fdcc0 calm
+   TYPE   Prata display serif + Manrope text
+   LAYOUT pinned pulse hero; promises; services by group; topic scores; reviews; photo strip; route from metro; contacts and form */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e8,#0b1b1a);--ink:light-dark(#1b2b2a,#e8f1ee);--mut:light-dark(#5f6f6c,#9db5af);--card:light-dark(#fffaf2,#12302d);--line:light-dark(#e3d9c8,#1f4541);--sea:#0e3533;--sea2:light-dark(#11615a,#6fd0b6);--coral:#e8664a;--mint:#7fdcc0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-family:Manrope,sans-serif;font-weight:700;font-size:19px;line-height:1.3}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea2);margin:0 0 14px}
+.lead{color:var(--mut);max-width:58ch;margin:16px 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--mint);color:#062522;font:700 17px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(127,220,192,.7)}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.line:hover{box-shadow:none;border-color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,padding .3s}
+nav.solid{background:color-mix(in srgb,var(--sea) 90%,transparent);backdrop-filter:blur(12px);padding-block:9px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.1}
+.logo img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:cover}
+.logo b{font:22px Prata,serif}
+.logo small{display:block;font-size:13px;opacity:.7}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:16px}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
+@media(max-width:900px){nav .links{display:none}nav .tel{margin-left:auto}}
+@media(max-width:420px){nav .tel{display:none}}
+
+/* pinned pulse hero */
+.calm{position:relative;height:220vh;background:var(--sea);color:#fff}
+.pin{position:sticky;top:0;height:100svh;min-height:580px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:96px max(5vw,16px) 28px;overflow:hidden}
+.pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 75% 55%,color-mix(in srgb,var(--glow,#e8664a) 22%,transparent),transparent 70%);transition:background .2s;pointer-events:none}
+.head{position:relative;max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 56px;align-items:end}
+.pin h1{font-size:clamp(38px,5.6vw,78px)}
+.pin h1 i{font-style:normal;color:var(--mint)}
+.pin p{margin:0 0 18px;color:#bcd3ce;font-size:clamp(17px,1.4vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;animation:fd .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fd{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scope{position:relative;max-width:1400px;width:100%;margin:0 auto;align-self:center}
+.scope svg{width:100%;height:clamp(180px,34vh,320px);display:block;overflow:visible}
+.grid line{stroke:rgba(255,255,255,.06)}
+.readout{position:relative;max-width:1200px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.bpm{display:flex;align-items:baseline;gap:10px}
+.bpm b{font:clamp(56px,7vw,96px)/1 Prata,serif;font-variant-numeric:tabular-nums;color:var(--line-c,#e8664a);transition:color .2s}
+.bpm span{color:#9fbcb6;font-size:15px;line-height:1.3}
+.state{font:clamp(20px,2.2vw,28px)/1.25 Prata,serif;max-width:24ch}
+.state em{display:block;font:600 14px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fbcb6;margin-bottom:6px;font-style:normal}
+.hint{font-size:14px;color:#9fbcb6;display:flex;align-items:center;gap:8px;transition:opacity .4s}
+.hint i{width:18px;height:28px;border:1.5px solid #9fbcb6;border-radius:10px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#9fbcb6;animation:wh 1.6s infinite}
+@keyframes wh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+@media(max-width:820px){.head{grid-template-columns:1fr}.pin{padding-top:84px}.hint{display:none}}
+
+/* stats */
+.stats{background:var(--card);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font:clamp(36px,4.4vw,56px)/1 Prata,serif;color:var(--sea2);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:15px}
+@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative;overflow:hidden;transition:transform .3s}
+.pr:hover{transform:translateY(-4px)}
+.pr svg{width:46px;height:46px;margin-bottom:18px}
+.pr svg path,.pr svg circle,.pr svg rect{fill:none;stroke:var(--sea2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.4s ease .2s}
+.pr.in svg *{stroke-dashoffset:0}
+.pr p{color:var(--mut);margin:8px 0 0;font-size:16px}
+@media(max-width:980px){.prom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prom{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:44px}
+.grp{border-top:2px solid var(--sea2);padding-top:18px}
+.grp h3{display:flex;justify-content:space-between;gap:12px}
+.grp h3 small{font:400 15px Manrope;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.tags span:hover{background:var(--sea2);border-color:var(--sea2);color:var(--bg)}
+
+/* scores */
+.sc{background:var(--sea);color:#fff}
+.sc .lead{color:#bcd3ce}
+.sc .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px 72px;align-items:start}
+.big{display:flex;align-items:baseline;gap:14px;margin-top:30px}
+.big b{font:clamp(80px,10vw,140px)/.9 Prata,serif;color:var(--mint)}
+.stars{color:var(--mint);font-size:22px;letter-spacing:4px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:16px}
+.bar small{color:#9fbcb6}
+.bar i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#3fae93,var(--mint));transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
+.bars.in .bar i::after{transform:scaleX(1)}
+@media(max-width:860px){.sc .wrap{grid-template-columns:1fr}}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.rv-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.rv-card q{font:19px/1.45 Prata,serif;quotes:"«" "»"}
+.rv-card div{margin-top:auto;color:var(--mut);font-size:15px}
+.rv-card div b{color:var(--ink);display:block;font-size:16px}
+@media(max-width:900px){.rev{grid-template-columns:1fr}}
+
+/* photos */
+.ph{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:44px}
+.ph figure{margin:0;border-radius:20px;overflow:hidden;position:relative}
+.ph figure:first-child{grid-row:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph figure:hover img{transform:scale(1.05)}
+.ph figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,53,51,.82);color:#fff;font-size:14px;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.ph{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px 180px}.ph figure:first-child{grid-column:span 2;grid-row:auto}}
+
+/* route */
+.route .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 64px;align-items:center}
+.walk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+.walk svg{width:100%;height:auto;display:block}
+.walk .road{stroke:var(--line);stroke-width:14;fill:none;stroke-linecap:round}
+.walk .path{stroke:var(--sea2);stroke-width:4;fill:none;stroke-dasharray:8 9;stroke-linecap:round}
+.walk .draw{stroke:var(--coral);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.3,1) .3s}
+.walk.in .draw{stroke-dashoffset:0}
+.walk text{font:600 15px Manrope,sans-serif;fill:var(--ink)}
+.walk .sub{font-weight:400;font-size:13px;fill:var(--mut)}
+.legs{display:grid;gap:14px;margin-top:28px}
+.leg{display:flex;gap:16px;align-items:center}
+.leg b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:20px Prata,serif;color:#fff}
+.leg .m{background:#d6262e}.leg .bus{background:var(--sea2);color:var(--bg)}
+.leg span{color:var(--mut);font-size:15px;display:block}
+@media(max-width:860px){.route .wrap{grid-template-columns:1fr}}
+
+/* contacts */
+.ct{background:var(--card);border-top:1px solid var(--line)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:24px 0 4px}
+.big-tel{font:clamp(26px,3vw,36px) Prata,serif;text-decoration:none}
+.open{display:flex;align-items:center;gap:8px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#3fae93;box-shadow:0 0 0 0 rgba(63,174,147,.6);animation:pl 2s infinite}
+.open.off i{background:var(--coral);animation:none}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(63,174,147,0)}100%{box-shadow:0 0 0 0 rgba(63,174,147,0)}}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 28px;margin-top:8px;font-size:16px}
+.hours .today{color:var(--sea2);font-weight:700}
+.map{margin-top:26px;border-radius:20px;overflow:hidden;border:1px solid var(--line);height:280px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.small{font-size:14px;color:var(--mut);margin-top:8px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-self:start}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.chips input:checked+label{background:var(--sea2);color:var(--bg);border-color:var(--sea2)}
+.chips input:focus-visible+label{outline:3px solid var(--coral);outline-offset:2px}
+form .btn{width:100%}
+.ok{display:none;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--mint) 25%,transparent);font-weight:600}
+form.sent .ok{display:block}
+@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
+
+footer{background:#081f1e;color:#86a6a0;font-size:15px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.calm{height:auto}.pin{position:relative}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top"><img src="img/logo.jpg" alt=""><span><b>Медис</b><small>стоматология у Автово</small></span></a>
+  <div class="links"><a href="#services">Услуги</a><a href="#scores">Оценки</a><a href="#route">Как добраться</a><a href="#contacts">Контакты</a></div>
+  <a class="tel" href="tel:+79315301532">+7 (931) 530-15-32</a>
+</nav>
+
+<section class="calm" id="top">
+  <div class="pin" id="pin">
+    <div class="head">
+      <h1 class="fade">Стоматология, после&nbsp;которой <i>выдыхаешь</i></h1>
+      <div class="fade" style="animation-delay:.2s">
+        <p>Клиника «Медис» на проспекте Стачек, 82. Бесплатная консультация, гарантия на лечение, можно прийти без записи. Каждый день с 10:00 до 21:00.</p>
+        <div class="cta"><a class="btn" href="#contacts">Записаться</a><a class="btn line" href="tel:+79315301532">Позвонить</a></div>
+      </div>
+    </div>
+    <div class="scope" aria-hidden="true">
+      <svg id="ecg" viewBox="0 0 1400 300" preserveAspectRatio="none">
+        <defs><filter id="glow" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <g class="grid" id="grid"></g>
+        <path id="lineG" fill="none" stroke-width="9" opacity=".55" filter="url(#glow)"/>
+        <path id="line" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle id="dot" r="6"/>
+      </svg>
+    </div>
+    <div class="readout">
+      <div class="bpm"><b id="bpm">118</b><span>ударов<br>в минуту</span></div>
+      <div class="state" id="state"><em>до визита</em>Страшно идти к&nbsp;стоматологу?</div>
+      <div class="hint"><i></i>листайте — пульс успокоится</div>
+    </div>
+  </div>
+</section>
+
+<section class="band stats">
+  <div class="wrap">
+    <div class="stat rv"><b data-to="5.0" data-dec="1">0</b><span>рейтинг на Яндекс Картах</span></div>
+    <div class="stat rv" style="--d:.1s"><b data-to="360">0</b><span>оценок пациентов</span></div>
+    <div class="stat rv" style="--d:.2s"><b data-to="202">0</b><span>отзыва с подробностями</span></div>
+    <div class="stat rv" style="--d:.3s"><b data-to="7">0</b><span>дней в неделю, 10:00–21:00</span></div>
+  </div>
+</section>
+
+<section class="band" id="promise">
+  <div class="wrap">
+    <p class="eyebrow rv">Чтобы было спокойно</p>
+    <h2 class="rv">Четыре вещи, которые снимают тревогу ещё до кресла</h2>
+    <div class="prom">
+      <div class="pr rv"><svg viewBox="0 0 48 48"><path d="M8 34c4-12 12-20 16-20s12 8 16 20"/><path d="M14 40h20"/><circle cx="24" cy="10" r="4"/></svg><h3>Бесплатная консультация</h3><p>Осмотр и план лечения ничего не стоят. Решаете уже потом, с цифрами на руках.</p></div>
+      <div class="pr rv" style="--d:.1s"><svg viewBox="0 0 48 48"><path d="M24 6l15 6v11c0 10-7 17-15 19-8-2-15-9-15-19V12z"/><path d="M17 24l5 5 9-10"/></svg><h3>Гарантия на работу</h3><p>Клиника даёт гарантию на выполненное лечение.</p></div>
+      <div class="pr rv" style="--d:.2s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg><h3>Можно без записи</h3><p>Если зуб заболел сегодня, приходите. Пациенты пишут, что окошко находят всегда.</p></div>
+      <div class="pr rv" style="--d:.3s"><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="4"/><path d="M8 20h32"/><path d="M14 29h8"/></svg><h3>Прозрачные цены</h3><p>Стоимость называют заранее. Оплата наличными, картой, по QR-коду или безналом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Услуги</p>
+    <h2 class="rv">От кариеса до имплантов — в одной клинике</h2>
+    <div class="svc">
+      <div class="grp rv"><h3>Лечение<small>6</small></h3><div class="tags"><span>Терапия</span><span>Лечение кариеса</span><span>Пломбирование</span><span>Лечение каналов</span><span>Эндодонтия</span><span>Лечение дёсен</span></div></div>
+      <div class="grp rv" style="--d:.1s"><h3>Хирургия и импланты<small>3</small></h3><div class="tags"><span>Хирургия</span><span>Удаление зубов</span><span>Имплантология</span></div></div>
+      <div class="grp rv" style="--d:.2s"><h3>Протезирование<small>3</small></h3><div class="tags"><span>Протезирование</span><span>Коронки</span><span>Виниры и люминиры</span></div></div>
+      <div class="grp rv"><h3>Эстетика и гигиена<small>3</small></h3><div class="tags"><span>Эстетическая стоматология</span><span>Отбеливание</span><span>Гигиена полости рта</span></div></div>
+      <div class="grp rv" style="--d:.1s"><h3>Прикус<small>2</small></h3><div class="tags"><span>Ортодонтия</span><span>Брекеты</span></div></div>
+      <div class="grp rv" style="--d:.2s"><h3>Для детей<small>1</small></h3><div class="tags"><span>Детская стоматология</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sc" id="scores">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv" style="color:var(--mint)">Что говорят пациенты</p>
+      <h2 class="rv">Оценки по темам из 202 отзывов</h2>
+      <div class="big rv"><b>5,0</b><div><div class="stars">★★★★★</div><span style="color:#bcd3ce">360 оценок</span></div></div>
+      <p class="lead rv">Доля положительных упоминаний в отзывах на Яндекс Картах по каждой теме.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow rv">Отзывы</p>
+    <h2 class="rv">«Очень боялась, но всё прошло безболезненно»</h2>
+    <div class="rev">
+      <article class="rv-card rv"><q>Очень боялась лечения, но всё прошло абсолютно безболезненно и в комфортной обстановке. Доктор всё подробно объяснил и дал полезные рекомендации.</q><div><b>Виктория Игоревна</b>22 августа</div></article>
+      <article class="rv-card rv" style="--d:.1s"><q>Компетентные специалисты, гуманные цены, клиника явно не экономит на материалах. Администраторы всегда быстро консультируют, по стоимости всё прозрачно.</q><div><b>Алёна</b>30 апреля</div></article>
+      <article class="rv-card rv" style="--d:.2s"><q>Посещаю клинику уже несколько лет: кариес, чистка, удаление, имплантация. Можно прийти без записи — всегда найдут окошко.</q><div><b>Натали С.</b>22 апреля</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Клиника</p>
+    <h2 class="rv">На первом этаже сталинского дома</h2>
+    <div class="ph">
+      <figure class="rv"><img src="img/m1.jpg" alt="Фасад дома на проспекте Стачек, 82 с входом в клинику" loading="lazy"><figcaption>просп. Стачек, 82</figcaption></figure>
+      <figure class="rv" style="--d:.1s"><img src="img/m10.jpg" alt="Деревянная дверь входа в клинику" loading="lazy"><figcaption>Вход с улицы</figcaption></figure>
+      <figure class="rv" style="--d:.2s"><img src="img/m5.jpg" alt="Светлый холл с растениями" loading="lazy"><figcaption>Холл</figcaption></figure>
+      <figure class="rv" style="--d:.15s"><img src="img/m7.jpg" alt="Фасад с колоннами у входа" loading="lazy"></figure>
+      <figure class="rv" style="--d:.25s"><img src="img/m6.jpg" alt="Проспект Стачек вдоль дома" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band route" id="route" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Как добраться</p>
+      <h2 class="rv">Семь минут пешком от метро</h2>
+      <div class="legs">
+        <div class="leg rv"><b class="m">М</b><div>Автово — 510 м<span>Около семи минут пешком</span></div></div>
+        <div class="leg rv" style="--d:.1s"><b class="bus">◎</b><div>Остановка «Улица Зайцева» — 218 м<span>Ближайшая остановка наземного транспорта</span></div></div>
+        <div class="leg rv" style="--d:.2s"><b class="bus">P</b><div>Есть парковка<span>Можно приехать на машине</span></div></div>
+      </div>
+    </div>
+    <div class="walk rv" id="walk">
+      <svg viewBox="0 0 560 360" role="img" aria-label="Схема пешего маршрута от станции метро Автово до клиники">
+        <path class="road" d="M40 300 L520 300"/><path class="road" d="M120 330 L120 30"/><path class="road" d="M40 120 L520 120"/>
+        <path class="path" d="M120 300 L120 130 Q120 120 130 120 L470 120"/>
+        <path class="draw" pathLength="1000" d="M120 300 L120 130 Q120 120 130 120 L470 120"/>
+        <circle cx="120" cy="300" r="20" fill="#d6262e"/><text x="120" y="306" text-anchor="middle" fill="#fff" style="fill:#fff">М</text>
+        <text x="150" y="295">Автово</text><text class="sub" x="150" y="314">метро</text>
+        <text x="130" y="100" class="sub">просп. Стачек</text>
+                <g transform="translate(470 120)"><path d="M0 0 C-14 -16 -18 -26 -18 -34 a18 18 0 1 1 36 0 c0 8 -4 18 -18 34z" fill="var(--coral)"/><circle cy="-34" r="7" fill="#fff"/></g>
+        <text x="470" y="160" text-anchor="middle">Медис</text><text class="sub" x="470" y="178" text-anchor="middle">дом 82</text>
+        <text class="sub" x="300" y="230" text-anchor="middle">≈ 510 м · 7 минут</text><text class="sub" x="540" y="350" text-anchor="end">схема</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band ct" id="contacts">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Контакты</p>
+      <h2 class="rv">Приходите — или сначала позвоните</h2>
+      <div class="k">Телефон</div><a class="big-tel" href="tel:+79315301532">+7 (931) 530-15-32</a>
+      <div class="k">Адрес</div><div>Санкт-Петербург, проспект Стачек, 82</div>
+      <div class="k">Время работы</div><div class="open" id="open"><i></i><span></span></div><div class="hours" id="hours"></div>
+      <div class="map"><iframe title="Клиника Медис на карте" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.2508%2C59.8684%2C30.2688%2C59.8749&amp;layer=mapnik&amp;marker=59.871648%2C30.259783"></iframe></div>
+      <p class="small"><a href="https://yandex.ru/maps/org/39811075203" target="_blank" rel="noopener">Открыть в Яндекс Картах</a> · <a href="https://vk.ru/medisstom" target="_blank" rel="noopener">ВКонтакте</a></p>
+    </div>
+    <form id="book" novalidate>
+      <h3 style="font:26px Prata,serif">Запись на бесплатную консультацию</h3>
+      <label>Имя<input name="n" autocomplete="name" required></label>
+      <label>Телефон<input name="p" type="tel" autocomplete="tel" required placeholder="+7"></label>
+      <div><div class="k" style="margin-top:0">Что беспокоит</div>
+        <div class="chips">
+          <input type="radio" name="w" id="w1" checked><label for="w1">Болит зуб</label>
+          <input type="radio" name="w" id="w2"><label for="w2">Чистка</label>
+          <input type="radio" name="w" id="w3"><label for="w3">Импланты</label>
+          <input type="radio" name="w" id="w4"><label for="w4">Брекеты</label>
+          <input type="radio" name="w" id="w5"><label for="w5">Протезирование</label>
+        </div></div>
+      <label>Комментарий<textarea name="c" placeholder="Например: очень боюсь, нужна анестезия"></textarea></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div class="ok" role="status">Спасибо! Это демо-форма — заявка никуда не отправлена.</div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Стоматологическая клиника «Медис» · просп. Стачек, 82, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах.</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.9),{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.pr,#walk').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv,.pr,#walk,#bars').forEach(el=>el.classList.add('in')),6000);
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=performance.now(),D=RM?0:1400;
+ const step=t=>{const p=D?Math.min(1,(t-t0)/D):1,v=to*(1-(1-p)**3);el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
+
+/* score bars */
+const S=[['Качество лечения',100,108],['Время ожидания',85,27],['Протезирование',100,25],['Импланты',100,23],['Исправление прикуса',100,21],['Брекеты',100,21],['Удаление зубов',100,17],['Чистота',100,12],['Чистка зубов',100,11],['Детская стоматология',100,11]];
+const bars=$('#bars');bars.innerHTML=S.map((s,i)=>'<div class="bar"><span>'+s[0]+' <small>· '+s[2]+' отз.</small></span><b>'+s[1]+'%</b><i style="--v:'+s[1]+'%;--dl:'+(i*.07)+'s"></i></div>').join('');
+io.observe(bars);
+
+/* hours, Moscow time */
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const now=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*6e4),td=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+$('#hours').innerHTML=days.map((d,i)=>'<span class="'+(i==td?'today':'')+'">'+d+'</span><span class="'+(i==td?'today':'')+'">10:00–21:00</span>').join('');
+const isOpen=mins>=600&&mins<1260;$('#open').classList.toggle('off',!isOpen);$('#open span').textContent=isOpen?'Открыто до 21:00':(mins<600?'Откроется сегодня в 10:00':'Откроется завтра в 10:00');
+
+/* form */
+$('#book').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+
+/* ---------- pulse hero ---------- */
+const svgE=$("#ecg");let W=1400;const fitW=()=>{W=Math.round(Math.max(640,Math.min(1400,svgE.clientWidth*1.1)));svgE.setAttribute("viewBox","0 0 "+W+" 300")};fitW();addEventListener("resize",fitW);
+const MID=150,line=$('#line'),lineG=$('#lineG'),dot=$('#dot'),bpm=$('#bpm'),state=$('#state'),pin=$('#pin'),hint=$('.hint'),sec=$('#top');
+$('#grid').innerHTML=Array.from({length:15},(_,i)=>'<line x1="'+i*100+'" x2="'+i*100+'" y1="0" y2="300"/>').join('')+Array.from({length:4},(_,i)=>'<line x1="0" x2="1400" y1="'+i*100+'" y2="'+i*100+'"/>').join('');
+const g=(u,m,s)=>Math.exp(-((u-m)*(u-m))/(2*s*s));
+const ecg=u=>.14*g(u,.12,.03)-.18*g(u,.3,.008)+1*g(u,.33,.01)-.38*g(u,.365,.01)+.28*g(u,.58,.05);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(c1,c2,t)=>{const a=c1.match(/\w\w/g).map(h=>parseInt(h,16)),b=c2.match(/\w\w/g).map(h=>parseInt(h,16));return'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')+')'};
+const STATES=[[0,'до визита','Страшно идти к&nbsp;стоматологу?'],[.34,'консультация','Врач всё объяснит заранее — бесплатно'],[.67,'лечение','Без боли, с анестезией и без спешки'],[.92,'после','Спокойно. Можно выдохнуть']];
+let off=0,last=performance.now(),calm=RM?1:0,shown=-1;
+const prog=()=>{const r=sec.getBoundingClientRect(),span=r.height-innerHeight;return span>0?Math.min(1,Math.max(0,-r.top/(span*.85))):1};
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ const target=RM?1:ease(prog());calm+=(target-calm)*Math.min(1,dt*6);const c=calm;
+ const per=lerp(150,520,c),speed=lerp(330,70,c),amp=lerp(118,46,c);off+=speed*dt;
+ let d='';const pts=[];for(let x=0;x<=W;x+=4){const u=(((x+off)%per)+per)%per/per;
+  const jit=(1-c)*(Math.sin(x*.21+off*.05)*.05+Math.sin(x*.057-off*.03)*.04);
+  const y=MID-amp*((1-c)*(ecg(u)+jit)+c*.55*Math.sin(u*Math.PI*2));
+  d+=(x?'L':'M')+x+' '+y.toFixed(1);pts.push(y)}
+ const col=mix('e8664a','7fdcc0',c);line.setAttribute('d',d);lineG.setAttribute('d',d);line.setAttribute('stroke',col);lineG.setAttribute('stroke',col);
+ dot.setAttribute('cx',W);dot.setAttribute('cy',pts[pts.length-1]);dot.setAttribute('fill',col);
+ pin.style.setProperty('--glow',col);document.documentElement.style.setProperty('--line-c',col);
+ bpm.textContent=Math.round(lerp(118,64,c));hint.style.opacity=c>.85?0:1;
+ let k=0;STATES.forEach((s,i)=>{if(c>=s[0])k=i});
+ if(k!==shown){shown=k;state.innerHTML='<em>'+STATES[k][1]+'</em>'+STATES[k][2];state.animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}
+ if(!RM||t<200)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
