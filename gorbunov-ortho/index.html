@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия Горбунова</title>
+<meta name="claude:search" content="Демо-сайт ортодонтической студии: при прокрутке зубы с брекетами выравниваются, счётчик месяцев лечения идёт от нуля до финиша. Этапы лечения, услуги, интерьер в лондонском стиле с красной будкой и автобусом, детский кабинет, цены, оценки, отзывы и запись. Тёмно-синий с красным лендинг с моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident specialist studio: precise, calm, with a London wink from its interior
+   IDEA   an orthodontic treatment plan played out: braces pull a crooked row of teeth into a straight smile as you scroll
+   PICTURE a large front view of an upper arch with brackets and a steel wire; teeth straighten with scroll, a month counter runs 0 to 18
+   COLOUR deep blue #12305a field (the studio's walls), white, London red #d6262e accent on ligatures and calls to action
+   TYPE   Jost 600 display (Johnston-like geometric) + Jost text
+   LAYOUT pinned hero scene on blue: title top-left, arch full width beneath, progress strip; then stats, method, steps, London interior strip, kids, prices, scores, reviews, contacts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a31);--ink:light-dark(#11203a,#e9f0fa);--mut:light-dark(#5a6b84,#9fb2cc);--card:light-dark(#f1f5fb,#11264a);--line:light-dark(#dbe4f0,#1f3a64);--blue:#12305a;--blue2:light-dark(#1f5fa8,#6aa8f0);--red:#d6262e;--red2:light-dark(#c01f27,#ff5d63);--steel:#c3ccd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:58ch;margin:14px 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:4px;background:var(--red);color:#fff;font:600 17px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:#a8161d;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1);z-index:-1}
+.btn:hover::before{transform:scaleX(1)}
+.btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.5)}
+.btn.line::before{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,padding .3s}
+nav.solid{background:color-mix(in srgb,var(--blue) 92%,transparent);backdrop-filter:blur(12px);padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.1;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{display:block;font-weight:600;font-size:16px}
+.logo small{font-size:13px;opacity:.75}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:16px}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1}
+nav .tel{font-weight:600;white-space:nowrap;text-decoration:none}
+@media(max-width:920px){nav .links{display:none}nav .tel{margin-left:auto}}
+@media(max-width:440px){nav .tel{display:none}}
+
+/* pinned hero */
+.align{position:relative;height:230vh;background:var(--blue);color:#fff}
+.pin{position:sticky;top:0;height:100svh;min-height:600px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:92px max(5vw,16px) 26px;overflow:hidden}
+.pin .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
+.pin h1{font-size:clamp(38px,5.8vw,80px);font-weight:600}
+.pin h1 em{font-style:normal;color:#ff8a8f}
+.pin p{margin:0 0 16px;color:#c9d6ea;font-size:clamp(17px,1.4vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;animation:fd .8s ease forwards}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.arch{position:relative;width:100%;max-width:1100px;margin:0 auto;align-self:center}
+.arch svg{width:100%;height:100%;max-height:46vh;display:block;overflow:visible}
+.ba{position:relative;width:100%;max-width:880px;margin:0 auto;aspect-ratio:16/9;max-height:46vh;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ba[hidden]{display:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.af{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.seam{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.8)}
+.seam::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.track{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;max-width:1240px;width:100%;margin:0 auto;font-size:15px;color:#c9d6ea}
+.track b{color:#fff;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a8f,var(--red))}
+.hint{white-space:nowrap}
+.hint::after{content:"↓";display:inline-block;margin-left:6px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media(max-width:820px){.pin .head{grid-template-columns:minmax(0,1fr)}.pin{padding-top:84px}.pin p{margin-bottom:12px}}
+@media(max-width:520px){.track{grid-template-columns:auto minmax(0,1fr)}.hint{display:none}}
+
+/* stats */
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.stat{background:var(--bg);padding:28px 24px}
+.stat .n{font-size:clamp(38px,4.4vw,58px);font-weight:600;line-height:1;color:var(--blue2);white-space:nowrap}
+.stat .l{color:var(--mut);margin-top:8px;font-size:16px}
+
+/* methods */
+.meth{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:40px}
+.m{border-top:3px solid var(--blue2);padding:22px 4px 8px;transition:border-color .3s}
+.m:hover{border-color:var(--red)}
+.m svg{width:40px;height:40px;fill:none;stroke:var(--blue2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;transition:transform .4s}
+.m:hover svg{transform:translateX(6px)}
+.m p{color:var(--mut);margin:6px 0 0;font-size:16px}
+
+/* steps */
+.steps{background:var(--card)}
+.sl{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
+.sl::before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:var(--line)}
+.sl .fill{position:absolute;left:0;top:18px;height:3px;width:0;background:var(--red);transition:width 1.8s cubic-bezier(.6,0,.2,1)}
+.sl.on .fill{width:100%}
+.sl li{position:relative;padding-top:52px}
+.sl li::before{content:"";position:absolute;left:0;top:6px;width:27px;height:27px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:border-color .3s,background .3s}
+.sl.on li::before{border-color:var(--red);background:var(--red);transition-delay:var(--d)}
+.sl li p{color:var(--mut);margin:6px 0 0;font-size:16px}
+@media(max-width:860px){.sl{grid-template-columns:minmax(0,1fr)}.sl::before,.sl .fill{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.sl .fill{height:0}.sl.on .fill{height:100%;width:3px}.sl li{padding:0 0 0 48px}.sl li::before{top:2px}}
+
+/* london strip */
+.ldn{background:var(--blue);color:#fff;overflow:hidden}
+.ldn .lead{color:#c9d6ea}
+.strip{display:flex;gap:16px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 12px;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;margin:0;height:clamp(260px,36vw,440px);aspect-ratio:4/3;border-radius:6px;overflow:hidden;position:relative;scroll-snap-align:start}
+.strip figure.w{aspect-ratio:16/10}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:var(--red);color:#fff;padding:4px 12px;border-radius:3px;font-size:14px;font-weight:500}
+.ctl{display:flex;gap:10px}
+.rnd{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .2s}
+.rnd:hover{background:var(--red);border-color:var(--red)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+
+/* kids */
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.kph{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.kph img{width:100%;height:100%;object-fit:cover;border-radius:6px;aspect-ratio:3/4}
+.kph img:first-child{aspect-ratio:auto}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:820px){.kids{grid-template-columns:minmax(0,1fr)}}
+
+/* prices */
+.plist{margin-top:36px;border-top:1.5px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:22px 0;border-bottom:1.5px solid var(--line);align-items:baseline;transition:padding .3s}
+.prow:hover{padding-left:12px}
+.prow .pr{font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--blue2);white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+
+/* scores */
+.scores{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.big{font-size:clamp(84px,12vw,160px);font-weight:600;line-height:.9;color:var(--blue2);margin-top:24px;white-space:nowrap}
+.stars{display:flex;gap:6px;margin-top:12px}
+.stars svg{width:26px;height:26px;fill:#f6b400}
+.bars{display:grid;gap:14px;align-content:start}
+.br .h{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.br .h small{color:var(--mut)}
+.br .h span:last-child{font-weight:600;white-space:nowrap}
+.br .tr{height:8px;background:var(--card);margin-top:6px;border-radius:4px;overflow:hidden}
+.br .tr i{display:block;height:100%;width:0;background:var(--blue2);border-radius:4px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:820px){.scores{grid-template-columns:minmax(0,1fr)}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:40px}
+.rev{border:1.5px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.rev blockquote{margin:0}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;font-weight:600}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;flex:none}
+.who small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.src{display:inline-block;margin-top:22px;color:var(--blue2);font-weight:600}
+
+/* contacts */
+.contact{background:var(--blue);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px}
+.info{display:grid;gap:22px;align-content:start}
+.info .k{color:#9fb2cc;font-size:15px}
+.info .v{font-size:20px;font-weight:600}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px 28px;margin-top:6px;font-size:16px}
+.hours span:nth-child(even){white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours .today{color:#ff8a8f;font-weight:600}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.open i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc84;animation:pulse 2s infinite}
+.open.closed i{background:#ff6b6b;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.map{border-radius:6px;overflow:hidden;min-height:300px;background:#0a1a31}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+form{background:#fff;color:#11203a;border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+form h3{font-size:26px}
+form>p{margin:0;color:#5a6b84}
+label{font-size:15px;font-weight:500;display:grid;gap:6px}
+input,select{font:16px Jost,sans-serif;min-height:52px;padding:0 16px;border-radius:4px;border:1.5px solid #c9d4e3;background:#fff;color:#11203a;width:100%}
+.ok{display:none;padding:14px 16px;border-radius:4px;background:#eef3fa;font-size:16px}
+.ok.show{display:block;animation:fd .5s ease}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:#081426;color:#8fa3c0;font-size:15px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade,.rv{opacity:1;transform:none}.align{height:auto}.pin{position:relative}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40"><path d="M8 14c0-6 4-9 9-8 2 .4 2.5 1.4 3 1.4s1-1 3-1.4c5-1 9 2 9 8 0 5-2 7-3 12-1 4-1 8-3 10-1 1.5-2.5 1-3-.5-1-3-1-7-3-7s-2 4-3 7c-.5 1.5-2 2-3 .5-2-2-2-6-3-10-1-5-3-7-3-12z" fill="none" stroke="#6aa8f0" stroke-width="2.2"/><path d="M4 22h32" stroke="#d6262e" stroke-width="2.2"/></svg><span><b>Ортодонтическая студия</b><small>Леонида Горбунова</small></span></a>
+  <div class="links"><a href="#method">Лечение</a><a href="#interior">Студия</a><a href="#kids">Детям</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></div>
+  <a class="tel" href="tel:+78123175576">+7 (812) 317-55-76</a>
+</nav>
+
+<section class="align" id="top">
+  <div class="pin">
+    <div class="head">
+      <h1 class="fade" style="animation-delay:.1s">Ровная улыбка <em>по плану</em>, а не наугад</h1>
+      <div>
+        <p class="fade" style="animation-delay:.4s">Ортодонтическая студия на проспекте Тореза. Исправляем прикус детям и взрослым, лечим, реставрируем и ведём всю семью.</p>
+        <div class="cta fade" style="animation-delay:.6s"><a class="btn" href="#book">Записаться на консультацию</a><a class="btn line" href="#method">Как мы лечим</a></div>
+      </div>
+    </div>
+    <div class="arch fade" style="animation-delay:.3s" aria-hidden="true"><svg id="arch" viewBox="0 0 1000 380"></svg><div class="ba" id="ba" hidden><img src="img/smile-before.jpg" alt=""><div class="af" id="af"><img src="img/smile-after.jpg" alt=""></div><i class="seam" id="seam"></i></div></div>
+    <div class="track"><span>Месяц <b id="mon">0</b> из 18</span><div class="bar"><i id="pbar"></i></div><span class="hint">Прокрутите</span></div>
+  </div>
+</section>
+
+<section class="band stats">
+  <div class="wrap">
+    <div class="stat"><div class="n" data-to="5" data-dec="1">0</div><div class="l">рейтинг на Яндекс Картах</div></div>
+    <div class="stat"><div class="n" data-to="419">0</div><div class="l">оценок пациентов</div></div>
+    <div class="stat"><div class="n" data-to="100" data-suf="%">0</div><div class="l">довольны детской стоматологией</div></div>
+    <div class="stat"><div class="n">10–20</div><div class="l">ежедневно, без выходных</div></div>
+  </div>
+</section>
+
+<section class="band" id="method" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Ортодонтия и всё, что вокруг неё</h2>
+    <p class="lead rv">Ортодонт, хирург, ортопед и терапевт работают в одной студии, поэтому сложные случаи ведутся одной командой от снимка до ретенции.</p>
+    <div class="meth" id="meth"></div>
+  </div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <h2 class="rv">Как проходит исправление прикуса</h2>
+    <ol class="sl" id="sl"><span class="fill"></span></ol>
+  </div>
+</section>
+
+<section class="band ldn" id="interior" style="padding-inline:0">
+  <div class="wrap hd" style="padding:0 max(5vw,16px)">
+    <div><h2 class="rv">Студия в лондонском стиле</h2><p class="lead rv">Красная телефонная будка, двухэтажный автобус и кабинеты, в которые не страшно идти даже детям.</p></div>
+    <div class="ctl"><button class="rnd" id="sp" aria-label="Назад">←</button><button class="rnd" id="sn" aria-label="Вперёд">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+
+<section class="band" id="kids">
+  <div class="wrap kids">
+    <div class="kph rv"><img src="img/g25.jpg" alt="Детский кабинет" loading="lazy"><img src="img/g26.jpg" alt="Детское кресло" loading="lazy"></div>
+    <div>
+      <h2 class="rv">Детский кабинет</h2>
+      <p class="lead rv">Яркий кабинет для маленьких пациентов. Ортодонт ставит аппараты, которые направляют рост челюсти, пока это проще всего сделать.</p>
+      <ul class="ticks rv"><li>Лечение кариеса и профилактика у детей</li><li>Ранняя ортодонтия и контроль каждые 4–6 недель</li><li>Справка в детский сад</li><li>Все 24 отзыва о детской стоматологии положительные</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Цены</h2>
+    <p class="lead rv">Стоимость ортодонтического лечения рассчитывается после диагностики, в зависимости от аппарата и срока.</p>
+    <div class="plist" id="plist"></div>
+    <p class="note">Цены из карточки студии на Яндекс Картах. Актуальную стоимость уточняйте у администратора.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap scores">
+    <div>
+      <h2 class="rv">Оценки пациентов</h2>
+      <div class="big"><span id="rate">0</span></div>
+      <div class="stars" id="stars"></div>
+      <p class="lead">264 отзыва на Яндекс Картах. Справа доля положительных упоминаний по темам.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Отзывы</h2>
+    <div class="revs" id="revs"></div>
+    <a class="src" href="https://yandex.ru/maps/org/ortodonticheskaya_studiya_leonida_gorbunova/1025988959/reviews/">Все 264 отзыва на Яндекс Картах →</a>
+  </div>
+</section>
+
+<section class="band contact" id="contacts">
+  <div class="wrap">
+    <h2 class="rv">Приходите на консультацию</h2>
+    <div class="cgrid">
+      <div class="info">
+        <div><div class="k">Адрес</div><div class="v">Проспект Тореза, 95</div><div class="k">Остановка «Поклонная Гора», 320 м · метро «Озерки», 1 км · парковка и велопарковка</div></div>
+        <div><div class="k">Телефон</div><div class="v"><a href="tel:+78123175576" style="text-decoration:none">+7 (812) 317-55-76</a></div></div>
+        <div><div class="k">Время работы</div><div class="open" id="open"><i></i><span></span></div><div class="hours" id="hours"></div></div>
+        <div class="map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=30.3127%2C60.0262%2C30.3307%2C60.0327&layer=mapnik&marker=60.029442%2C30.321709" title="Студия на карте" loading="lazy"></iframe></div>
+        <a class="k" style="color:#fff" href="https://yandex.ru/maps/org/ortodonticheskaya_studiya_leonida_gorbunova/1025988959/">Открыть в Яндекс Картах и построить маршрут →</a>
+      </div>
+      <form id="book" novalidate>
+        <h3>Запись к ортодонту</h3>
+        <p>Администратор перезвонит, ответит на вопросы и подберёт время.</p>
+        <label for="fn">Имя<input id="fn" autocomplete="name"></label>
+        <label for="fp">Телефон<input id="fp" type="tel" autocomplete="tel" placeholder="+7"></label>
+        <label for="fw">Пациент<select id="fw"><option>Взрослый</option><option>Ребёнок</option></select></label>
+        <label for="fs">Вопрос<select id="fs"></select></label>
+        <button class="btn" type="submit">Записаться</button>
+        <div class="ok" id="ok">Спасибо! Это демо-версия, заявка никуда не отправлена. На настоящем сайте администратор перезвонит вам.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Ортодонтическая студия Леонида Горбунова · просп. Тореза, 95, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- braces scene ---------- */
+/* front view of the upper arch: premolar, canine, lateral, central | central, lateral, canine, premolar */
+const KIND=['pm','ca','la','ce','ce','la','ca','pm'];
+const W=[60,74,84,104,104,84,74,60],H=[138,170,158,186,186,158,170,138],GAP=3;
+const rot=[-13,9,-11,7,-8,13,-10,11],dy=[14,-16,22,-8,14,-18,10,-12],dx=[8,-12,10,-5,7,-10,12,-8];
+const total=W.reduce((a,b)=>a+b,0)+GAP*7;let x0=500-total/2;
+const T=W.map((w,i)=>{const cx=x0+w/2;x0+=w+GAP;const off=(cx-500)/500;return{cx,w,h:H[i],k:KIND[i],top:78+off*off*46,sc:1-Math.abs(off)*.08}});
+const svg=$('#arch');
+/* crown outline from the gum line (y=0) to the incisal edge */
+const crown=(k,w,h)=>{const a=w/2;
+ if(k==='ce')return`M${-a} 0 C${-a} ${h*.45} ${-a*.98} ${h*.82} ${-a*.84} ${h*.95} Q${-a*.6} ${h*1.01} 0 ${h} Q${a*.6} ${h*1.01} ${a*.84} ${h*.95} C${a*.98} ${h*.82} ${a} ${h*.45} ${a} 0 C${a} ${-h*.22} ${a*.5} ${-h*.52} ${a*.08} ${-h*.6} Q0 ${-h*.63} ${-a*.08} ${-h*.6} C${-a*.5} ${-h*.52} ${-a} ${-h*.22} ${-a} 0Z`;
+ if(k==='la')return`M${-a} 0 C${-a} ${h*.45} ${-a*.96} ${h*.78} ${-a*.72} ${h*.94} Q${-a*.35} ${h*1.02} 0 ${h} Q${a*.35} ${h*1.02} ${a*.72} ${h*.94} C${a*.96} ${h*.78} ${a} ${h*.45} ${a} 0 C${a} ${-h*.22} ${a*.5} ${-h*.52} ${a*.08} ${-h*.6} Q0 ${-h*.63} ${-a*.08} ${-h*.6} C${-a*.5} ${-h*.52} ${-a} ${-h*.22} ${-a} 0Z`;
+ if(k==='ca')return`M${-a} 0 C${-a} ${h*.5} ${-a*.94} ${h*.76} ${-a*.6} ${h*.91} Q${-a*.2} ${h*1.0} 0 ${h*1.005} Q${a*.2} ${h*1.0} ${a*.6} ${h*.91} C${a*.94} ${h*.76} ${a} ${h*.5} ${a} 0 C${a} ${-h*.22} ${a*.5} ${-h*.52} ${a*.08} ${-h*.6} Q0 ${-h*.63} ${-a*.08} ${-h*.6} C${-a*.5} ${-h*.52} ${-a} ${-h*.22} ${-a} 0Z`;
+ return`M${-a} 0 C${-a} ${h*.5} ${-a*.92} ${h*.8} ${-a*.55} ${h*.93} Q${-a*.2} ${h*1.01} 0 ${h} Q${a*.2} ${h*1.01} ${a*.55} ${h*.93} C${a*.92} ${h*.8} ${a} ${h*.5} ${a} 0 C${a} ${-h*.22} ${a*.5} ${-h*.52} ${a*.08} ${-h*.6} Q0 ${-h*.63} ${-a*.08} ${-h*.6} C${-a*.5} ${-h*.52} ${-a} ${-h*.22} ${-a} 0Z`};
+/* scalloped gum cap riding on each tooth: zenith slightly toward the back */
+const gumCap=(w,h,i)=>{const a=w/2+3,z=i<4?-w*.06:w*.06,dip=h*.14;return`M${-a} -60 L${-a} ${dip} Q${-a*.55+z} ${-2} ${z} ${-2} Q${a*.55+z} ${-2} ${a} ${dip} L${a} -60Z`};
+const bracket=`<g class="brk"><rect x="-16" y="-12" width="32" height="24" rx="4" fill="url(#mt)" stroke="#6f7c90" stroke-width="1.4"/>
+<rect x="-14" y="-16" width="9" height="7" rx="2" fill="url(#mt)" stroke="#6f7c90"/><rect x="5" y="-16" width="9" height="7" rx="2" fill="url(#mt)" stroke="#6f7c90"/>
+<rect x="-14" y="9" width="9" height="7" rx="2" fill="url(#mt)" stroke="#6f7c90"/><rect x="5" y="9" width="9" height="7" rx="2" fill="url(#mt)" stroke="#6f7c90"/>
+<rect x="-17" y="-3" width="34" height="6" fill="#5f6b7d"/>
+<path d="M-11 -9 L9 -9" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/></g>`;
+svg.innerHTML=`<defs>
+<linearGradient id="en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d9bb"/><stop offset=".28" stop-color="#f3ead8"/><stop offset=".62" stop-color="#f8f5ee"/><stop offset=".88" stop-color="#e9eef2"/><stop offset="1" stop-color="#c3d2e0"/></linearGradient>
+<linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#7a6a52" stop-opacity=".38"/><stop offset=".2" stop-color="#7a6a52" stop-opacity="0"/><stop offset=".8" stop-color="#7a6a52" stop-opacity="0"/><stop offset="1" stop-color="#7a6a52" stop-opacity=".42"/></linearGradient>
+<radialGradient id="gl" cx=".38" cy=".42" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${T[3].top+30}"><stop offset="0" stop-color="#b44a5c"/><stop offset=".55" stop-color="#d9727f"/><stop offset=".85" stop-color="#ea929b"/><stop offset="1" stop-color="#f3aab1"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".5" stop-color="#b7c1cf"/><stop offset="1" stop-color="#8794a8"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<ellipse cx="500" cy="${T[3].top+T[3].h*.62}" rx="410" ry="120" fill="#06122a" opacity=".3" filter="url(#soft)"/>
+<g id="teeth">${T.map((t,i)=>{const c=crown(t.k,t.w,t.h);return`<g class="t"><g transform="scale(${t.sc})">
+<path d="${c}" fill="url(#en)"/><path d="${c}" fill="url(#side)"/><path d="${c}" fill="url(#gl)"/>
+<path d="${c}" fill="none" stroke="#b9a98d" stroke-width="1.2" opacity=".55"/>
+<g transform="translate(0 ${t.h*.54})">${bracket}</g></g></g>`}).join('')}</g>
+<path id="gumS" fill="none" stroke="#7a2234" stroke-width="7" stroke-linejoin="round" opacity=".18" transform="translate(0 3)"/><path id="gumP" fill="url(#gum)"/><path id="gumE" fill="none" stroke="#ffd0d4" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+<path id="wire" fill="none" stroke="#9aa6b8" stroke-width="5" stroke-linecap="round"/><path id="wire2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+<g id="ligs">${T.map(t=>`<g class="lg"><g transform="scale(${t.sc})"><rect x="-12" y="-12" width="24" height="24" rx="9" fill="none" stroke="#a5111a" stroke-width="5.5"/><rect x="-12" y="-12" width="24" height="24" rx="9" fill="none" stroke="#e8424a" stroke-width="2.4"/><path d="M-7 -10 Q0 -13 7 -10" stroke="#ffb3b6" stroke-width="1.6" fill="none"/></g></g>`).join('')}</g>`;
+const lg=[...svg.querySelectorAll('.lg')],tg=[...svg.querySelectorAll('.t')],wire=$('#wire'),wire2=$('#wire2');
+const gum=$('#gumP'),gumE=$('#gumE'),gumS=$('#gumS');
+const tf=(x,y,X,Y,a,sc)=>{const r=a*Math.PI/180,u=x*sc,v=y*sc;return[X+u*Math.cos(r)-v*Math.sin(r),Y+u*Math.sin(r)+v*Math.cos(r)]};
+const f=p=>p[0].toFixed(1)+" "+p[1].toFixed(1);
+const drawGum=st=>{let e="";let prevR=null;st.forEach(({t,i,X,Y,a})=>{const w=t.w/2+1.5,z=i<4?-t.w*.07:t.w*.07,dip=t.h*.17;
+ const Lc=tf(-w,dip,X,Y,a,t.sc),Zc=tf(z,-3,X,Y,a,t.sc),Rc=tf(w,dip,X,Y,a,t.sc),c1=tf(-w*.92,-1,X,Y,a,t.sc),c1b=tf(-w*.5+z,-4,X,Y,a,t.sc),c2=tf(w*.5+z,-4,X,Y,a,t.sc),c2b=tf(w*.92,-1,X,Y,a,t.sc);
+ if(!prevR)e+="M"+f([Lc[0]-26,Lc[1]-14])+" Q"+f([Lc[0]-6,Lc[1]-6])+" "+f(Lc);
+ else{const tip=[(prevR[0]+Lc[0])/2,Math.max(prevR[1],Lc[1])+9];e+=" Q"+f([tip[0],tip[1]-2])+" "+f(tip)+" Q"+f([tip[0],tip[1]-2])+" "+f(Lc)}
+ e+=" C"+f(c1)+" "+f(c1b)+" "+f(Zc)+" C"+f(c2)+" "+f(c2b)+" "+f(Rc);prevR=Rc});
+ e+=" Q"+f([prevR[0]+6,prevR[1]-6])+" "+f([prevR[0]+26,prevR[1]-14]);
+ const first=st[0],last=st[st.length-1];
+ gum.setAttribute("d",e+" C"+(last.X+70)+" "+(last.Y-20)+" 975 "+(last.Y-40)+" 960 -10 Q500 -80 40 -10 C25 "+(first.Y-40)+" "+(first.X-70)+" "+(first.Y-20)+" "+e.slice(1).split(" Q")[0].trim()+"Z");
+ gumE.setAttribute("d",e);gumS.setAttribute("d",e)};
+const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+const draw=p=>{const k=1-ease(p);const st=[];const pts=T.map((t,i)=>{const a=rot[i]*k,X=t.cx+dx[i]*k,Y=t.top+dy[i]*k;st.push({t,i,X,Y,a});tg[i].setAttribute('transform',`translate(${X} ${Y}) rotate(${a})`);const r=a*Math.PI/180,by=t.h*.54*t.sc;const px=X-Math.sin(r)*by,py=Y+Math.cos(r)*by;lg[i].setAttribute('transform',`translate(${px} ${py}) rotate(${a})`);return[px,py]});
+ let d=`M${pts[0][0]-30} ${pts[0][1]-4} L${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a+(c-a)*.5} ${b} ${a+(c-a)*.5} ${e} ${c} ${e}`}const L=pts[pts.length-1];d+=` L${L[0]+30} ${L[1]-4}`;wire.setAttribute('d',d);wire2.setAttribute('d',d);drawGum(st)};
+const sec=$('#top'),mon=$('#mon'),pbar=$('#pbar');
+const prog=()=>{if(reduce)return 1;const r=sec.getBoundingClientRect(),span=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/(span*.85)))};
+const ba=$('#ba'),af=$('#af'),seam=$('#seam');let photo=false;
+Promise.all([...ba.querySelectorAll('img')].map(im=>im.decode())).then(()=>{photo=true;ba.hidden=false;svg.style.display='none';lastP=-1;frame()}).catch(()=>{});
+let lastP=-1;const frame=()=>{const p=prog();if(Math.abs(p-lastP)>.0005){if(photo){const e=ease(p)*100;af.style.clipPath=`inset(0 ${100-e}% 0 0)`;seam.style.left=e+'%';seam.style.opacity=p>0&&p<1?1:0}else draw(p);mon.textContent=Math.round(p*18);pbar.style.width=p*100+'%';lastP=p}};
+draw(reduce?1:0);frame();
+
+/* ---------- content ---------- */
+const ic={
+ br:'<path d="M4 20h32"/><rect x="6" y="15" width="7" height="10" rx="2"/><rect x="16.5" y="15" width="7" height="10" rx="2"/><rect x="27" y="15" width="7" height="10" rx="2"/>',
+ kid:'<path d="M8 22c0-8 5-13 12-13s12 5 12 13"/><path d="M8 22h24M14 22v6M26 22v6M20 9V5"/>',
+ team:'<circle cx="13" cy="13" r="5"/><circle cx="27" cy="13" r="5"/><path d="M4 34c1-6 5-9 9-9s8 3 9 9M18 34c1-6 5-9 9-9s8 3 9 9"/>',
+ th:'<path d="M8 13c0-5 4-8 8-7 2 .3 3 1.2 4 1.2s2-1 4-1.2c4-1 8 2 8 7 0 4-2 6-2.6 10-.7 4-.8 8-2.4 11-1 2-2.5 2-3 0-.7-3-1-6-4-6s-3.3 3-4 6c-.5 2-2 2-3 0-1.6-3-1.7-7-2.4-11C10 19 8 17 8 13z"/>',
+ imp:'<path d="M12 4h16l-3 8H15z"/><path d="M15 12h10M16 17h8M17 22h6M17.5 27h5l-2.5 9"/>',
+ sh:'<path d="M20 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M31 27l1.2 3.8 3.8 1.2-3.8 1.2L31 37l-1.2-3.8L26 32l3.8-1.2z"/>'
+};
+const meth=[['br','Брекет-системы','Комплексное лечение прикуса у подростков и взрослых с контролем на каждом визите.'],['kid','Аппараты для детей','Расширяющие аппараты, которые создают место для постоянных зубов и направляют рост челюсти.'],['team','Междисциплинарные случаи','Ортодонт, хирург и ортопед планируют лечение вместе, когда одних брекетов мало.'],['th','Терапия и реставрация','Лечение кариеса, каналов и эстетическая реставрация формы зуба.'],['imp','Имплантация и протезирование','Коронки и импланты, когда зуб нужно восстановить после ортодонтии.'],['sh','Гигиена и отбеливание','Профессиональная чистка перед установкой брекетов и после снятия.']];
+$('#meth').innerHTML=meth.map(([k,t,d],i)=>`<article class="m rv" style="transition-delay:${(i%3)*.08}s"><svg viewBox="0 0 40 40">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const steps=[['Диагностика','Осмотр, снимки и фото, чтобы понять причину нарушения прикуса.'],['План лечения','Ортодонт показывает варианты, сроки и стоимость каждого этапа.'],['Подготовка','Санация и профессиональная гигиена перед установкой аппарата.'],['Активное лечение','Установка аппарата и контрольные визиты каждые 4–6 недель.'],['Ретенция','Ретейнеры закрепляют результат, чтобы зубы не вернулись на место.']];
+$('#sl').insertAdjacentHTML('beforeend',steps.map(([t,d],i)=>`<li style="--d:${i*.35}s"><h3>${t}</h3><p>${d}</p></li>`).join(''));
+
+const g=[['g38','Кабинет с красным автобусом','w'],['g37','Будки и стойка ресепшен','w'],['g41','Телефонная будка в холле',''],['g3','Кабинет терапии',''],['g36','Кабинет с видом на Лондон','w'],['g35','Синяя будка в кабинете',''],['g34','Кабинет хирургии','w'],['g11','Ресепшен',''],['g14','Коридор',''],['g48','Наша команда','w'],['g4','Вход в студию','w']];
+const strip=$('#strip');strip.innerHTML=g.map(([f,c,w])=>`<figure class="${w}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>strip.scrollBy({left:d*Math.min(strip.clientWidth*.75,620),behavior:reduce?'auto':'smooth'});
+$('#sp').onclick=()=>step(-1);$('#sn').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let drag=null;strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:strip.scrollLeft};strip.style.scrollSnapType='none';strip.style.cursor='grabbing'});
+addEventListener('pointermove',e=>{if(drag)strip.scrollLeft=drag.s-(e.clientX-drag.x)});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;strip.style.scrollSnapType='';strip.style.cursor=''});
+
+const prices=[['Лечение среднего кариеса, 4 поверхности',12500],['Эстетическая реставрация, исправление формы зуба, 3 поверхности',12500],['Восстановление депульпированного зуба, разрушенного до 50%',12500]];
+$('#plist').innerHTML=prices.map(([t,p])=>`<div class="prow rv"><h3>${t}</h3><div class="pr">${p.toLocaleString('ru-RU')} ₽</div></div>`).join('');
+
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>';
+$('#stars').innerHTML=star.repeat(5);
+const sc=[['Детская стоматология',100,24],['Оборудование',100,19],['Интерьер',100,17],['Чистота',100,16],['Удаление зубов',95,24],['Качество лечения',93,146],['Чистка зубов',93,40],['Брекеты',84,41],['Исправление прикуса',82,50]];
+const pl=n=>n%10==1&&n%100!=11?'отзыв':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'отзыва':'отзывов';
+$('#bars').innerHTML=sc.map(([t,p,n])=>`<div class="br"><div class="h"><span>${t} <small>· ${n} ${pl(n)}</small></span><span>${p}%</span></div><div class="tr"><i data-w="${p}"></i></div></div>`).join('');
+
+const revs=[
+ ['Юлия','26 сентября','Наблюдаемся в этой клинике с ребёнком уже год у стоматолога и ортодонта. Выбрали её по рекомендации моего стоматолога как лучшую клинику для лечения кариеса и изменения прикуса у детей. После диагностики и снимков ортодонт рекомендовал аппарат для расширения верхней челюсти, каждые месяц-полтора приезжаем на контрольный осмотр.'],
+ ['Руниза Скорнякова','5 октября','Хочу выразить огромную благодарность всей команде за мою улыбку! Проходила здесь комплексное ортодонтическое лечение на брекет-системе, плюс работа хирургов и ортопеда. Результат превзошёл все мои ожидания! Теперь это наша семейная клиника, муж и сын тоже проходят лечение здесь.'],
+ ['Рузиля Н.','28 июня','Обратилась по рекомендации ортопеда из другой клиники, он направил меня к Бевза Алине Альбертовне как к стоматологу-терапевту-реставратору. Лечение почти окончено, заменила пломбы на 11 зубах, результатом довольна. Планирую и дальше посещать этого врача.']
+];
+$('#revs').innerHTML=revs.map(([n,d,t],i)=>`<article class="rev rv" style="transition-delay:${i*.1}s"><div class="stars" style="margin:0">${star.replace('<svg','<svg style="width:18px;height:18px"').repeat(5)}</div><blockquote>${esc(t)}</blockquote><div class="who"><div class="av">${esc(n[0])}</div><div>${esc(n)}<small>${esc(d)} · Яндекс Карты</small></div></div></article>`).join('');
+
+const days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const now=new Date(),td=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+$('#hours').innerHTML=days.map((d,i)=>`<span class="${i==td?'today':''}">${d}</span><span class="${i==td?'today':''}">10:00–20:00</span>`).join('');
+const op=$('#open'),isOpen=hr>=10&&hr<20;op.classList.toggle('closed',!isOpen);op.querySelector('span').textContent=isOpen?'Сейчас открыто, до 20:00':'Сейчас закрыто, откроемся в 10:00';
+
+$('#fs').innerHTML=['Консультация ортодонта','Брекеты','Аппарат для ребёнка','Лечение кариеса','Реставрация','Гигиена'].map(t=>`<option>${t}</option>`).join('');
+$('#book').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn'),p=$('#fp');if(!n.value.trim()){n.focus();return}if(p.value.replace(/\D/g,'').length<10){p.focus();return}$('#ok').classList.add('show')});
+
+/* ---------- reveal, counters, scroll ---------- */
+const countTo=(el,to,dec,suf='',D=1500)=>{if(reduce){el.textContent=to.toFixed(dec).replace('.',',')+suf;return}const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/D),e=1-(1-q)**3;el.textContent=(to*e).toFixed(dec).replace('.',',')+suf;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('on');if(el.dataset.to)countTo(el,+el.dataset.to,+(el.dataset.dec||0),el.dataset.suf||'');if(el.id==='rate')countTo(el,5,1);if(el.id==='bars')el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(el)}),{threshold:.2});
+document.querySelectorAll('.rv,[data-to],#rate,#bars,#sl').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('on')),6000);
+
+const nav=$('#nav');let ticking=false;
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
+addEventListener('resize',frame);
+}
+</script>
+</body>
+</html>
