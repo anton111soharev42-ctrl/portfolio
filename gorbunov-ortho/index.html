@@ -316,7 +316,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- braces scene ---------- */
 /* front view of the upper arch: premolar, canine, lateral, central | central, lateral, canine, premolar */
 const KIND=['pm','ca','la','ce','ce','la','ca','pm'];
-const W=[60,74,84,104,104,84,74,60],H=[138,170,158,186,186,158,170,138],GAP=3;
+const W=[60,74,84,104,104,84,74,60],H=[112,138,128,150,150,128,138,112],GAP=3;
 const rot=[-13,9,-11,7,-8,13,-10,11],dy=[14,-16,22,-8,14,-18,10,-12],dx=[8,-12,10,-5,7,-10,12,-8];
 const total=W.reduce((a,b)=>a+b,0)+GAP*7;let x0=500-total/2;
 const T=W.map((w,i)=>{const cx=x0+w/2;x0+=w+GAP;const off=(cx-500)/500;return{cx,w,h:H[i],k:KIND[i],top:78+off*off*46,sc:1-Math.abs(off)*.08}});
