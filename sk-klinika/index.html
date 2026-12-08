@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СК-клиника — медицинский центр у Выборгской</title>
+<meta name="claude:search" content="Демо-сайт медицинского центра СК-клиника на Тобольской улице: при прокрутке луч УЗИ-датчика проходит по веерному экрану и проявляет четыре направления — стоматологию, гинекологию, эндокринологию и диагностику. Монограмма SK рисуется линией, прайс с фильтром по направлениям, кольца оценок, галерея интерьера с мраморным полом и контакты. Мраморно-белый с графитом и бордовым лендинг с моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a boutique multi-specialty clinic: composed, exact, quietly premium
+   IDEA   one place that looks inside: diagnostics first, then treatment
+   PICTURE a real ultrasound sector screen; scrolling sweeps the probe beam and grey speckle resolves into a tooth, an ovary, a thyroid, a kidney: the four directions
+   COLOUR marble white #f4f2ee, graphite #1c1c1e, burgundy #6d1f2b (the entrance door), brass #b3925c (the door plaque)
+   TYPE   Cormorant Garamond 500/600 display (the thin serif of the SK logo) + Golos Text
+   LAYOUT hero with line-drawn SK monogram and arched photo; pinned scan screen with direction panel; price list with filters; score rings; reviews; drag gallery; contacts */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#111112);--ink:light-dark(#1c1c1e,#efece6);--mut:light-dark(#6c6a66,#a29f99);--card:light-dark(#fbfaf7,#1a1a1c);--line:light-dark(#e2ddd4,#2c2b2a);--bur:light-dark(#6d1f2b,#c8606f);--bur-s:#6d1f2b;--brass:#b3925c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,64px)}
+h3{font-size:28px;font-weight:600}
+.band{padding:clamp(60px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:0 0 16px}
+.lead{color:var(--mut);max-width:56ch;margin:18px 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;background:var(--bur-s);color:#fff;font:600 16px "Golos Text",sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s;z-index:-1}
+.btn:hover::after{transform:translateX(100%)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:16px max(5vw,16px);transition:background .3s,padding .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding-block:10px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font:600 22px "Cormorant Garamond",serif;letter-spacing:.04em;display:block;line-height:1}
+.logo small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--ink)}
+nav .tel{font-weight:600;white-space:nowrap;text-decoration:none}
+@media(max-width:940px){nav .links{display:none}nav .tel{margin-left:auto}}
+@media(max-width:420px){nav .tel{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px max(5vw,16px) 60px;display:grid;align-items:center;overflow:hidden}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px 72px;align-items:center;position:relative}
+.mono{position:absolute;right:-4vw;top:50%;width:min(62vw,820px);transform:translateY(-50%);opacity:.9;pointer-events:none}
+.mono text{font:500 560px "Cormorant Garamond",serif;fill:none;stroke:var(--line);stroke-width:2.2;stroke-dasharray:2600;stroke-dashoffset:2600;animation:dr 3.6s cubic-bezier(.6,0,.2,1) .3s forwards}
+.mono text+text{animation-delay:.9s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.hero h1{font-size:clamp(46px,6.4vw,96px)}
+.hero h1 em{font-style:italic;color:var(--bur)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.badge{position:absolute;left:-28px;bottom:40px;background:var(--card);border:1px solid var(--line);padding:16px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+.badge b{font:600 44px/1 "Cormorant Garamond",serif}
+.badge span{font-size:13px;color:var(--mut);line-height:1.35}
+.badge i{font-style:normal;color:var(--brass);letter-spacing:2px;display:block}
+.prize{position:absolute;right:-14px;top:36px;background:var(--bur-s);color:#fff;padding:12px 16px;font-size:13px;line-height:1.3;transform:rotate(3deg)}
+.prize b{display:block;font:600 20px "Cormorant Garamond",serif}
+.up{opacity:0;transform:translateY(26px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:420px;width:100%;margin:0 auto}.badge{left:0}.prize{right:0}.mono{width:110vw;right:-30vw;top:30%;opacity:.6}}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font:500 26px "Cormorant Garamond",serif}
+.ticker div{display:inline-flex;gap:48px;padding-right:48px;animation:tk 40s linear infinite}
+.ticker span::after{content:"✦";color:var(--brass);margin-left:48px;font-size:16px;vertical-align:middle}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+/* scan */
+.scan{position:relative;height:420vh;background:#0b0b0c;color:#e9e6e0}
+.scan .pin{position:sticky;top:0;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 64px;align-items:center;padding:84px max(5vw,16px) 36px;max-width:1400px;margin:0 auto}
+.screen{position:relative;aspect-ratio:4/3;max-height:calc(100svh - 140px);width:100%;justify-self:center;border:1px solid #2a2a2c;background:#000}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;inset:0;font:500 11px/1.4 ui-monospace,Consolas,monospace;color:#8a8780;pointer-events:none;letter-spacing:.06em}
+.hud .tl{position:absolute;left:12px;top:10px}.hud .tr{position:absolute;right:12px;top:10px;text-align:right}
+.hud .bl{position:absolute;left:12px;bottom:10px}.hud .br{position:absolute;right:12px;bottom:10px;text-align:right}
+.hud b{color:#e9e6e0;font-weight:500}
+.depth{position:absolute;right:14px;top:12%;bottom:8%;width:10px;border-left:1px solid #3a3936}
+.depth i{position:absolute;left:0;width:6px;border-top:1px solid #6c6a64}
+.info{position:relative;min-height:420px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step .num{font:500 14px ui-monospace,Consolas,monospace;color:var(--brass);letter-spacing:.1em}
+.step h3{font-size:clamp(40px,4.6vw,64px);font-weight:500;margin:10px 0 14px;color:#fff}
+.step p{color:#a8a49c;margin:0 0 20px;max-width:44ch}
+.step ul{list-style:none;margin:0;padding:0;border-top:1px solid #2a2a2c}
+.step li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #2a2a2c;font-size:15px}
+.step li b{font-weight:500;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
+.dots{position:absolute;left:0;bottom:-46px;display:flex;gap:10px}
+.dots i{width:28px;height:2px;background:#3a3936;transition:background .4s}
+.dots i.on{background:var(--brass)}
+@media(max-width:900px){.scan .pin{grid-template-columns:1fr;align-content:start;padding-top:74px;gap:18px}.screen{max-height:38svh;aspect-ratio:auto;height:38svh}.info{min-height:330px}.step h3{font-size:38px;margin:4px 0 8px}.step p{font-size:15px;margin-bottom:12px}.step li{padding:7px 0;font-size:14px}.dots{display:none}}
+
+/* prices */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 26px}
+.filters button{font:500 15px "Golos Text",sans-serif;padding:10px 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);animation:row .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.row small{display:block;color:var(--mut);font-size:13px;letter-spacing:.04em}
+.row b{font:600 24px "Cormorant Garamond",serif;white-space:nowrap;font-variant-numeric:lining-nums}
+@keyframes row{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.plist{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+
+/* scores */
+.scores{background:var(--card);border-block:1px solid var(--line)}
+.rings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:48px}
+.ring{text-align:center}
+.ring svg{width:100%;max-width:140px;margin:0 auto;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--bur);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.ring div{position:relative;margin-top:-92px;height:92px}
+.ring b{font:600 34px/1 "Cormorant Garamond",serif;display:block;margin-top:-4px}
+.ring span{display:block;margin-top:44px;font-size:15px}
+.ring small{color:var(--mut);font-size:13px}
+@media(max-width:980px){.rings{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}}
+@media(max-width:520px){.rings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.rev{padding:30px 30px 10px 0;border-right:1px solid var(--line);margin-right:30px}
+.rev:last-child{border-right:0;margin-right:0}
+.rev q{font:500 23px/1.35 "Cormorant Garamond",serif;quotes:"«" "»";display:block}
+.rev p{color:var(--mut);font-size:14px;margin:18px 0 0}
+.rev p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.revs{grid-template-columns:1fr}.rev{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-right:0}}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:8px max(5vw,16px) 24px;margin-top:40px;cursor:grab;scrollbar-width:thin}
+.gal.drag{cursor:grabbing;scroll-snap-type:none}
+.gal figure{flex:none;margin:0;scroll-snap-align:start;width:clamp(240px,30vw,420px)}
+.gal figure.w{width:clamp(300px,44vw,620px)}
+.gal img{width:100%;height:clamp(300px,40vw,520px);object-fit:cover;pointer-events:none;filter:grayscale(.15)}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.feat span{border:1px solid var(--line);padding:8px 16px;font-size:15px;background:var(--card)}
+
+/* contacts */
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:26px 0 6px}
+.big-tel{font:600 clamp(30px,3.4vw,44px) "Cormorant Garamond",serif;text-decoration:none}
+.open{display:flex;align-items:center;gap:8px;font-weight:500}
+.open i{width:8px;height:8px;border-radius:50%;background:#3d9a6a;animation:pl 2s infinite}
+.open.off i{background:var(--bur);animation:none}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(61,154,106,.6)}70%{box-shadow:0 0 0 10px rgba(61,154,106,0)}100%{box-shadow:0 0 0 0 rgba(61,154,106,0)}}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 28px;margin-top:8px;font-size:16px}
+.hours .today{color:var(--bur);font-weight:600}
+.metro{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:4px}
+.metro span{display:flex;align-items:center;gap:8px}
+.metro i{width:22px;height:22px;border-radius:50%;background:#d6262e;color:#fff;font:600 12px/22px "Golos Text";text-align:center;font-style:normal}
+.metro i.b{background:var(--ink);color:var(--bg)}
+.map{margin-top:26px;border:1px solid var(--line);height:300px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.small{font-size:14px;color:var(--mut);margin-top:10px}
+form{background:var(--card);border:1px solid var(--line);padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-self:start}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+input,select,textarea{font:16px "Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:0;border-bottom:1px solid var(--line);padding:12px 2px;width:100%;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--bur)}
+textarea{min-height:80px;resize:vertical}
+form .btn{width:100%}
+.ok{display:none;padding:14px;background:color-mix(in srgb,var(--brass) 22%,transparent);font-weight:500}
+form.sent .ok{display:block}
+@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
+
+footer{background:#0b0b0c;color:#8d8a84;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}.mono text{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="3" y="31" font-family="Cormorant Garamond,serif" font-size="32" font-weight="600" fill="currentColor">SK</text></svg><span><b>СК-клиника</b><small>медицинский центр</small></span></a>
+  <div class="links"><a href="#scan">Направления</a><a href="#prices">Цены</a><a href="#scores">Отзывы</a><a href="#contacts">Контакты</a></div>
+  <a class="tel" href="tel:+79214187809">+7 (921) 418-78-09</a>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="mono" viewBox="0 0 900 640" aria-hidden="true"><text x="20" y="520">S</text><text x="330" y="560">K</text></svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow up">Медицинский центр у метро Выборгская</p>
+      <h1 class="up" style="--d:.15s">Сначала&nbsp;— <em>увидеть</em>, потом&nbsp;— лечить</h1>
+      <p class="lead up" style="--d:.3s">Стоматология, гинекология, эндокринология и УЗИ-диагностика на Тобольской улице. Анализы и исследования в одном здании с врачами. Каждый день с 9:00 до 21:00.</p>
+      <div class="cta up" style="--d:.45s"><a class="btn" href="#contacts">Записаться на приём</a><a class="btn ghost" href="#scan">Направления</a></div>
+    </div>
+    <div class="up" style="--d:.35s;position:relative">
+      <div class="arch"><img src="img/s3.jpg" alt="Стойка администратора с логотипом SK на фоне большого панно"></div>
+      <div class="badge"><b>5,0</b><span><i>★★★★★</i>308 оценок<br>на Яндекс Картах</span></div>
+      <div class="prize"><b>Хорошее место</b>Яндекс Карты · 2026</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>Стоматология</span><span>Гинекология</span><span>Эндокринология</span><span>УЗИ-диагностика</span><span>Анализы</span><span>Детский кабинет</span><span>Онлайн-консультации</span></div><div><span>Стоматология</span><span>Гинекология</span><span>Эндокринология</span><span>УЗИ-диагностика</span><span>Анализы</span><span>Детский кабинет</span><span>Онлайн-консультации</span></div></div>
+
+<section class="scan" id="scan" aria-label="Четыре направления клиники">
+  <div class="pin">
+    <div class="screen" aria-hidden="true">
+      <canvas id="us" width="320" height="240"></canvas>
+      <div class="hud">
+        <div class="tl"><b>SK CLINICA</b><br>Тобольская, 1</div>
+        <div class="tr" id="hudR"><b>3.5 MHz</b><br>GAIN 62 · DR 70</div>
+        <div class="depth" id="depth"></div>
+        <div class="bl" id="hudL">B-MODE<br><b id="mode">01 · СТОМАТОЛОГИЯ</b></div>
+        <div class="br">FPS <b id="fps">24</b></div>
+      </div>
+    </div>
+    <div class="info" id="info">
+      <article class="step on"><div class="num">01 / 04 · Стоматология</div><h3>От пломбы до импланта</h3><p>Терапия, хирургия, ортопедия, брекеты и элайнеры. Врача-ортодонта в отзывах хвалят за план лечения под конкретного пациента.</p>
+        <ul><li>Консультация стоматолога-терапевта<b>1 500 ₽</b></li><li>Профгигиена всей полости рта<b>10 000 ₽</b></li><li>Имплант Straumann<b>70 000 ₽</b></li><li>Отбеливание ZOOM 4<b>45 000 ₽</b></li></ul></article>
+      <article class="step"><div class="num">02 / 04 · Гинекология</div><h3>Женское здоровье и акушерство</h3><p>Акушер-гинеколог и гинеколог-эндокринолог. Осмотр, кольпоскопию и УЗИ малого таза можно пройти в одной клинике.</p>
+        <ul><li>Первичная консультация гинеколога<b>7 000 ₽</b></li><li>Повторная консультация<b>6 500 ₽</b></li><li>Кольпоскопия<b>4 200 ₽</b></li><li>УЗИ органов малого таза<b>3 200 ₽</b></li></ul></article>
+      <article class="step"><div class="num">03 / 04 · Эндокринология</div><h3>Гормоны, вес, щитовидная железа</h3><p>Принимает эндокринолог, кандидат медицинских наук. В клинике работает и диетолог.</p>
+        <ul><li>Первичная консультация эндокринолога, к.м.н.<b>15 000 ₽</b></li><li>Повторная консультация<b>10 000 ₽</b></li><li>УЗИ щитовидной железы комплексное<b>3 000 ₽</b></li></ul></article>
+      <article class="step"><div class="num">04 / 04 · Диагностика</div><h3>УЗИ и анализы на месте</h3><p>УЗИ-кабинет и забор крови на анализы — без поездок в другие лаборатории.</p>
+        <ul><li>УЗИ брюшной полости комплексное<b>5 000 ₽</b></li><li>УЗИ сосудов нижних конечностей<b>6 500 ₽</b></li><li>УЗИ печени<b>1 500 ₽</b></li><li>Забор крови<b>300 ₽</b></li></ul></article>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <p class="eyebrow rv">Цены</p>
+    <h2 class="rv">Прайс без звёздочек</h2>
+    <p class="lead rv">Выборка из прайса клиники на Яндекс Картах (обновлён 27 октября). Точную стоимость лечения врач называет после консультации.</p>
+    <div class="filters rv" id="filters"></div>
+    <div class="plist" id="plist"></div>
+    <p class="note">Оплата наличными, картой, по QR-коду, банковским переводом. Есть подарочные сертификаты.</p>
+  </div>
+</section>
+
+<section class="band scores" id="scores">
+  <div class="wrap">
+    <p class="eyebrow rv">194 отзыва · 5,0</p>
+    <h2 class="rv">Что пациенты отмечают чаще всего</h2>
+    <div class="rings" id="rings"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow rv">Отзывы</p>
+    <h2 class="rv">«Пояснения каждого шага, чтобы не было волнительно»</h2>
+    <div class="revs">
+      <article class="rev rv"><q>Высокий профессионализм специалиста и личностные качества врача: доброта, отзывчивость, пояснения каждого шага. Имплант и коронку поставили быстро и безболезненно.</q><p><b>Илюза</b> · 25 июня · стоматология</p></article>
+      <article class="rev rv" style="--d:.1s"><q>Врач действительно ищет решение, которое подходит конкретно мне, а не предлагает стандартный вариант. Рада, что решилась на брекеты именно здесь.</q><p><b>Кристина</b> · 12 сентября · ортодонтия</p></article>
+      <article class="rev rv" style="--d:.2s"><q>Настолько знающий и чуткий, заботливый врач — таких ещё нужно поискать. Благодаря ей всё идёт в лучшую сторону.</q><p><b>Арина</b> · 20 июля · эндокринология</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-inline:0;padding-top:0">
+  <div class="wrap" style="padding-inline:max(5vw,16px);max-width:calc(1240px + 2*max(5vw,16px))">
+    <p class="eyebrow rv">Клиника</p>
+    <h2 class="rv">Мрамор, тишина и белые кабинеты</h2>
+    <div class="feat rv" style="margin-top:22px"><span>Детский кабинет</span><span>Онлайн-консультации</span><span>Капельницы и уколы</span><span>Предварительная запись</span><span>Wi-Fi</span></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Фото клиники, прокрутите вбок">
+    <figure class="w"><img src="img/s2.jpg" alt="Холл с мраморным полом, креслами и панно" loading="lazy"><figcaption>Холл</figcaption></figure>
+    <figure><img src="img/s1.jpg" alt="Зона ожидания с креслами и растениями" loading="lazy"><figcaption>Зона ожидания</figcaption></figure>
+    <figure class="w"><img src="img/s13.jpg" alt="Стоматологический кабинет с креслом и монитором" loading="lazy"><figcaption>Стоматологический кабинет</figcaption></figure>
+    <figure class="w"><img src="img/s15.jpg" alt="Второй стоматологический кабинет" loading="lazy"><figcaption>Хирургия и терапия</figcaption></figure>
+    <figure class="w"><img src="img/s14.jpg" alt="Кабинет врача с УЗИ-аппаратом" loading="lazy"><figcaption>Кабинет приёма</figcaption></figure>
+    <figure><img src="img/s16.jpg" alt="УЗИ-аппарат" loading="lazy"><figcaption>УЗИ-диагностика</figcaption></figure>
+    <figure><img src="img/s17.jpg" alt="Стерильные инструменты" loading="lazy"><figcaption>Инструменты</figcaption></figure>
+    <figure><img src="img/s5.jpg" alt="Холл и коридор к кабинетам" loading="lazy"><figcaption>Коридор</figcaption></figure>
+    <figure class="w"><img src="img/s20.jpg" alt="Фасад здания с вывеской СК-клиника" loading="lazy"><figcaption>Вход с Тобольской улицы</figcaption></figure>
+  </div>
+</section>
+
+<section class="band ct" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Контакты</p>
+      <h2 class="rv">Тобольская улица, 1</h2>
+      <div class="k">Телефон</div><a class="big-tel" href="tel:+79214187809">+7 (921) 418-78-09</a>
+      <div class="k">Адрес</div><div>Санкт-Петербург, Тобольская ул., 1, подъезд 1</div>
+      <div class="k">Как добраться</div><div class="metro"><span><i>М</i>Выборгская — 530 м</span><span><i class="b">◎</i>«Улица Смолячкова» — 171 м</span></div>
+      <div class="k">Время работы</div><div class="open" id="open"><i></i><span></span></div><div class="hours" id="hours"></div>
+      <div class="map"><iframe title="СК-клиника на карте" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.3321%2C59.9690%2C30.3501%2C59.9756&amp;layer=mapnik&amp;marker=59.972298%2C30.341143"></iframe></div>
+      <p class="small"><a href="https://yandex.ru/maps/org/188079948562" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></p>
+    </div>
+    <form id="book" novalidate>
+      <h3>Запись на приём</h3>
+      <label>Имя<input name="n" autocomplete="name" required></label>
+      <label>Телефон<input name="p" type="tel" autocomplete="tel" required placeholder="+7"></label>
+      <label>Направление<select name="d"><option>Стоматология</option><option>Гинекология</option><option>Эндокринология</option><option>УЗИ-диагностика</option><option>Анализы</option></select></label>
+      <label>Удобное время<select name="t"><option>Утро, 9–12</option><option>День, 12–17</option><option>Вечер, 17–21</option></select></label>
+      <label>Комментарий<textarea name="c"></textarea></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div class="ok" role="status">Спасибо! Это демо-форма — заявка никуда не отправлена.</div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>СК-клиника · Тобольская ул., 1, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах.</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.rv,.ring').forEach(el=>el.classList.add('in')),6000);
+
+/* prices */
+const P=[['Стоматология','Консультация стоматолога-терапевта',1500],['Стоматология','Консультация стоматолога-хирурга с планом лечения',1500],['Стоматология','Консультация ортодонта',3000],['Стоматология','Профессиональная гигиена всей полости рта',10000],['Стоматология','Удаление зуба простое',3500],['Стоматология','Удаление зуба сложное',6000],['Стоматология','Лечение пульпита, одноканальный зуб',18000],['Стоматология','Эстетико-функциональная реставрация зуба',15000],['Стоматология','Имплант Any One (Корея)',35000],['Стоматология','Имплант Straumann',70000],['Стоматология','Металлическая брекет-система',190000],['Стоматология','Керамическая брекет-система',230000],['Стоматология','Лечение на элайнерах',450000],['Стоматология','Отбеливание ZOOM 4',45000],
+['Гинекология','Первичная консультация гинеколога',7000],['Гинекология','Повторная консультация гинеколога',6500],['Гинекология','Кольпоскопия',4200],
+['Эндокринология','Первичная консультация эндокринолога, к.м.н.',15000],['Эндокринология','Повторная консультация эндокринолога, к.м.н.',10000],
+['Диагностика','УЗИ щитовидной железы комплексное',3000],['Диагностика','УЗИ брюшной полости комплексное',5000],['Диагностика','УЗИ органов малого таза',3200],['Диагностика','УЗИ сосудов нижних конечностей',6500],['Диагностика','УЗИ печени',1500],['Диагностика','Забор крови',300]];
+const cats=['Все','Стоматология','Гинекология','Эндокринология','Диагностика'];
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
+const fl=$('#filters'),pl=$('#plist');
+fl.innerHTML=cats.map((c,i)=>'<button type="button" aria-pressed="'+(i==0)+'">'+c+'</button>').join('');
+const show=c=>{const rows=P.filter(p=>c=='Все'||p[0]==c);pl.innerHTML=rows.map((p,i)=>'<div class="row" style="--d:'+Math.min(i*.035,.5)+'s"><span>'+p[1]+(c=='Все'?'<small>'+p[0]+'</small>':'')+'</span><b>'+fmt(p[2])+'</b></div>').join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));show(b.textContent)});
+show('Все');
+
+/* rings */
+const R=[['Персонал',98,186],['Качество лечения',99,116],['Чистота',100,26],['Время ожидания',94,18],['Анализы',100,15],['Интерьер',100,14]];
+const rg=$('#rings');rg.innerHTML=R.map((r,i)=>'<div class="ring rv" style="--d:'+(i*.08)+'s"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" style="--d:'+(.2+i*.08)+'s"/></svg><div><b>'+r[1]+'%</b></div><span>'+r[0]+'</span><small>'+r[2]+' отзывов</small></div>').join('');
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...rg.children].indexOf(e.target);e.target.querySelector('.fg').style.strokeDashoffset=283*(1-R[i][1]/100);e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.3});
+[...rg.children].forEach(el=>rio.observe(el));
+setTimeout(()=>[...rg.children].forEach((el,i)=>el.querySelector('.fg').style.strokeDashoffset=283*(1-R[i][1]/100)),6000);
+
+/* drag gallery */
+const gal=$('#gal');let gx=null,gs=0;
+gal.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;gx=e.clientX;gs=gal.scrollLeft;gal.classList.add('drag');gal.setPointerCapture(e.pointerId)});
+gal.addEventListener('pointermove',e=>{if(gx!==null)gal.scrollLeft=gs-(e.clientX-gx)});
+['pointerup','pointercancel'].forEach(t=>gal.addEventListener(t,()=>{gx=null;gal.classList.remove('drag')}));
+
+/* hours, Moscow time */
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const now=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*6e4),td=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+$('#hours').innerHTML=days.map((d,i)=>'<span class="'+(i==td?'today':'')+'">'+d+'</span><span class="'+(i==td?'today':'')+'">09:00–21:00</span>').join('');
+const isOpen=mins>=540&&mins<1260;$('#open').classList.toggle('off',!isOpen);$('#open span').textContent=isOpen?'Открыто до 21:00':(mins<540?'Откроется сегодня в 9:00':'Откроется завтра в 9:00');
+$('#book').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+
+/* ---------- ultrasound scan ---------- */
+const cv=$('#us'),cx=cv.getContext('2d'),CW=320,CH=240,AX=160,AY=6,R0=26,R1=230,SPAN=0.72;
+$('#depth').innerHTML=Array.from({length:9},(_,i)=>'<i style="top:'+(i*12.5)+'%"></i>').join('');
+/* polar lookup + base noise */
+const N=CW*CH,ang=new Float32Array(N),rad=new Float32Array(N),inFan=new Uint8Array(N);
+for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){const i=y*CW+x,dx=x-AX,dy=y-AY,r=Math.hypot(dx,dy),a=Math.atan2(dx,dy);rad[i]=r;ang[i]=a;inFan[i]=r>R0&&r<R1&&Math.abs(a)<SPAN?1:0}
+const noise=new Float32Array(N*2);for(let i=0;i<noise.length;i++){const u=Math.random();noise[i]=Math.pow(u,2.2)}
+/* masks: background 0.42, bright 1, dark 0 */
+const mk=draw=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');g.fillStyle='rgb(107,107,107)';g.fillRect(0,0,CW,CH);g.save();draw(g);g.restore();
+ const d=g.getImageData(0,0,CW,CH).data,m=new Float32Array(N);for(let i=0;i<N;i++)m[i]=d[i*4]/255;return m};
+const W1='#fff',K='#000';
+const masks=[
+ mk(g=>{/* molar: crown + two roots, pulp chamber dark */g.translate(160,128);g.fillStyle=W1;g.beginPath();g.moveTo(-44,-52);g.bezierCurveTo(-48,-78,-20,-80,-10,-70);g.bezierCurveTo(0,-82,14,-82,22,-70);g.bezierCurveTo(36,-82,52,-70,46,-48);g.bezierCurveTo(46,-20,40,-6,36,6);g.bezierCurveTo(34,40,30,70,20,84);g.bezierCurveTo(14,90,8,80,8,60);g.bezierCurveTo(8,40,4,24,0,22);g.bezierCurveTo(-6,24,-8,40,-10,60);g.bezierCurveTo(-12,84,-24,90,-30,78);g.bezierCurveTo(-38,56,-40,30,-40,6);g.bezierCurveTo(-46,-8,-44,-30,-44,-52);g.fill();
+  g.fillStyle='rgb(70,70,70)';g.beginPath();g.moveTo(-16,-30);g.quadraticCurveTo(-8,-40,0,-32);g.quadraticCurveTo(8,-40,16,-30);g.quadraticCurveTo(18,-14,10,-6);g.quadraticCurveTo(0,-2,-10,-6);g.quadraticCurveTo(-18,-14,-16,-30);g.fill();g.strokeStyle='rgb(70,70,70)';g.lineCap='round';g.lineWidth=4;g.beginPath();g.moveTo(-8,-6);g.quadraticCurveTo(-16,30,-22,70);g.moveTo(8,-6);g.quadraticCurveTo(14,30,16,70);g.stroke();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=5;g.beginPath();g.moveTo(-44,-52);g.bezierCurveTo(-48,-78,-20,-80,-10,-70);g.bezierCurveTo(0,-82,14,-82,22,-70);g.bezierCurveTo(36,-82,52,-70,46,-48);g.stroke()}),
+ mk(g=>{/* ovary with dark follicles */g.translate(160,130);g.rotate(-.18);g.fillStyle='rgb(200,200,200)';g.beginPath();g.ellipse(0,0,78,52,0,0,Math.PI*2);g.fill();g.fillStyle=K;[[-38,-10,15],[-8,18,12],[22,-18,19],[44,14,11],[-30,26,9],[6,-30,8],[0,0,7]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()});g.strokeStyle=W1;g.lineWidth=4;g.beginPath();g.ellipse(0,0,78,52,0,0,Math.PI*2);g.stroke()}),
+ mk(g=>{/* thyroid: two lobes and isthmus, trachea shadow */g.translate(160,120);g.fillStyle='rgb(215,215,215)';g.beginPath();g.ellipse(-52,4,34,62,.25,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(52,4,34,62,-.25,0,Math.PI*2);g.fill();g.fillRect(-40,18,80,22);g.fillStyle='rgb(30,30,30)';g.fillRect(-22,-2,44,140);g.strokeStyle=W1;g.lineWidth=6;g.beginPath();g.arc(0,4,24,Math.PI*1.08,-Math.PI*.08);g.stroke();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;[-1,1].forEach(k=>{g.beginPath();g.ellipse(52*k,4,34,62,-.25*k,0,Math.PI*2);g.stroke()})}),
+ mk(g=>{/* kidney: bean with bright sinus */g.translate(160,128);g.rotate(.35);g.fillStyle='rgb(40,40,40)';g.beginPath();g.moveTo(-70,0);g.bezierCurveTo(-74,-60,-10,-66,30,-50);g.bezierCurveTo(70,-34,78,10,56,36);g.bezierCurveTo(40,54,20,40,6,30);g.bezierCurveTo(-6,22,-18,38,-36,48);g.bezierCurveTo(-58,58,-68,30,-70,0);g.fill();g.fillStyle='rgb(150,150,150)';g.beginPath();g.ellipse(4,4,52,30,-.2,0,Math.PI*2);g.fill();g.fillStyle=W1;g.beginPath();g.ellipse(4,4,34,14,-.2,0,Math.PI*2);g.fill();g.strokeStyle=W1;g.lineWidth=5;g.beginPath();g.moveTo(-70,0);g.bezierCurveTo(-74,-60,-10,-66,30,-50);g.bezierCurveTo(70,-34,78,10,56,36);g.stroke()})
+];
+const img=cx.createImageData(CW,CH),px=img.data;
+const steps=$$('.step'),dots=$$('#dots i'),mode=$('#mode'),NAMES=['СТОМАТОЛОГИЯ','ГИНЕКОЛОГИЯ','ЭНДОКРИНОЛОГИЯ','ДИАГНОСТИКА'];
+const sec=$('#scan');let cur=-1,shift=0,fc=0;
+const prog=()=>{const r=sec.getBoundingClientRect(),span=r.height-innerHeight;return span>0?Math.min(1,Math.max(0,-r.top/span)):0};
+function render(p){
+ const seg=Math.min(3,Math.floor(p*4)),lp=Math.min(1,(p*4-seg)/.7);/* local progress: sweep in first 70% of segment */
+ if(seg!==cur){cur=seg;steps.forEach((s,i)=>s.classList.toggle('on',i==seg));dots.forEach((d,i)=>d.classList.toggle('on',i==seg));mode.textContent='0'+(seg+1)+' · '+NAMES[seg]}
+ const beam=-SPAN+lp*2*SPAN,m=masks[seg],prev=seg>0?masks[seg-1]:null;
+ if(!RM&&++fc%2==0)shift=(shift+CW*3+7)%N;
+ for(let i=0;i<N;i++){const o=i*4;if(!inFan[i]){px[o]=px[o+1]=px[o+2]=0;px[o+3]=255;continue}
+  const a=ang[i],r=rad[i];
+  /* reveal where the beam has passed; the previous organ fades out ahead of the beam */
+  const rev=Math.min(1,Math.max(0,(beam-a)*6+.5));
+  const mv=prev?(m[i]*rev+prev[i]*(1-rev)*(1-lp*.9)+.42*(1-rev)*lp*.9):(.42+(m[i]-.42)*rev);
+  const n=noise[i+shift];const att=1-Math.pow((r-R0)/(R1-R0),1.6)*.55;
+  let v=(n*.95+.05)*mv*att*1.25*255;
+  const bd=Math.abs(a-beam);if(lp<1&&bd<.03)v+=90*(1-bd/.03)*att;
+  if(r<R0+5)v*=(r-R0)/5;
+  v=v>255?255:v;px[o]=v*1.02;px[o+1]=v;px[o+2]=v*.94;px[o+3]=255}
+ cx.putImageData(img,0,0)}
+let lastP=-1;
+function loop(){const p=prog();if(!RM||p!==lastP){render(p);lastP=p}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
