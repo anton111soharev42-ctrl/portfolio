@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя стоматология</title>
+<meta name="claude:search" content="Демо-сайт семейной стоматологической клиники: рисованный зуб в голубом кольце, путь пациента от бесплатной консультации до годового обслуживания, цены, оценки пациентов, галерея, отзывы и форма записи. Светлый голубо-малиновый лендинг с моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE  friendly neighbourhood family clinic: bright, clean, reassuring
+   IDEA   the clinic's round logo stamp: a sky-blue ring around a tooth, with a handwritten «Моя»
+   PICTURE a large drawn tooth inside the ring that draws itself, floating, with orbiting fact chips
+   COLOUR white ground, sky blue #04a5dd field, magenta #e8175d accent, graphite ink; night navy #061826
+   TYPE   Manrope 800 display + Manrope text, Marck Script for the handwritten word only
+   LAYOUT hero: text left, ring right on a blue field; patient path line drawing on scroll; prices; scores; gallery; reviews; contacts+form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061826);--ink:light-dark(#1d2833,#eaf4fa);--mut:light-dark(#5b6b78,#9fb6c6);--card:light-dark(#eef8fd,#0c2537);--line:light-dark(#d5e9f3,#173a52);--sky:#04a5dd;--sky2:light-dark(#0389b8,#3cc3f2);--mag:#e8175d;--field:light-dark(#04a5dd,#0a3a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.script{font-family:"Marck Script",cursive;font-weight:400;color:var(--mag);letter-spacing:0}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:58ch;margin:14px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:99px;background:var(--mag);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.btn.light{background:#fff;color:#0b5a7a}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;white-space:nowrap}
+.logo img{width:44px;height:44px;border-radius:50%}
+.logo .script{font-size:26px;line-height:1}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mut);transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+nav .tel{font-weight:800;white-space:nowrap;text-decoration:none}
+@media(max-width:880px){nav .links{display:none}nav .tel{margin-left:auto}}
+@media(max-width:430px){nav .tel{display:none}}
+
+/* hero */
+.hero{position:relative;padding:110px max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-12vw;top:-20vw;width:68vw;height:68vw;max-width:1000px;max-height:1000px;border-radius:50%;background:var(--field);opacity:.12}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,78px)}
+.hero h1 .script{display:block;font-size:1.25em;line-height:.9;margin-bottom:.05em}
+.hero .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero .ln>span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:44ch;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta .ghost{font-weight:700;text-decoration:none;padding:14px 6px;border-bottom:2px solid var(--sky)}
+.fade{opacity:0;animation:fd .8s ease forwards}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.perks li{padding:8px 14px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600}
+.perks b{color:var(--mag)}
+
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.stage svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--sky);stroke-width:46;stroke-dasharray:1510;stroke-dashoffset:1510;animation:draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards}
+.ring2{fill:none;stroke:var(--sky);stroke-width:2;opacity:.35;stroke-dasharray:4 10;animation:spin 60s linear infinite;transform-origin:280px 280px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tooth{animation:bob 5s ease-in-out infinite;transform-origin:280px 300px}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+.tooth-out{fill:none;stroke:var(--ink);stroke-width:7;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.8s .8s ease forwards}
+.tooth-fill{opacity:0;animation:fd 1s 1.8s ease forwards}
+.spark{fill:var(--mag);transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:var(--bg);box-shadow:0 10px 30px -12px rgba(4,80,120,.35);border:1px solid var(--line);font-size:14px;line-height:1.25;white-space:nowrap;opacity:0;animation:fd .7s ease forwards,fl 6s ease-in-out infinite}
+.chip b{display:block;font-size:20px;font-weight:800}
+.chip i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--card);color:var(--sky2);font-weight:800}
+.c1{left:-4%;top:14%;animation-delay:1.6s,1.6s}
+.c2{right:-4%;top:44%;animation-delay:1.9s,2.6s}
+.c3{left:6%;bottom:4%;animation-delay:2.2s,3.2s}
+@keyframes fl{50%{translate:0 -10px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:420px;order:-1;margin-top:-10px}.hero{padding-top:84px}}
+@media(max-width:480px){.chip{font-size:12px;padding:8px 10px}.chip b{font-size:16px}.chip i{width:30px;height:30px}.c1{left:0}.c2{right:0}}
+
+/* marquee */
+.mq{overflow:hidden;background:var(--sky);color:#fff;padding:16px 0;white-space:nowrap;transform:rotate(-1.2deg);margin:10px -10px}
+.mq .t{display:inline-flex;gap:34px;animation:mq 38s linear infinite;font:800 22px Manrope,sans-serif;padding-right:34px}
+.mq .t i{font-style:normal;color:#ffd1e0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* path */
+.path{position:relative;margin-top:50px;display:grid;gap:22px;padding-left:64px}
+.path .rail{position:absolute;left:22px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--line)}
+.path .rail i{position:absolute;inset:0 0 auto;height:0;border-radius:4px;background:linear-gradient(var(--sky),var(--mag))}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:26px 28px;border-radius:24px;background:var(--card);align-items:center}
+.step::before{content:"";position:absolute;left:-52px;top:32px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--line);transition:border-color .4s,background .4s}
+.step.on::before{border-color:var(--sky);background:var(--sky)}
+.step p{margin:0;color:var(--mut);grid-column:1}
+.step .tag{grid-column:2;grid-row:1/3;font-weight:800;font-size:clamp(18px,2vw,24px);color:var(--sky2);white-space:nowrap}
+@media(max-width:560px){.path{padding-left:44px}.path .rail{left:12px}.step::before{left:-42px}.step{grid-template-columns:minmax(0,1fr)}.step .tag{grid-column:1;grid-row:auto}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:40px}
+.sv{padding:24px;border-radius:22px;border:1.5px solid var(--line);transition:border-color .3s,transform .3s,background .3s}
+.sv:hover{border-color:var(--sky);transform:translateY(-4px);background:var(--card)}
+.sv svg{width:42px;height:42px;fill:none;stroke:var(--sky2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sv:hover svg{transform:rotate(-10deg) scale(1.12)}
+.sv p{color:var(--mut);margin:6px 0 0;font-size:15px}
+
+/* prices */
+.prices{background:var(--field);color:#fff;border-radius:clamp(24px,4vw,48px);margin:0 max(2vw,8px)}
+.prices .lead{color:rgba(255,255,255,.85)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:40px}
+.pc{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:background .3s,transform .3s}
+.pc:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+.pc .pr{font-size:clamp(30px,3vw,40px);font-weight:800;white-space:nowrap;margin-top:auto}
+.pc small{opacity:.85;font-size:14px}
+.pc .hot{align-self:flex-start;background:#fff;color:var(--mag);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
+.note{font-size:13px;opacity:.8;margin-top:18px}
+
+/* scores */
+.scores{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px)}
+.big{font-size:clamp(80px,12vw,160px);font-weight:800;line-height:.9;color:var(--sky2);margin-top:26px;white-space:nowrap}
+.stars{display:flex;gap:6px;margin-top:12px}
+.stars svg{width:28px;height:28px;fill:#ffb400}
+.bars{display:grid;gap:15px;align-content:start}
+.bar .h{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+.bar .h small{color:var(--mut);font-weight:500}
+.bar .h span:last-child{white-space:nowrap}
+.bar .tr{height:10px;border-radius:9px;background:var(--card);margin-top:7px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--sky),var(--mag));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:820px){.scores{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,20vw,260px);gap:14px;margin-top:40px}
+.gal figure{margin:0;border-radius:22px;overflow:hidden;position:relative}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.9);color:#1d2833;font-size:13px;font-weight:700}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:40px}
+.rev{padding:28px;border-radius:24px;background:var(--card);display:flex;flex-direction:column;gap:14px;position:relative}
+.rev::before{content:"“";position:absolute;right:22px;top:4px;font:400 90px/1 "Marck Script",cursive;color:var(--mag);opacity:.35}
+.rev blockquote{margin:0}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;font-weight:700}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#fff;flex:none}
+.who small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.src{display:inline-block;margin-top:22px;color:var(--sky2);font-weight:700}
+
+/* contacts */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px}
+.info{display:grid;gap:22px;align-content:start}
+.info .k{color:var(--mut);font-size:14px}
+.info .v{font-size:19px;font-weight:700}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px 28px;margin-top:6px;font-size:15px}
+.hours span:nth-child(even){white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours .today{color:var(--mag);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#20c06b;box-shadow:0 0 0 0 #20c06b;animation:pulse 2s infinite}
+.open.closed i{background:#e8175d;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.map{border-radius:24px;overflow:hidden;min-height:300px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+form{background:var(--field);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+form h3{font-size:26px;font-weight:800}
+form>p{margin:0;opacity:.9}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{font:16px Manrope,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:0;background:#fff;color:#1d2833;width:100%}
+.ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);font-size:15px}
+.ok.show{display:block;animation:fd .5s ease}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ring,.tooth-out{stroke-dashoffset:0}.tooth-fill,.fade,.chip{opacity:1}.hero .ln>span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top"><img src="img/logo.jpg" alt=""><span><span class="script">Моя</span> стоматология</span></a>
+  <div class="links"><a href="#path">Как лечим</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>
+  <a class="tel" href="tel:+78127048032">+7 (812) 704-80-32</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="ln"><span class="script" style="animation-delay:.1s">Моя</span></span><span class="ln"><span style="animation-delay:.25s">стоматология</span></span><span class="ln"><span style="animation-delay:.4s">рядом с домом</span></span></h1>
+      <p class="fade" style="animation-delay:.8s">Лечим, чистим, протезируем и ставим импланты на Стародеревенской. Первая консультация бесплатно, лечение можно оплатить в рассрочку без переплаты.</p>
+      <div class="cta fade" style="animation-delay:1s"><a class="btn" href="#book">Записаться бесплатно</a><a class="ghost" href="#prices">Цены на лечение</a></div>
+      <ul class="perks fade" style="animation-delay:1.2s"><li><b>0%</b> рассрочка</li><li>Ежедневно 9:00–21:00</li><li>«Хорошее место 2026»</li></ul>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 560 560">
+        <circle class="ring2" cx="280" cy="280" r="268"/>
+        <circle class="ring" cx="280" cy="280" r="216" transform="rotate(-90 280 280)"/>
+        <circle cx="280" cy="280" r="193" fill="var(--bg)"/>
+        <g class="tooth">
+          <ellipse cx="282" cy="430" rx="78" ry="10" fill="var(--sky)" opacity=".15"/>
+          <path class="tooth-fill" d="M196 208c0-40 30-62 62-56 14 3 20 10 22 10s8-7 22-10c32-6 62 16 62 56 0 30-12 48-18 76-6 30-8 72-20 104-6 16-20 16-24 0-6-26-8-60-22-60s-16 34-22 60c-4 16-18 16-24 0-12-32-14-74-20-104-6-28-18-46-18-76z" fill="#fff"/>
+          <path class="tooth-fill" d="M222 196c10-16 30-20 44-12" fill="none" stroke="var(--sky)" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+          <path class="tooth-out" d="M196 208c0-40 30-62 62-56 14 3 20 10 22 10s8-7 22-10c32-6 62 16 62 56 0 30-12 48-18 76-6 30-8 72-20 104-6 16-20 16-24 0-6-26-8-60-22-60s-16 34-22 60c-4 16-18 16-24 0-12-32-14-74-20-104-6-28-18-46-18-76z"/>
+        </g>
+        <path class="spark" style="animation-delay:.2s" d="M402 150l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/>
+        <path class="spark" style="animation-delay:1s" d="M150 330l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path class="spark" style="animation-delay:1.7s" d="M380 380l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+      </svg>
+      <div class="chip c1"><i>★</i><span><b>5,0</b>496 оценок</span></div>
+      <div class="chip c2"><i>0%</i><span><b>Рассрочка</b>без переплаты</span></div>
+      <div class="chip c3"><i>₽0</i><span><b>Консультация</b>бесплатно</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<section class="band" id="path">
+  <div class="wrap">
+    <h2 class="rv">Как проходит лечение</h2>
+    <p class="lead rv">Без сюрпризов в чеке: сначала план и стоимость, потом лечение.</p>
+    <div class="path" id="steps"><div class="rail"><i id="rail"></i></div></div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Что мы лечим</h2>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band prices" id="prices">
+  <div class="wrap">
+    <h2 class="rv">Цены</h2>
+    <p class="lead rv">Стоимость ключевых услуг. Точный план и смету врач составит на бесплатной консультации.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note">Цены из карточки клиники на Яндекс Картах, носят информационный характер и не являются публичной офертой.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap scores">
+    <div>
+      <h2 class="rv">Пациенты ставят пятёрки</h2>
+      <div class="big"><span id="rate">0</span></div>
+      <div class="stars" id="stars"></div>
+      <p class="lead">403 отзыва на Яндекс Картах. Справа доля положительных упоминаний по темам.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Внутри клиники</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Отзывы</h2>
+    <div class="revs" id="revs"></div>
+    <a class="src" href="https://yandex.ru/maps/org/moya_stomatologiya/1013032636/reviews/">Все 403 отзыва на Яндекс Картах →</a>
+  </div>
+</section>
+
+<section class="band" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Как нас найти</h2>
+    <div class="cgrid">
+      <div class="info">
+        <div><div class="k">Адрес</div><div class="v">Стародеревенская улица, 33/10Б</div><div class="k">Метро «Комендантский проспект», 610 м · остановка «Стародеревенская улица / Улица Ильюшина», 104 м</div></div>
+        <div><div class="k">Единый номер сети</div><div class="v"><a href="tel:+78127048032" style="text-decoration:none">+7 (812) 704-80-32</a></div></div>
+        <div><div class="k">Время работы</div><div class="open" id="open"><i></i><span></span></div><div class="hours" id="hours"></div></div>
+        <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.249635%2C60.007461&z=16&oid=1013032636" title="Клиника на карте" loading="lazy"></iframe></div>
+      </div>
+      <form id="book" novalidate>
+        <h3>Запись на бесплатную консультацию</h3>
+        <p>Администратор перезвонит и подберёт удобное время.</p>
+        <label for="fn">Имя<input id="fn" autocomplete="name"></label>
+        <label for="fp">Телефон<input id="fp" type="tel" autocomplete="tel" placeholder="+7"></label>
+        <label for="fs">Что беспокоит<select id="fs"></select></label>
+        <button class="btn light" type="submit">Записаться</button>
+        <div class="ok" id="ok">Спасибо! Это демо-версия, заявка никуда не отправлена. На настоящем сайте администратор перезвонит вам.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>«Моя стоматология» · Стародеревенская ул., 33/10Б, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const tags=['Лечение кариеса','Имплантация','Чистка зубов','Брекеты','Виниры','Коронки','Отбеливание','Удаление зубов','Детская стоматология'];
+const ln=tags.map(t=>`<span>${t}</span><i>●</i>`).join('');$('#mq').innerHTML=ln+ln;
+
+const steps=[
+ ['Бесплатная консультация','Осмотр, снимок при необходимости и честный разговор о вариантах лечения.','0 ₽'],
+ ['План и смета','Фиксируем этапы и стоимость заранее. Можно оформить рассрочку под 0%.','0%'],
+ ['Лечение','Анестезия, аккуратная работа, фото зубов до и после, чтобы результат был виден.','от 7 150 ₽'],
+ ['Годовое обслуживание','Плановые осмотры и гигиена в течение года по одной фиксированной цене.','6 500 ₽']
+];
+$('#steps').insertAdjacentHTML('beforeend',steps.map(([t,d,g])=>`<div class="step rv"><h3>${t}</h3><p>${d}</p><span class="tag">${g}</span></div>`).join(''));
+
+const ic={
+ car:'<path d="M12 14c0-5 4-8 9-7 2 .3 3 1 3 1s1-.7 3-1c5-1 9 2 9 7 0 4-2 6-2.6 10-.8 4-1 9-2.7 13-.8 2-2.6 2-3.2 0-.8-3.4-1-7.6-3.5-7.6s-2.7 4.2-3.5 7.6c-.6 2-2.4 2-3.2 0-1.7-4-1.9-9-2.7-13C14 20 12 18 12 14z"/><circle cx="27" cy="16" r="2.5"/>',
+ imp:'<path d="M15 6h18l-3 9H18z"/><path d="M18 15h12M19 20h10M20 25h8M21 30h6l-3 12"/>',
+ cln:'<path d="M8 40l20-20"/><path d="M26 22l9-9 6 6-9 9z"/><path d="M31 9V5M37 11l3-3M39 17h4"/>',
+ ort:'<path d="M5 24h38"/><rect x="8" y="18" width="7" height="12" rx="2"/><rect x="20.5" y="18" width="7" height="12" rx="2"/><rect x="33" y="18" width="7" height="12" rx="2"/>',
+ ven:'<path d="M24 5l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M37 31l1.5 4.5 4.5 1.5-4.5 1.5L37 43l-1.5-4.5L31 37l4.5-1.5z"/>',
+ crw:'<path d="M10 20l5 5 5-8 4 8 4-8 5 8 5-5-3 12H13z"/><path d="M13 36h22"/>',
+ sur:'<path d="M10 38L32 16l4 4-22 22h-4z"/><path d="M28 12l8 8"/>',
+ kid:'<circle cx="24" cy="24" r="16"/><path d="M17 28c2 3 4 4 7 4s5-1 7-4M18 19h.1M30 19h.1"/>'
+};
+const svc=[['car','Лечение кариеса','Пломбы под цвет зуба, «счастливые часы» в будни с 9 до 13.'],['imp','Имплантация','Импланты, костная пластика и синус-лифтинг.'],['cln','Гигиена','Ультразвуковая чистка с фото до и после.'],['ort','Ортодонтия','Брекеты для детей и взрослых.'],['ven','Эстетика','Виниры, люминиры, реставрация и отбеливание.'],['crw','Протезирование','Коронки и мосты, лечение дёсен.'],['sur','Хирургия','Удаление зубов мудрости, лечение кист, френулопластика.'],['kid','Детская стоматология','Спокойный приём для самых маленьких пациентов.']];
+$('#svc').innerHTML=svc.map(([k,t,d],i)=>`<article class="sv rv" style="transition-delay:${(i%4)*.07}s"><svg viewBox="0 0 48 48">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const prices=[['Лечение кариеса, первое посещение','',7150],['Лечение кариеса в «счастливые часы»','Будни 9:00–13:00',7150],['Профессиональная чистка зубов','Комплексное снятие отложений',6000],['Годовое обслуживание','Для одного человека',6500]];
+$('#pgrid').innerHTML=prices.map(([t,s,p],i)=>`<div class="pc rv" style="transition-delay:${i*.08}s">${i==1?'<span class="hot">Утром в будни</span>':''}<h3>${t}</h3>${s?`<small>${s}</small>`:''}<div class="pr" data-p="${p}">${p.toLocaleString('ru-RU')} ₽</div></div>`).join('');
+
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>';
+$('#stars').innerHTML=star.repeat(5);
+const sc=[['Импланты',100,16],['Протезирование',100,13],['Чистота',100,13],['Качество лечения',97,231],['Лечение кариеса',97,37],['Время ожидания',96,77],['Анестезия',94,16],['Удаление зубов',93,27],['Чистка зубов',92,87],['Детская стоматология',92,26]];
+const pl=n=>n%10==1&&n%100!=11?'отзыв':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'отзыва':'отзывов';
+$('#bars').innerHTML=sc.map(([t,p,n])=>`<div class="bar"><div class="h"><span>${t} <small>· ${n} ${pl(n)}</small></span><span>${p}%</span></div><div class="tr"><i data-w="${p}"></i></div></div>`).join('');
+
+const g=[['i9','Кабинет'],['i3','Ресепшен'],['i2','Холл'],['i8','Приём'],['i4','Зона ожидания с аквариумом']];
+$('#gal').innerHTML=g.map(([f,c],i)=>`<figure class="rv" style="transition-delay:${i*.06}s"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+
+const revs=[
+ ['Светлана Б.','25 октября 2025','Сейчас в процессе сложной имплантации у прекрасного врача — Виктора Викторовича Нестеренко. Не оправдался ни один из страхов. На следующий день уже почти ничего не болело. Очень чёткий, спокойный и просто опытный врач.'],
+ ['Павел','5 августа','Обращался за УЗ-чисткой зубов, всё сделали максимально бережно и качественно. До и после всех работ зубы фотографируют, поэтому результат видно наглядно. Дали рекомендации по ежедневному уходу. Клинику рекомендую.'],
+ ['viksem','6 июля 2025','Пришла с глубоким кариесом и вероятностью пульпита. Врач Афанасьева Екатерина Сергеевна вылечила очень тяжёлый зуб и спасла нерв, дала много рекомендаций. Администраторы приветливы и компетентны. Советую всем, кто ищет грамотных специалистов и приемлемые цены.']
+];
+$('#revs').innerHTML=revs.map(([n,d,t],i)=>`<article class="rev rv" style="transition-delay:${i*.1}s"><div class="stars" style="margin:0">${star.replace('<svg','<svg style="width:18px;height:18px"').repeat(5)}</div><blockquote>${esc(t)}</blockquote><div class="who"><div class="av">${esc(n[0].toUpperCase())}</div><div>${esc(n)}<small>${esc(d)} · Яндекс Карты</small></div></div></article>`).join('');
+
+const days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const now=new Date(),td=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+$('#hours').innerHTML=days.map((d,i)=>`<span class="${i==td?'today':''}">${d}</span><span class="${i==td?'today':''}">09:00–21:00</span>`).join('');
+const op=$('#open'),isOpen=hr>=9&&hr<21;op.classList.toggle('closed',!isOpen);op.querySelector('span').textContent=isOpen?'Сейчас открыто, до 21:00':'Сейчас закрыто, откроемся в 9:00';
+
+$('#fs').innerHTML=['Нужна консультация',...svc.map(s=>s[1])].map(t=>`<option>${t}</option>`).join('');
+$('#book').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn'),p=$('#fp');if(!n.value.trim()){n.focus();return}if(p.value.replace(/\D/g,'').length<10){p.focus();return}$('#ok').classList.add('show')});
+
+const countTo=(el,to,dec,D=1500)=>{if(reduce){el.textContent=to.toFixed(dec).replace('.',',');return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('on');if(el.id==='rate')countTo(el,5,1);if(el.id==='bars')el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(el)}),{threshold:.15});
+document.querySelectorAll('.rv,#rate,#bars').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('on')),6000);
+
+const nav=$('#nav'),rail=$('#rail'),path=$('#steps'),stepEls=[...document.querySelectorAll('.step')];
+const onScroll=()=>{nav.classList.toggle('solid',scrollY>30);const r=path.getBoundingClientRect(),mid=innerHeight*.6;const k=Math.max(0,Math.min(1,(mid-r.top)/r.height));rail.style.height=(reduce?100:k*100)+'%';stepEls.forEach(s=>s.classList.toggle('on',reduce||s.getBoundingClientRect().top<mid))};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+if(!reduce&&matchMedia('(pointer:fine)').matches){const st=$('.stage');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.style.transform=`translate(${x*-18}px,${y*-14}px)`})}
+}
+</script>
+</body>
+</html>
