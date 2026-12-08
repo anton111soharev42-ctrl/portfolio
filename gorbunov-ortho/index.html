@@ -348,9 +348,13 @@ svg.innerHTML=`<defs>
 <path d="${c}" fill="none" stroke="#b9a98d" stroke-width="1.2" opacity=".55"/>
 <g transform="translate(0 ${t.h*.54})">${bracket}</g></g></g>`}).join('')}</g>
 <path id="gumS" fill="none" stroke="#7a2234" stroke-width="7" stroke-linejoin="round" opacity=".18" transform="translate(0 3)"/><path id="gumP" fill="url(#gum)"/><path id="gumE" fill="none" stroke="#ffd0d4" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+<g id="front">${T.map((t,i)=>{const c=crown(t.k,t.w,t.h),w=t.w/2+1.5,z=i<4?-t.w*.07:t.w*.07,dip=t.h*.17,cl="M"+(-w)+" "+dip+" C"+(-w*.92)+" -1 "+(-w*.5+z)+" -4 "+z+" -3 C"+(w*.5+z)+" -4 "+(w*.92)+" -1 "+w+" "+dip+" L"+(w+12)+" "+(t.h+40)+" L"+(-w-12)+" "+(t.h+40)+"Z";return`<g class="tf"><clipPath id="fc${i}"><path d="${cl}"/></clipPath><g transform="scale(${t.sc})"><g clip-path="url(#fc${i})">
+<path d="${c}" fill="url(#en)"/><path d="${c}" fill="url(#side)"/><path d="${c}" fill="url(#gl)"/>
+<path d="${c}" fill="none" stroke="#b9a98d" stroke-width="1.2" opacity=".55"/>
+<g transform="translate(0 ${t.h*.54})">${bracket}</g></g></g></g>`}).join('')}</g>
 <path id="wire" fill="none" stroke="#9aa6b8" stroke-width="5" stroke-linecap="round"/><path id="wire2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
 <g id="ligs">${T.map(t=>`<g class="lg"><g transform="scale(${t.sc})"><rect x="-12" y="-12" width="24" height="24" rx="9" fill="none" stroke="#a5111a" stroke-width="5.5"/><rect x="-12" y="-12" width="24" height="24" rx="9" fill="none" stroke="#e8424a" stroke-width="2.4"/><path d="M-7 -10 Q0 -13 7 -10" stroke="#ffb3b6" stroke-width="1.6" fill="none"/></g></g>`).join('')}</g>`;
-const lg=[...svg.querySelectorAll('.lg')],tg=[...svg.querySelectorAll('.t')],wire=$('#wire'),wire2=$('#wire2');
+const lg=[...svg.querySelectorAll('.lg')],tg=[...svg.querySelectorAll('.t')],tfr=[...svg.querySelectorAll('.tf')],wire=$('#wire'),wire2=$('#wire2');
 const gum=$('#gumP'),gumE=$('#gumE'),gumS=$('#gumS');
 const tf=(x,y,X,Y,a,sc)=>{const r=a*Math.PI/180,u=x*sc,v=y*sc;return[X+u*Math.cos(r)-v*Math.sin(r),Y+u*Math.sin(r)+v*Math.cos(r)]};
 const f=p=>p[0].toFixed(1)+" "+p[1].toFixed(1);
@@ -364,7 +368,7 @@ const drawGum=st=>{let e="";let prevR=null;st.forEach(({t,i,X,Y,a})=>{const w=t.
  gum.setAttribute("d",e+" C"+(last.X+70)+" "+(last.Y-20)+" 975 "+(last.Y-40)+" 960 -10 Q500 -80 40 -10 C25 "+(first.Y-40)+" "+(first.X-70)+" "+(first.Y-20)+" "+e.slice(1).split(" Q")[0].trim()+"Z");
  gumE.setAttribute("d",e);gumS.setAttribute("d",e)};
 const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
-const draw=p=>{const k=1-ease(p);const st=[];const pts=T.map((t,i)=>{const a=rot[i]*k,X=t.cx+dx[i]*k,Y=t.top+dy[i]*k;st.push({t,i,X,Y,a});tg[i].setAttribute('transform',`translate(${X} ${Y}) rotate(${a})`);const r=a*Math.PI/180,by=t.h*.54*t.sc;const px=X-Math.sin(r)*by,py=Y+Math.cos(r)*by;lg[i].setAttribute('transform',`translate(${px} ${py}) rotate(${a})`);return[px,py]});
+const draw=p=>{const k=1-ease(p);const st=[];const pts=T.map((t,i)=>{const a=rot[i]*k,X=t.cx+dx[i]*k,Y=t.top+dy[i]*k;st.push({t,i,X,Y,a});tg[i].setAttribute('transform',`translate(${X} ${Y}) rotate(${a})`);tfr[i].setAttribute('transform',`translate(${X} ${Y}) rotate(${a})`);const r=a*Math.PI/180,by=t.h*.54*t.sc;const px=X-Math.sin(r)*by,py=Y+Math.cos(r)*by;lg[i].setAttribute('transform',`translate(${px} ${py}) rotate(${a})`);return[px,py]});
  let d=`M${pts[0][0]-30} ${pts[0][1]-4} L${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a+(c-a)*.5} ${b} ${a+(c-a)*.5} ${e} ${c} ${e}`}const L=pts[pts.length-1];d+=` L${L[0]+30} ${L[1]-4}`;wire.setAttribute('d',d);wire2.setAttribute('d',d);drawGum(st)};
 const sec=$('#top'),mon=$('#mon'),pbar=$('#pbar');
 const prog=()=>{if(reduce)return 1;const r=sec.getBoundingClientRect(),span=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/(span*.85)))};
