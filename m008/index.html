@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мукажан — ремонт компьютеров в Астане</title>
+<meta name="description" content="Демо-сайт компьютерного мастера из Астаны: ремонт и диагностика ПК и ноутбуков, установка Windows, Office, программ и игр. Удалённо и с выездом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a hands-on master who loves the craft: honest, warm, a little playful ("есть бартер)")
+   IDEA   the laptop opened up: dust, layers, diagnostics, then back together and alive
+   PICTURE exploded isometric laptop; scroll lifts the layers apart, blows the dust off the fan, installs the system, closes it again
+   COLOUR night graphite #0b1014, Kazakh sky #14b8d4, steppe gold #f5c33b (flag in the bio)
+   TYPE   Unbounded (display) + Golos Text + JetBrains Mono for diagnostics */
+:root{--bg:#0b1014;--bg2:#10171c;--card:#131c22;--ink:#eef4f6;--mut:#8fa3ad;--line:#22313a;--sky:#14b8d4;--gold:#f5c33b;--red:#ff6b5a;--ok:#4fe39a;--mono:'JetBrains Mono',ui-monospace,monospace;--disp:'Unbounded',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.05}
+.mono{font-family:var(--mono)}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:'';width:22px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:transform .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--sky)}
+.btn.pri{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.btn.pri:hover{background:#ffd45c}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* PRELOADER — BIOS POST */
+#post{position:fixed;inset:0;z-index:100;background:#05080a;color:#b8c7cf;font:13px/1.7 var(--mono);padding:28px;display:flex;flex-direction:column;justify-content:flex-start;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+#post.done{clip-path:inset(0 0 100% 0)}
+#post .l{white-space:pre;opacity:0}
+#post .l.on{opacity:1}
+#post b{color:var(--ok);font-weight:600}
+#post .bar{margin-top:14px;width:min(360px,80vw);height:6px;background:#12202a;border-radius:3px;overflow:hidden}
+#post .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--gold));transition:width .2s}
+@media(max-width:600px){#post{font-size:11px;padding:18px 16px}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(11,16,20,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px/1 var(--disp)}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--sky);display:grid;place-items:center;color:#04151a;font:800 12px var(--mono);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+nav .btn{padding:10px 16px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.hero .glow{position:absolute;width:70vmax;height:70vmax;right:-20vmax;top:-25vmax;background:radial-gradient(closest-side,rgba(20,184,212,.22),transparent);z-index:0}
+.hero .glow.g2{left:-25vmax;bottom:-35vmax;top:auto;right:auto;background:radial-gradient(closest-side,rgba(245,195,59,.12),transparent)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(40px,7.6vw,104px);font-weight:800;margin:22px 0 26px;max-width:12ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero.in h1 .w>span{transform:none}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:520px;margin:0 0 34px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:3}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.hero.in .fade{opacity:1;transform:none}
+.dust-meter{position:absolute;right:24px;bottom:28px;z-index:3;font:12px/1.4 var(--mono);color:var(--mut);text-align:right}
+.dust-meter b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+.dust-meter.clean b{color:var(--ok)}
+.hstats{display:flex;gap:34px;margin-top:56px;flex-wrap:wrap}
+.hstats div{font-size:13px;color:var(--mut)}
+.hstats b{display:block;font:700 26px/1.1 var(--disp);color:var(--ink);margin-bottom:4px}
+@media(max-width:600px){.dust-meter{right:16px;bottom:16px}.hstats{gap:22px;margin-top:40px}.hstats b{font-size:21px}}
+
+/* TICKER */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:16px 0}
+.ticker .t{display:flex;gap:44px;width:max-content;animation:tk 32s linear infinite;font:600 15px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ticker .t span{display:flex;align-items:center;gap:44px}
+.ticker .t span:after{content:'✦';color:var(--gold)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* EXPLODED SCENE */
+#scene{height:520vh;position:relative}
+#scene .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.steps{padding-left:max(24px,calc((100vw - 1180px)/2 + 24px));position:relative;z-index:2}
+.steps h2{font-size:clamp(28px,3.4vw,46px);margin:18px 0 30px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .4s}
+.steps li.on{opacity:1}
+.steps li .n{font:600 12px var(--mono);color:var(--sky);padding-top:4px}
+.steps li b{font:600 17px/1.3 var(--disp)}
+.steps li p{grid-column:2;margin:0;font-size:14px;color:var(--mut);max-height:0;overflow:hidden;transition:max-height .5s}
+.steps li.on p{max-height:80px}
+.stage{position:relative;height:100%;perspective:2200px;display:grid;place-items:center}
+.stack{position:relative;width:440px;height:290px;transform-style:preserve-3d;transform:translateY(11vh) rotateX(58deg) rotateZ(-38deg)}
+.ly{position:absolute;inset:0;border-radius:18px;transform-style:preserve-3d;will-change:transform}
+.ly .face{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.ly .tag{position:absolute;left:14px;bottom:12px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(238,244,246,.7);z-index:3}
+.ly .st{position:absolute;right:12px;top:12px;font:600 10px var(--mono);padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.45);color:var(--mut);opacity:0;transition:opacity .3s,color .3s,background .3s;z-index:3}
+.ly .st.on{opacity:1}
+.ly .st.bad{color:#ffd1cb;background:rgba(255,107,90,.35)}
+.ly .st.good{color:#0c2a1c;background:var(--ok)}
+/* layer faces */
+.l-case .face{background:linear-gradient(135deg,#2a343b,#1a2228);box-shadow:inset 0 0 0 1px #3a474f}
+.l-case .face:before{content:'';position:absolute;inset:30px 40px;background:repeating-linear-gradient(90deg,#11181d 0 4px,transparent 4px 10px);border-radius:8px;opacity:.6}
+.l-bat .face{inset:150px 40px 22px 40px;border-radius:10px;background:linear-gradient(90deg,#1f2a31,#25323a);box-shadow:inset 0 0 0 1px #3d4c55}
+.l-bat .face:before{content:'';position:absolute;inset:16px;background:repeating-linear-gradient(90deg,#2e3d46 0 70px,#1a242a 70px 74px);border-radius:5px}
+.l-mb .face{background:#0d3b2e;box-shadow:inset 0 0 0 1px #1d6b52}
+.l-mb svg{position:absolute;inset:0;width:100%;height:100%}
+.l-cool .face{background:transparent}
+.l-cool svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fan{transform-origin:330px 120px;transform-box:view-box}
+.l-kb .face{background:linear-gradient(135deg,#2d383f,#20292f);box-shadow:inset 0 0 0 1px #46545d}
+.keys{position:absolute;left:28px;right:28px;top:26px;height:150px;display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.keys i{background:#11181c;border-radius:3px;box-shadow:inset 0 -2px 0 #0a0e11}
+.keys i.sp{grid-column:span 6}
+.pad{position:absolute;left:50%;bottom:22px;width:120px;height:72px;transform:translateX(-50%);border-radius:8px;background:#1a2227;box-shadow:inset 0 0 0 1px #3a474f}
+.l-scr .face{background:#0a0f12;box-shadow:inset 0 0 0 10px #1b2328,inset 0 0 0 11px #3a474f}
+.screen{position:absolute;inset:14px;border-radius:8px;background:#030607;overflow:hidden;display:grid;place-items:center;text-align:center}
+.screen .sc-in{font:600 13px var(--mono);color:var(--mut);transition:opacity .3s}
+.screen .pr{width:200px;height:6px;border-radius:3px;background:#122029;margin:12px auto 6px;overflow:hidden}
+.screen .pr i{display:block;height:100%;width:0;background:var(--sky)}
+.screen .lit{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#1d7f95,#0d2c3a 55%,#081218);display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.screen .lit b{font:800 26px var(--disp);color:#fff}
+.screen .lit small{display:block;font:500 12px var(--mono);color:#bfeaf3;margin-top:6px}
+.thermo{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 24px));top:110px;text-align:right;font:12px/1.3 var(--mono);color:var(--mut);z-index:2}
+.thermo b{display:block;font:700 46px/1 var(--disp);color:var(--red);transition:color .4s}
+.thermo b.cool{color:var(--ok)}
+.sprog{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--gold));width:0;z-index:3}
+@media(max-width:960px){
+ #scene .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:76px}
+ .steps{padding:0 16px}
+ .steps h2{font-size:24px;margin:12px 0 14px}
+ .steps ol{display:none}
+ .steps .mstep{display:block!important}
+ .stack{transform:translateY(12vh) rotateX(58deg) rotateZ(-38deg) scale(.5)}
+ .thermo{top:auto;bottom:24px;right:16px}
+ .thermo b{font-size:34px}
+}
+.steps .mstep{display:none;font-size:15px;color:var(--mut);min-height:48px}
+.steps .mstep b{color:var(--ink);font-family:var(--disp);font-weight:600;display:block;font-size:17px;margin-bottom:2px}
+
+/* SECTIONS */
+section.s{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.sh h2{font-size:clamp(32px,4.6vw,62px);max-width:14ch;margin-top:16px}
+.sh p{max-width:380px;color:var(--mut);margin:0}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:600px){section.s{padding:84px 0}.sh{margin-bottom:36px}}
+
+/* SERVICES */
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{position:relative;padding:30px 26px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;min-height:250px;display:flex;flex-direction:column;transition:border-color .3s,transform .4s}
+.svc:hover{border-color:rgba(20,184,212,.55);transform:translateY(-4px)}
+.svc:before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(20,184,212,.13),transparent 60%);opacity:0;transition:opacity .3s}
+.svc:hover:before{opacity:1}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:#0e252c;display:grid;place-items:center;color:var(--sky);margin-bottom:auto}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-size:21px;margin:34px 0 10px;font-weight:600}
+.svc p{margin:0;color:var(--mut);font-size:15px}
+.svc .no{position:absolute;right:22px;top:24px;font:600 12px var(--mono);color:#3a4e59}
+.svc.wide{grid-column:span 2;background:linear-gradient(135deg,#0f2a32,#131c22 60%)}
+.svc.wide .term{margin-top:20px;font:12.5px/1.7 var(--mono);color:#9fc6d0;background:#071014;border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:118px}
+.term .ok{color:var(--ok)}
+.term .cur{display:inline-block;width:8px;height:14px;background:var(--sky);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.svc .ic svg .spin{transform-origin:12px 12px;transform-box:view-box}
+.svc:hover .ic svg .spin{animation:rot 1.2s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:960px){.sv{grid-template-columns:1fr 1fr}.svc.wide{grid-column:span 2}}
+@media(max-width:600px){.sv{grid-template-columns:1fr}.svc.wide{grid-column:auto}.svc{min-height:0}}
+
+/* MODES */
+.modes{background:var(--bg2);border-block:1px solid var(--line)}
+.mtabs{display:inline-flex;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:34px;position:relative}
+.mtabs button{position:relative;z-index:1;border:0;background:none;padding:12px 22px;border-radius:10px;font-weight:600;color:var(--mut);transition:color .3s}
+.mtabs button.on{color:#04151a}
+.mtabs .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:10px;background:var(--sky);transition:transform .45s cubic-bezier(.6,0,.2,1),width .45s}
+.mgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.mtext h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:16px}
+.mtext p{color:var(--mut);margin:0 0 22px}
+.mtext ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mtext li{display:flex;gap:12px;align-items:flex-start}
+.mtext li:before{content:'';flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.mpane{display:none}.mpane.on{display:block;animation:pin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.vis{position:relative;aspect-ratio:4/3;border-radius:24px;background:#071014;border:1px solid var(--line);overflow:hidden}
+.vis svg{position:absolute;inset:0;width:100%;height:100%}
+.route{stroke-dasharray:900;stroke-dashoffset:900}
+.mpane.on .route{animation:dr 2.6s .3s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.car{offset-path:path('M60 330 C 140 300, 160 210, 250 200 S 380 120, 470 110');offset-rotate:0deg;animation:drive 2.6s .3s cubic-bezier(.6,0,.3,1) both}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+.rcur{animation:rc 5s ease-in-out infinite}
+@keyframes rc{0%,100%{transform:translate(0,0)}25%{transform:translate(120px,40px)}50%{transform:translate(60px,110px)}75%{transform:translate(180px,90px)}}
+.rbar{animation:rb 5s linear infinite;transform-box:fill-box}
+@keyframes rb{from{width:0}to{width:236px}}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr;gap:30px}}
+
+/* BARTER */
+.barter{position:relative;overflow:hidden}
+.bt{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin:20px 0 60px}
+.bcard{padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--card);min-height:150px}
+.bcard small{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bcard .big{font:700 clamp(20px,2.4vw,28px)/1.2 var(--disp);margin-top:12px;min-height:2.4em}
+.bcard.me{border-color:rgba(20,184,212,.5)}
+.bcard.you{border-color:rgba(245,195,59,.5)}
+.bcard.you .big{color:var(--gold)}
+.swap{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#1a1405;display:grid;place-items:center}
+.swap svg{width:32px;height:32px;animation:sw 3s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes sw{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+.bword{display:inline-block;transition:opacity .35s,transform .35s}
+.bword.out{opacity:0;transform:translateY(-12px)}
+.marq{display:flex;flex-direction:column;gap:14px}
+.marq .row{display:flex;gap:14px;width:max-content;animation:tk 40s linear infinite}
+.marq .row.r2{animation-direction:reverse;animation-duration:46s}
+.marq span{padding:12px 20px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;font-size:15px}
+@media(max-width:700px){.bt{grid-template-columns:1fr;justify-items:center}.bcard{width:100%}.swap{transform:rotate(90deg)}}
+
+/* ORDER FORM */
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.fbox{padding:34px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.fbox h3{font-size:16px;font-weight:600;margin:0 0 12px;font-family:'Golos Text',sans-serif;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips button{border:1px solid var(--line);background:#0e161b;padding:10px 15px;border-radius:11px;font-size:14px;transition:all .25s}
+.chips button:hover{border-color:var(--sky)}
+.chips button.on{background:var(--sky);border-color:var(--sky);color:#04151a;font-weight:600}
+.fbox input,.fbox select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0e161b;color:var(--ink);font:inherit;margin-bottom:14px}
+.fbox input:focus,.fbox select:focus{outline:none;border-color:var(--sky)}
+.msg{padding:28px;border-radius:26px;background:#0a3b2c;border:1px solid #1d6b52;position:relative;display:flex;flex-direction:column}
+.msg .hd{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.msg .av{width:42px;height:42px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:800 13px var(--mono);color:#04151a}
+.msg .hd small{display:block;color:#9fd8bf;font-size:12px}
+.bubble{align-self:flex-end;max-width:92%;background:#e3ffd6;color:#122015;padding:14px 16px 22px;border-radius:16px 16px 4px 16px;font-size:15px;white-space:pre-line;position:relative;min-height:60px}
+.bubble:after{content:'сейчас ✓✓';position:absolute;right:12px;bottom:5px;font-size:11px;color:#5b8a62}
+.msg .note{margin-top:auto;padding-top:18px;font-size:13px;color:#9fd8bf}
+.sent{margin-top:12px;font-size:14px;color:var(--ok);min-height:1.4em}
+@media(max-width:860px){.order{grid-template-columns:1fr}.fbox,.msg{padding:22px}}
+
+/* CONTACT */
+.contact{padding:140px 0 120px;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(36px,7vw,96px);font-weight:800;margin:20px auto 22px;max-width:14ch}
+.contact h2 em{font-style:normal;color:var(--gold)}
+.contact .eyebrow{justify-content:center}
+.contact .eyebrow:before{display:none}
+.contact p{color:var(--mut);max-width:480px;margin:0 auto 36px}
+.cl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.phone{display:block;margin-top:40px;font:700 clamp(22px,3vw,34px) var(--mono);letter-spacing:.02em}
+.phone:hover{color:var(--sky)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .rv,.fade{opacity:1;transform:none}
+ .hero h1 .w>span{transform:none}
+ .route{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<div id="post" aria-hidden="true">
+ <div class="l">M008 BIOS v26.12 · Мастер: Мукажан · Астана, KZ</div>
+ <div class="l"> </div>
+ <div class="l">CPU check ........................ <b>OK</b></div>
+ <div class="l">Memory test 16384 MB ............. <b>OK</b></div>
+ <div class="l">Storage SSD NVMe ................. <b>OK</b></div>
+ <div class="l">Cooling: пыль обнаружена ......... <b style="color:var(--gold)">ЧИСТИМ</b></div>
+ <div class="l">Честный труд ..................... <b>100%</b></div>
+ <div class="l"> </div>
+ <div class="l">Booting m008.kz ...</div>
+ <div class="bar"><i></i></div>
+</div>
+
+<nav id="nav">
+ <div class="wrap">
+  <a href="#top" class="logo"><i>m008</i>Мукажан</a>
+  <ul>
+   <li><a href="#scene">Как чиню</a></li>
+   <li><a href="#services">Услуги</a></li>
+   <li><a href="#modes">Выезд</a></li>
+   <li><a href="#barter">Бартер</a></li>
+   <li><a href="#order">Заявка</a></li>
+  </ul>
+  <a class="btn pri" href="#order">Вызвать мастера</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="glow"></div><div class="glow g2"></div>
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="eyebrow fade">Компьютерный мастер · Астана 🇰🇿</div>
+  <h1 id="h1"><span class="w"><span>Компьютер</span></span> <span class="w"><span>снова</span></span> <span class="w"><span><em>как&nbsp;новый</em></span></span></h1>
+  <p class="lead fade" style="transition-delay:.5s">Ремонт и диагностика ПК и ноутбуков, установка Windows, Office, программ и игр. Работаю удалённо и с выездом по всей Астане.</p>
+  <div class="cta fade" style="transition-delay:.65s">
+   <a class="btn pri" href="#order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Оставить заявку</a>
+   <a class="btn" href="#scene">Как я работаю ↓</a>
+  </div>
+  <div class="hstats fade" style="transition-delay:.8s">
+   <div><b data-count="14410">0</b>подписчиков в Threads</div>
+   <div><b>2 формата</b>удалённо и выезд</div>
+   <div><b>Бартер</b>тоже обсуждаем</div>
+  </div>
+ </div>
+ <div class="dust-meter" id="dm" aria-hidden="true">Проведите курсором — сдуйте пыль<b>0%</b></div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="t">
+ <span>Ремонт ноутбуков</span><span>Чистка от пыли</span><span>Установка Windows</span><span>Microsoft Office</span><span>Игры</span><span>Программы</span><span>Диагностика</span><span>Выезд по Астане</span>
+ <span>Ремонт ноутбуков</span><span>Чистка от пыли</span><span>Установка Windows</span><span>Microsoft Office</span><span>Игры</span><span>Программы</span><span>Диагностика</span><span>Выезд по Астане</span>
+</div></div>
+
+<section id="scene" aria-label="Как проходит ремонт">
+ <div class="pin">
+  <div class="steps">
+   <div class="eyebrow">Ремонт изнутри</div>
+   <h2>Разбираю, нахожу, чиню, собираю</h2>
+   <ol id="steps">
+    <li class="on"><span class="n">01</span><b>Разбор</b><p>Аккуратно вскрываю корпус и раскладываю всё по слоям.</p></li>
+    <li><span class="n">02</span><b>Диагностика</b><p>Проверяю плату, память, накопитель и температуру.</p></li>
+    <li><span class="n">03</span><b>Чистка</b><p>Убираю пыль из кулера, меняю термопасту. Минус 30 градусов.</p></li>
+    <li><span class="n">04</span><b>Система</b><p>Ставлю Windows, драйверы, Office и нужные программы.</p></li>
+    <li><span class="n">05</span><b>Сборка</b><p>Собираю обратно, проверяю — и отдаю как новый.</p></li>
+   </ol>
+   <div class="mstep" id="mstep"><b>01 · Разбор</b>Аккуратно вскрываю корпус и раскладываю всё по слоям.</div>
+  </div>
+  <div class="stage">
+   <div class="stack" id="stack">
+    <div class="ly l-case"><div class="face"></div><span class="tag">Корпус</span></div>
+    <div class="ly l-bat"><div class="face"></div><span class="tag" style="left:54px;bottom:30px">Аккумулятор</span><span class="st" data-s="bat">87% ёмкости</span></div>
+    <div class="ly l-mb"><div class="face">
+     <svg viewBox="0 0 440 290" aria-hidden="true">
+      <g stroke="#2a8c6a" stroke-width="1.4" fill="none" opacity=".8">
+       <path d="M20 60 H140 V120 H200"/><path d="M20 90 H110 V170 H200"/><path d="M260 40 V20 H420"/><path d="M200 220 H330 V260"/><path d="M300 150 H420"/><path d="M240 110 V60 H300"/><path d="M60 200 V260 H180"/>
+      </g>
+      <rect x="170" y="90" width="80" height="80" rx="6" fill="#0a1a16" stroke="#3db58a"/>
+      <rect id="cpu" x="186" y="106" width="48" height="48" rx="3" fill="#b9c4c9"/>
+      <text x="210" y="134" font-family="JetBrains Mono" font-size="9" fill="#1b252b" text-anchor="middle">CPU</text>
+      <g id="ram"><rect x="40" y="110" width="100" height="18" rx="2" fill="#1d2f3a" stroke="#4ab3cf"/><rect x="40" y="134" width="100" height="18" rx="2" fill="#1d2f3a" stroke="#4ab3cf"/></g>
+      <rect id="ssd" x="280" y="190" width="120" height="26" rx="3" fill="#121c22" stroke="#7d8b93"/>
+      <text x="340" y="207" font-family="JetBrains Mono" font-size="9" fill="#7d8b93" text-anchor="middle">SSD NVMe</text>
+     </svg></div><span class="tag">Материнская плата</span><span class="st" data-s="mb">ПЛАТА OK</span></div>
+    <div class="ly l-cool"><div class="face">
+     <svg viewBox="0 0 440 290" aria-hidden="true">
+      <path d="M210 130 H330" stroke="#c98a4a" stroke-width="12" stroke-linecap="round"/>
+      <rect x="196" y="116" width="28" height="28" rx="4" fill="#c98a4a"/>
+      <circle cx="330" cy="120" r="62" fill="#161e23" stroke="#3a474f" stroke-width="2"/>
+      <g class="fan" id="fan">
+       <g fill="#56656e"><path d="M330 120 L330 66 Q352 74 346 104Z"/><path d="M330 120 L377 147 Q358 162 340 138Z"/><path d="M330 120 L283 147 Q280 124 312 116Z"/><path d="M330 120 L360 78 Q374 98 350 118Z" opacity=".7"/><path d="M330 120 L300 162 Q290 140 312 128Z" opacity=".7"/></g>
+       <circle cx="330" cy="120" r="12" fill="#2a353c"/>
+      </g>
+      <g id="fdust" fill="#a69a86"></g>
+     </svg></div><span class="tag" style="left:200px;bottom:56px">Охлаждение</span><span class="st" data-s="cool">ПЫЛЬ 92%</span></div>
+    <div class="ly l-kb"><div class="face"><div class="keys" id="keys"></div><div class="pad"></div></div><span class="tag" style="bottom:auto;top:-22px;left:2px">Клавиатура</span></div>
+    <div class="ly l-scr"><div class="face"><div class="screen">
+      <div class="sc-in" id="scIn">НЕТ СИГНАЛА<div class="pr"><i id="scPr"></i></div><span id="scPct"></span></div>
+      <div class="lit" id="lit"><div><b>Готово ✓</b><small>как новый · m008</small></div></div>
+     </div></div><span class="st" data-s="scr">WINDOWS</span></div>
+   </div>
+  </div>
+  <div class="thermo" aria-live="off">Температура CPU<b id="temp">94°</b></div>
+  <div class="sprog" id="sprog"></div>
+ </div>
+</section>
+
+<section class="s" id="services">
+ <div class="wrap">
+  <div class="sh">
+   <div><div class="eyebrow">Услуги</div><h2 class="rv">Что я делаю</h2></div>
+   <p class="rv">Своими руками, без лишних слов и навязанных услуг. Сначала говорю, в чём проблема и сколько стоит, потом делаю.</p>
+  </div>
+  <div class="sv">
+   <div class="svc wide rv">
+    <span class="no">01</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M8 10l2 2 4-4"/></svg></div>
+    <h3>Ремонт и диагностика ПК и ноутбуков</h3>
+    <p>Не включается, перегревается, шумит, тормозит или выключается сам — найду причину и починю.</p>
+    <div class="term" id="term" aria-hidden="true"></div>
+   </div>
+   <div class="svc rv">
+    <span class="no">02</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><g class="spin"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></g></svg></div>
+    <h3>Установка и настройка Windows</h3>
+    <p>Чистая система, драйверы, обновления. Сохраню ваши файлы и настрою всё под вас.</p>
+   </div>
+   <div class="svc rv">
+    <span class="no">03</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div>
+    <h3>Office и программы</h3>
+    <p>Word, Excel, PowerPoint, браузеры, мессенджеры, программы для работы и учёбы.</p>
+   </div>
+   <div class="svc rv">
+    <span class="no">04</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L15 14H9l-1.5 1.7A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></div>
+    <h3>Установка игр</h3>
+    <p>Поставлю игры, лаунчеры и драйверы видеокарты, чтобы всё шло без лагов.</p>
+   </div>
+   <div class="svc rv">
+    <span class="no">05</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><g class="spin"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 3-6 5-5s0 5-3 6M14 12c4 0 6 3 5 5s-5 0-6-3M12 14c0 4-3 6-5 5s0-5 3-6M10 12c-4 0-6-3-5-5s5 0 6 3"/></g></svg></div>
+    <h3>Чистка от пыли</h3>
+    <p>Разбор, чистка кулера, замена термопасты. Ноутбук перестаёт греться и гудеть.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s modes" id="modes">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Формат</div><h2 class="rv">Удалённо или&nbsp;к&nbsp;вам</h2></div><p class="rv">Многое решается за 30–60 минут удалённо. Если нужна разборка — приеду в любой район Астаны.</p></div>
+  <div class="mtabs" role="tablist" id="mtabs"><span class="pill" id="pill"></span><button class="on" role="tab" aria-selected="true" data-m="0">Выезд по Астане</button><button role="tab" aria-selected="false" data-m="1">Удалённо</button></div>
+  <div class="mpane on" data-p="0">
+   <div class="mgrid">
+    <div class="mtext"><h3>Приеду с инструментом</h3><p>Ремонт, чистка и установка системы у вас дома или в офисе.</p>
+     <ul><li>Есиль, Алматы, Сарыарка, Байконур, Нура — все районы</li><li>Согласуем удобное время</li><li>Сложный случай — заберу и верну готовым</li></ul></div>
+    <div class="vis">
+     <svg viewBox="0 0 540 405" aria-hidden="true">
+      <defs><pattern id="gr" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#14232b"/></pattern></defs>
+      <rect width="540" height="405" fill="url(#gr)"/>
+      <path d="M0 240 C 120 260, 220 200, 300 230 S 460 300, 540 270" stroke="#123848" stroke-width="20" fill="none"/>
+      <text x="420" y="300" font-family="JetBrains Mono" font-size="11" fill="#2f6c80">р. Есиль</text>
+      <g font-family="JetBrains Mono" font-size="11" fill="#4c6470"><text x="40" y="60">САРЫАРКА</text><text x="330" y="60">АЛМАТЫ</text><text x="60" y="380">БАЙКОНУР</text><text x="350" y="380">ЕСИЛЬ</text><text x="210" y="165">НУРА</text></g>
+      <path class="route" d="M60 330 C 140 300, 160 210, 250 200 S 380 120, 470 110" stroke="var(--gold)" stroke-width="3" fill="none" stroke-dasharray="900" stroke-linecap="round"/>
+      <circle cx="60" cy="330" r="7" fill="var(--sky)"/>
+      <g transform="translate(470 110)"><circle r="20" fill="var(--gold)" opacity=".18"><animate attributeName="r" values="10;26;10" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="var(--gold)"/></g>
+      <g class="car"><rect x="-13" y="-8" width="26" height="16" rx="5" fill="var(--sky)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#04151a"/></g>
+      <g transform="translate(395 70)"><rect width="122" height="26" rx="8" fill="#0e252c" stroke="var(--line)"/><text x="61" y="17" font-family="JetBrains Mono" font-size="11" fill="#cfeaf1" text-anchor="middle">мастер в пути</text></g>
+     </svg>
+    </div>
+   </div>
+  </div>
+  <div class="mpane" data-p="1">
+   <div class="mgrid">
+    <div class="mtext"><h3>Подключусь к вашему ПК</h3><p>Вы пишете в WhatsApp — я подключаюсь и решаю задачу, пока вы пьёте чай.</p>
+     <ul><li>Установка программ, Office и игр</li><li>Настройка Windows, драйверов, принтера</li><li>Удаление вирусов и ускорение системы</li></ul></div>
+    <div class="vis">
+     <svg viewBox="0 0 540 405" aria-hidden="true">
+      <rect x="60" y="50" width="420" height="270" rx="14" fill="#0e161b" stroke="#2a3a44" stroke-width="2"/>
+      <rect x="60" y="50" width="420" height="30" rx="14" fill="#16222a"/><circle cx="82" cy="65" r="5" fill="#ff6b5a"/><circle cx="100" cy="65" r="5" fill="var(--gold)"/><circle cx="118" cy="65" r="5" fill="var(--ok)"/>
+      <text x="270" y="70" font-family="JetBrains Mono" font-size="11" fill="#6e8794" text-anchor="middle">удалённый доступ · подключено</text>
+      <rect x="90" y="110" width="160" height="90" rx="8" fill="#13212a"/><rect x="270" y="110" width="180" height="40" rx="8" fill="#13212a"/><rect x="270" y="160" width="180" height="40" rx="8" fill="#13212a"/>
+      <text x="152" y="238" font-family="JetBrains Mono" font-size="12" fill="#cfeaf1">Установка Office…</text>
+      <rect x="152" y="250" width="236" height="8" rx="4" fill="#13212a"/><rect class="rbar" x="152" y="250" height="8" rx="4" fill="var(--sky)" width="0"/>
+      <g class="rcur" transform="translate(140 130)"><path d="M0 0 L0 22 L6 16 L11 26 L15 24 L10 14 L18 14 Z" fill="#fff" stroke="#04151a"/><rect x="18" y="20" width="70" height="20" rx="6" fill="var(--sky)"/><text x="53" y="34" font-family="JetBrains Mono" font-size="10" fill="#04151a" text-anchor="middle">Мукажан</text></g>
+      <rect x="200" y="330" width="140" height="14" rx="4" fill="#16222a"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s barter" id="barter">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Есть бартер)</div><h2 class="rv">Я вам — ремонт. А&nbsp;вы?</h2></div><p class="rv">Деньги — не единственный способ договориться. Предложите свою услугу, и если подойдёт — меняемся.</p></div>
+  <div class="bt rv">
+   <div class="bcard me"><small>От меня</small><div class="big"><span class="bword" id="bMe">Чистка ноутбука</span></div></div>
+   <div class="swap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></div>
+   <div class="bcard you"><small>От вас</small><div class="big"><span class="bword" id="bYou">Стрижка</span></div></div>
+  </div>
+ </div>
+ <div class="marq" aria-hidden="true">
+  <div class="row" id="r1"></div>
+  <div class="row r2" id="r2"></div>
+ </div>
+</section>
+
+<section class="s" id="order">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Заявка</div><h2 class="rv">Опишите проблему за&nbsp;20&nbsp;секунд</h2></div><p class="rv">Выберите пару пунктов — сообщение для WhatsApp соберётся само.</p></div>
+  <div class="order">
+   <form class="fbox rv" id="form" onsubmit="return false">
+    <h3>Что за устройство?</h3>
+    <div class="chips" data-g="dev" data-one><button type="button" class="on">Ноутбук</button><button type="button">Компьютер</button><button type="button">Моноблок</button></div>
+    <h3>Что случилось?</h3>
+    <div class="chips" data-g="pr"><button type="button" class="on">Тормозит</button><button type="button">Греется / шумит</button><button type="button">Не включается</button><button type="button">Установить Windows</button><button type="button">Office и программы</button><button type="button">Установить игры</button></div>
+    <h3>Как удобнее?</h3>
+    <div class="chips" data-g="fm" data-one><button type="button" class="on">Выезд</button><button type="button">Удалённо</button><button type="button">Бартер)</button></div>
+    <select id="dist" aria-label="Район"><option>Район: Есиль</option><option>Район: Алматы</option><option>Район: Сарыарка</option><option>Район: Байконур</option><option>Район: Нура</option></select>
+    <input id="nm" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="off">
+    <button class="btn pri" id="send" type="button" style="width:100%;justify-content:center"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Отправить в WhatsApp</button>
+    <div class="sent" id="sent" role="status"></div>
+   </form>
+   <div class="msg rv" aria-label="Предпросмотр сообщения">
+    <div class="hd"><div class="av">m008</div><div><b>Мукажан · мастер</b><small>обычно отвечает в течение часа</small></div></div>
+    <div class="bubble" id="bubble"></div>
+    <div class="note">Это предпросмотр: так ваше сообщение увидит мастер.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="eyebrow">Астана 🇰🇿 · на связи</div>
+  <h2 class="rv">Люблю своё дело и&nbsp;ценю <em>честный труд</em></h2>
+  <p class="rv">Буду рад новым знакомствам и вашим рекомендациям. Пишите — подскажу бесплатно, нужен ли вообще ремонт.</p>
+  <div class="cl rv">
+   <a class="btn pri" href="https://wa.me/77072156831" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn" href="https://t.me/m008_kz" target="_blank" rel="noopener">Telegram</a>
+   <a class="btn" href="https://www.instagram.com/m008_kz/" target="_blank" rel="noopener">Instagram</a>
+   <a class="btn" href="https://www.threads.com/@m008_kz" target="_blank" rel="noopener">Threads</a>
+  </div>
+  <a class="phone rv" href="tel:+77072156831">+7 707 215 68 31</a>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>Мукажан · ремонт компьютеров и ноутбуков · Астана</span><span>Демо-концепт сайта. Данные из открытого профиля @m008_kz в Threads.</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- POST preloader ---------- */
+(function(){
+ const post=$('#post'),ls=$$('#post .l'),bar=$('#post .bar i');let i=0;
+ const finish=()=>{post.classList.add('done');$('.hero').classList.add('in');countUp();setTimeout(()=>post.remove(),1000)};
+ let seen=false;try{seen=!!sessionStorage.getItem('m008');sessionStorage.setItem('m008','1')}catch(e){}
+ if(RM||seen){post.remove();$('.hero').classList.add('in');countUp();return}
+ const t=setInterval(()=>{if(i<ls.length){ls[i].classList.add('on');bar.style.width=((i+1)/ls.length*100)+'%';i++}else{clearInterval(t);setTimeout(finish,250)}},140);
+})();
+function countUp(){$$('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now(),d=1600;
+ const f=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(f)};
+ setTimeout(()=>requestAnimationFrame(f),700)})}
+
+/* ---------- nav ---------- */
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>40),{passive:true});
+
+/* ---------- HERO dust: blow it off with the cursor ---------- */
+(function(){
+ const c=$('#dust'),x=c.getContext('2d'),meter=$('#dm');let W,H,DPR,P=[],total=0,gone=0,mx=-999,my=-999,pmx=-999,pmy=-999,active=false;
+ function init(){DPR=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.round(Math.min(1600,W*H/700));P=[];for(let i=0;i<n;i++){const big=Math.random()<.06;P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,r:big?2+Math.random()*3:.6+Math.random()*1.4,a:.25+Math.random()*.45,big,ph:Math.random()*6.28,out:false})}
+  total=n;gone=0}
+ init();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(init,200)});
+ const mv=e=>{const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mx=p.clientX-r.left;my=p.clientY-r.top;active=true};
+ c.addEventListener('pointermove',mv);c.addEventListener('touchmove',mv,{passive:true});c.addEventListener('pointerleave',()=>{active=false;mx=my=-999});
+ /* forward pointer to hero underneath so buttons still work */
+ c.style.pointerEvents='none';$('.hero').addEventListener('pointermove',mv);
+ let t=0;
+ function f(){t+=.01;x.clearRect(0,0,W,H);
+  const dx=mx-pmx,dy=my-pmy,sp=Math.min(40,Math.hypot(dx,dy));pmx=mx;pmy=my;
+  for(const p of P){if(p.out)continue;
+   if(active){const ex=p.x-mx,ey=p.y-my,d2=ex*ex+ey*ey,R=130;if(d2<R*R){const d=Math.sqrt(d2)||1,k=(1-d/R)*(1.2+sp*.08);p.vx+=ex/d*k+dx*.02;p.vy+=ey/d*k+dy*.02}}
+   p.x+=p.vx+Math.sin(t+p.ph)*.08;p.y+=p.vy+Math.cos(t*.8+p.ph)*.06;p.vx*=.95;p.vy*=.95;
+   if(p.x<-20||p.x>W+20||p.y<-20||p.y>H+20){p.out=true;gone++;continue}
+   x.globalAlpha=p.a;x.fillStyle=p.big?'#9a8f7c':'#b9ae99';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  x.globalAlpha=1;const pct=Math.round(gone/total*100);meter.lastChild.textContent=pct+'%';
+  if(pct>=85&&!meter.classList.contains('clean')){meter.classList.add('clean');meter.firstChild.textContent='Чисто! Вот так и с вашим ноутбуком ';}
+  requestAnimationFrame(f)}
+ if(!RM)requestAnimationFrame(f);else meter.style.display='none';
+})();
+/* split heading stagger */
+$$('#h1 .w>span').forEach((s,i)=>s.style.transitionDelay=(.15+i*.12)+'s');
+
+/* ---------- keyboard keys ---------- */
+(function(){const k=$('#keys');let h='';for(let i=0;i<56;i++)h+='<i></i>';h+='<i></i><i></i><i></i><i></i><i class="sp"></i><i></i><i></i><i></i><i></i>';k.innerHTML=h})();
+/* fan dust specks */
+(function(){const g=$('#fdust');let h='';for(let i=0;i<70;i++){const a=Math.random()*6.28,r=Math.random()*58;h+=`<circle cx="${(330+Math.cos(a)*r).toFixed(1)}" cy="${(120+Math.sin(a)*r).toFixed(1)}" r="${(1+Math.random()*3).toFixed(1)}" opacity="${(.5+Math.random()*.5).toFixed(2)}"/>`}g.innerHTML=h})();
+
+/* ---------- EXPLODED LAPTOP SCENE ---------- */
+(function(){
+ const sec=$('#scene'),L=$$('#stack .ly'),steps=$$('#steps li'),ms=$('#mstep'),temp=$('#temp'),fan=$('#fan'),fd=$('#fdust'),
+  st=k=>$(`.st[data-s="${k}"]`),scPr=$('#scPr'),scPct=$('#scPct'),scIn=$('#scIn'),lit=$('#lit'),sprog=$('#sprog');
+ const base=[0,6,12,20,30,38],spread=[0,70,140,220,300,390];
+ const TXT=[['01 · Разбор','Аккуратно вскрываю корпус и раскладываю всё по слоям.'],['02 · Диагностика','Проверяю плату, память, накопитель и температуру.'],['03 · Чистка','Убираю пыль из кулера, меняю термопасту. Минус 30 градусов.'],['04 · Система','Ставлю Windows, драйверы, Office и нужные программы.'],['05 · Сборка','Собираю обратно, проверяю — и отдаю как новый.']];
+ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ let cur=-1,ang=0,last=-1;
+ function prog(){const r=sec.getBoundingClientRect(),s=r.height-innerHeight;return s>0?cl(-r.top/s):0}
+ function render(p){
+  const open=ease(seg(p,0,.18))*(1-ease(seg(p,.84,.98)));
+  L.forEach((l,i)=>{const z=base[i]+spread[i]*open;l.style.transform=`translateZ(${z}px)`});
+  const s=p<.2?0:p<.42?1:p<.6?2:p<.82?3:4;
+  if(s!==cur){cur=s;steps.forEach((li,i)=>li.classList.toggle('on',i===s));ms.innerHTML=`<b>${TXT[s][0]}</b>${TXT[s][1]}`}
+  /* diagnostics chips */
+  const dg=p>.22&&p<.86;st('mb').classList.toggle('on',dg);st('mb').classList.toggle('good',dg);
+  st('bat').classList.toggle('on',dg);
+  const clean=seg(p,.44,.58);
+  st('cool').classList.toggle('on',dg);st('cool').classList.toggle('bad',clean<1);st('cool').classList.toggle('good',clean>=1);
+  st('cool').textContent=clean>=1?'ЧИСТО ✓':'ПЫЛЬ '+Math.round(92*(1-clean))+'%';
+  fd.style.opacity=1-clean;fd.style.transform=`translate(${clean*40}px,${-clean*30}px)`;
+  const t=Math.round(94-36*clean);temp.textContent=t+'°';temp.classList.toggle('cool',clean>=1);
+  /* OS install */
+  const os=seg(p,.62,.8);const scr=st('scr');scr.classList.toggle('on',p>.6&&p<.86);scr.classList.toggle('good',os>=1);scr.textContent=os>=1?'WINDOWS ✓':'WINDOWS…';
+  scPr.style.width=os*100+'%';scPct.textContent=os>0?(os<1?'Установка системы · '+Math.round(os*100)+'%':'Драйверы и программы ✓'):'';
+  scIn.firstChild.textContent=os>0?'':'НЕТ СИГНАЛА';
+  lit.style.opacity=seg(p,.88,.96);
+  sprog.style.width=p*100+'%';
+ }
+ function loop(){const p=prog();if(p!==last){render(p);last=p}
+  if(!RM){const sp=1.5+8*seg(last,.44,.58)*(last<.84?1:0)+(last>.9?6:0);ang=(ang+sp)%360;fan.style.transform=`rotate(${ang}deg)`}
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+})();
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*.08)+'s';io.observe(el)});
+
+/* ---------- service card glow + terminal ---------- */
+$$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+(function(){
+ const term=$('#term');const lines=['> diag --full laptop','  CPU temp ......... 94°C  <span style="color:var(--red)">HIGH</span>','  RAM 16 GB ........ <span class="ok">OK</span>','  SSD health ....... <span class="ok">98%</span>','  Кулер ............ пыль → <span class="ok">чистка</span>','  CPU temp ......... 58°C  <span class="ok">OK</span>'];
+ let started=false;
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;run()}},{threshold:.4}).observe(term);
+ function run(){let i=0;term.innerHTML='';const step=()=>{if(i<lines.length){term.innerHTML=lines.slice(0,++i).join('<br>')+' <span class="cur"></span>';setTimeout(step,RM?0:520)}else setTimeout(()=>{i=0;step()},4200)};step()}
+})();
+
+/* ---------- mode tabs ---------- */
+(function(){const bs=$$('#mtabs button'),pill=$('#pill'),ps=$$('.mpane');
+ function set(i){bs.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});ps.forEach((p,j)=>p.classList.toggle('on',j===i));
+  pill.style.width=bs[i].offsetWidth+'px';pill.style.transform=`translateX(${bs[i].offsetLeft-5}px)`}
+ bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));addEventListener('resize',()=>set(bs.findIndex(b=>b.classList.contains('on'))));
+ document.fonts.ready.then(()=>set(0));set(0);
+})();
+
+/* ---------- barter ---------- */
+(function(){
+ const me=['Чистка ноутбука','Установка Windows','Ремонт компьютера','Office и программы','Установка игр'],
+  you=['Стрижка','Фотосессия','Торт на праздник','Уроки английского','Ремонт авто','Маникюр','Дизайн логотипа','Массаж'];
+ const bm=$('#bMe'),by=$('#bYou');let i=0;
+ setInterval(()=>{if(RM)return;i++;[bm,by].forEach(e=>e.classList.add('out'));setTimeout(()=>{bm.textContent=me[i%me.length];by.textContent=you[i%you.length];[bm,by].forEach(e=>e.classList.remove('out'))},350)},3000);
+ const all=you.concat(['Доставка','Уборка','Пицца','Сантехника','Электрика','Видеомонтаж','Репетиторство','Тренировка']);
+ const row=a=>{const h=a.map(t=>`<span>${t}</span>`).join('');return h+h};
+ $('#r1').innerHTML=row(all.slice(0,8));$('#r2').innerHTML=row(all.slice(8));
+})();
+
+/* ---------- order form ---------- */
+(function(){
+ const bub=$('#bubble'),sent=$('#sent');
+ $$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(g.hasAttribute('data-one'))g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));else b.classList.toggle('on');upd()}));
+ ['#dist','#nm'].forEach(s=>$(s).addEventListener('input',upd));
+ function val(g){return $$(`.chips[data-g="${g}"] button.on`).map(b=>b.textContent)}
+ function upd(){const nm=$('#nm').value.trim(),dev=val('dev')[0]||'устройство',pr=val('pr'),fm=val('fm')[0],d=$('#dist').value.replace('Район: ','');
+  bub.textContent=`Здравствуйте, Мукажан!${nm?' Меня зовут '+nm+'.':''}\n${dev}: ${pr.length?pr.join(', ').toLowerCase():'нужна помощь'}.\n`+(fm==='Удалённо'?'Удобно удалённо.':fm==='Бартер)'?'Интересует бартер — предложу свою услугу 🙂':'Нужен выезд, район '+d+'.');sent.textContent=''}
+ upd();
+ $('#send').addEventListener('click',()=>{sent.textContent='Демо-форма: в рабочей версии откроется WhatsApp с этим сообщением.'});
+})();
+</script>
+</body>
+</html>
