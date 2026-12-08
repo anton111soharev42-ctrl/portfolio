@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фабрика Улыбок</title>
+<meta name="claude:search" content="Демо-сайт семейной стоматологии в виде фабрики улыбок: анимированный конвейер, по которому зубы проходят станции чистки, лечения и блеска, цены в виде фабричных бирок, детский раздел, оценки пациентов, галерея, отзывы и форма записи. Тёплый кремово-красный игривый лендинг с моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  playful family clinic: warm, cheerful, kids welcome, still tidy
+   IDEA   a smile factory: a production line where teeth ride a conveyor through cleaning, treatment and shine stations
+   PICTURE full-width conveyor belt scene with rolling belt, turning gears, working machine arms and teeth turning white
+   COLOUR cream #fff4e6 ground, red #e3262f (the logo's smile arc), chocolate #4a2a1c ink like the clinic's chairs; night #1d120c
+   TYPE   Rubik 800 display + Rubik text
+   LAYOUT title across the top, conveyor beneath it full width; offers ticker; services; price tags; kids band; scores; gallery; reviews; contacts+form */
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#1d120c);--ink:light-dark(#4a2a1c,#f8e9da);--mut:light-dark(#86644f,#c4a892);--card:light-dark(#ffffff,#2a1a12);--line:light-dark(#f0dcc4,#3d281c);--red:#e3262f;--red2:light-dark(#c81d26,#ff5a5f);--choc:light-dark(#4a2a1c,#120a06);--metal:light-dark(#c9b8a6,#5a4436);--metal2:light-dark(#a89582,#3f2f25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:58ch;margin:14px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:16px;background:var(--red);color:#fff;font:700 16px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 #9d151c;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #9d151c}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #9d151c}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:50%;background:#fff}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mut)}
+nav .links a:hover{color:var(--red2)}
+nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
+@media(max-width:900px){nav .links{display:none}nav .tel{margin-left:auto}}
+@media(max-width:440px){nav .tel{display:none}}
+
+/* hero */
+.hero{padding:104px max(5vw,16px) 0;position:relative}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(44px,8.2vw,112px);line-height:.95}
+.hero h1 .r{color:var(--red2)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.4em) rotate(8deg);animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero p{margin:0 0 18px;font-size:clamp(17px,1.5vw,19px);color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;animation:fd .7s ease forwards}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+
+/* conveyor */
+.factory{position:relative;height:clamp(300px,34vw,420px);margin-top:clamp(24px,4vw,48px);overflow:hidden}
+.factory .wall{position:absolute;inset:0 0 26%;background:repeating-linear-gradient(90deg,transparent 0 118px,color-mix(in srgb,var(--line) 70%,transparent) 118px 120px)}
+.st{position:absolute;bottom:31%;width:clamp(78px,13vw,150px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;z-index:2}
+.st .box{width:100%;border-radius:14px 14px 6px 6px;background:var(--choc);color:#fff;text-align:center;padding:10px 6px 12px;font-weight:700;font-size:clamp(12px,1.2vw,15px);position:relative}
+.st .box::after{content:"";position:absolute;left:50%;top:8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#5cff8f;box-shadow:0 0 8px #5cff8f;animation:blink 1.2s infinite}
+.st .box span{display:block;margin-top:12px}
+@keyframes blink{50%{opacity:.25}}
+.st .arm{width:10px;height:clamp(40px,5vw,62px);background:var(--metal);border-radius:0 0 6px 6px;position:relative;animation:press 1.5s ease-in-out infinite;transform-origin:top}
+.st .arm::after{content:"";position:absolute;left:50%;bottom:-12px;width:30px;height:14px;margin-left:-15px;border-radius:4px;background:var(--metal2)}
+.st:nth-of-type(2) .arm{animation-delay:.5s}
+.st:nth-of-type(3) .arm{animation-delay:1s}
+.st .arm.brush::after{width:34px;margin-left:-17px;background:repeating-linear-gradient(90deg,#fff 0 3px,var(--red) 3px 5px)}
+.st .arm.shine::after{background:radial-gradient(circle,#fffbe0 20%,#ffd84d 60%);border-radius:50%;width:22px;height:22px;margin-left:-11px;bottom:-16px;box-shadow:0 0 18px 4px #ffe27a}
+@keyframes press{50%{transform:scaleY(1.32)}}
+.belt{position:absolute;left:-2%;right:-2%;bottom:18%;height:8%;min-height:26px;border-radius:30px;background:repeating-linear-gradient(90deg,var(--metal2) 0 20px,var(--metal) 20px 40px);animation:roll 1s linear infinite;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+@keyframes roll{to{background-position:40px 0}}
+.legs{position:absolute;left:0;right:0;bottom:0;height:18%;background:repeating-linear-gradient(90deg,transparent 0 160px,var(--metal2) 160px 172px)}
+.gear{position:absolute;bottom:13%;width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);animation:spin 3s linear infinite;z-index:1}
+.gear{fill:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rider{position:absolute;left:0;bottom:26%;width:clamp(46px,5vw,64px);height:clamp(46px,5vw,64px);animation:ride 14s linear infinite;z-index:1}
+.rider svg{width:100%;height:100%;overflow:visible}
+.rider{animation-delay:var(--d)}
+.rider .tf{animation:tint 14s linear infinite var(--d)}
+.rider .spot{animation:spot 14s linear infinite var(--d)}
+.rider .face{animation:face 14s linear infinite var(--d)}
+@keyframes ride{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
+@keyframes tint{0%,30%{fill:#e7c27c}34%,100%{fill:#ffffff}}
+@keyframes spot{0%,53%{opacity:1}57%,100%{opacity:0}}
+@keyframes face{0%,76%{opacity:0}80%,100%{opacity:1}}
+.factory .out{position:absolute;right:max(3vw,10px);top:12px;padding:8px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:14px;box-shadow:0 4px 0 var(--line);white-space:nowrap}
+.factory .out b{color:var(--red2);font-variant-numeric:tabular-nums}
+
+/* ticker */
+.tk{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
+.tk .t{display:inline-flex;gap:36px;padding-right:36px;animation:mq 34s linear infinite;font-weight:700;font-size:20px}
+.tk i{font-style:normal;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:40px}
+.sv{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 5px 0 var(--line);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sv:hover{transform:translateY(-6px) rotate(-1deg)}
+.sv svg{width:44px;height:44px;fill:none;stroke:var(--red2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.sv p{color:var(--mut);margin:6px 0 0;font-size:15px}
+
+/* price tags */
+.prices{background:var(--choc);color:#fff8ef}
+.prices .lead{color:#d9bfa8}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:34px 18px;margin-top:56px}
+.tag{position:relative;background:#fff8ef;color:#4a2a1c;border-radius:10px 10px 18px 18px;padding:30px 22px 22px;transform-origin:50% -26px;transition:transform .2s}
+.tag::before{content:"";position:absolute;left:50%;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--choc);box-shadow:0 0 0 3px #d9bfa8}
+.tag::after{content:"";position:absolute;left:50%;top:-26px;width:2px;height:40px;background:#d9bfa8}
+.tag.sw{animation:swing 1.4s ease}
+@keyframes swing{20%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}100%{transform:none}}
+.tag h3{font-size:17px;margin-top:6px}
+.tag .pr{font-size:clamp(28px,2.8vw,36px);font-weight:800;color:var(--red);margin-top:12px;white-space:nowrap}
+.tag .k{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#86644f}
+.note{font-size:13px;color:#d9bfa8;margin-top:24px}
+
+/* kids */
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.kid-art{position:relative;aspect-ratio:4/3;border-radius:32px;background:var(--red);overflow:hidden}
+.kid-art svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{animation:rise 6s linear infinite;transform-box:fill-box}
+@keyframes rise{from{transform:translateY(40px);opacity:0}15%{opacity:.8}to{transform:translateY(-420px);opacity:0}}
+.wave{transform-box:fill-box;transform-origin:20% 90%;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+.kids ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.kids li{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:16px;background:var(--card);font-weight:600}
+.kids li b{color:var(--red2);white-space:nowrap}
+@media(max-width:820px){.kids{grid-template-columns:minmax(0,1fr)}}
+
+/* scores */
+.scores{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.big{font-size:clamp(84px,12vw,160px);font-weight:800;line-height:.9;color:var(--red2);margin-top:24px;white-space:nowrap}
+.stars{display:flex;gap:6px;margin-top:12px}
+.stars svg{width:28px;height:28px;fill:#ffb000}
+.bars{display:grid;gap:15px;align-content:start}
+.bar .h{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+.bar .h small{color:var(--mut);font-weight:400}
+.bar .h span:last-child{white-space:nowrap}
+.bar .tr{height:12px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:9px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#f0484f 10px 20px);transition:width 1.4s cubic-bezier(.2,.8,.2,1);animation:roll 1s linear infinite}
+@media(max-width:820px){.scores{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.gal figure{margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.07) rotate(.5deg)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:10px;background:#fff8ef;color:#4a2a1c;font-size:13px;font-weight:700}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:40px}
+.rev{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 5px 0 var(--line)}
+.rev blockquote{margin:0}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;font-weight:700}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--red);color:#fff;flex:none}
+.who small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.src{display:inline-block;margin-top:22px;color:var(--red2);font-weight:700}
+
+/* contacts */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px}
+.info{display:grid;gap:22px;align-content:start}
+.info .k{color:var(--mut);font-size:14px}
+.info .v{font-size:19px;font-weight:700}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px 28px;margin-top:6px;font-size:15px}
+.hours span:nth-child(even){white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours .today{color:var(--red2);font-weight:700}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#22b35e;box-shadow:0 0 0 0 #22b35e;animation:pulse 2s infinite}
+.open.closed i{background:var(--red);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.acc{display:flex;flex-wrap:wrap;gap:8px}
+.acc span{padding:6px 12px;border-radius:10px;background:var(--card);font-size:14px}
+.map{border-radius:24px;overflow:hidden;min-height:300px;background:var(--line)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+form{background:var(--choc);color:#fff8ef;border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+form h3{font-size:26px;font-weight:800}
+form>p{margin:0;color:#d9bfa8}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{font:16px Rubik,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:0;background:#fff8ef;color:#4a2a1c;width:100%}
+.ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.12);font-size:15px}
+.ok.show{display:block;animation:fd .5s ease}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ch,.fade,.rv{opacity:1;transform:none}.rider{display:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="">Фабрика Улыбок</a>
+  <div class="links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#kids">Детям</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>
+  <a class="tel" href="tel:+79325058677">+7 (932) 505-86-77</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="top">
+    <h1 id="h1"><span>Фабрика</span><br><span class="r">улыбок</span></h1>
+    <div>
+      <p class="fade" style="animation-delay:.9s">Семейная стоматология на Кондратьевском. Лечим взрослых и детей, ставим импланты и брекеты. Первый приём бесплатно, оплата частями.</p>
+      <div class="cta fade" style="animation-delay:1.1s"><a class="btn" href="#book">Записаться бесплатно</a><a class="btn alt" href="#prices">Цены</a></div>
+    </div>
+  </div>
+  <div class="factory" aria-hidden="true" id="factory">
+    <div class="wall"></div>
+    <div class="out">Улыбок сегодня: <b id="made">0</b></div>
+    <div class="st" style="left:24%"><div class="box"><span>Чистка</span></div><div class="arm brush"></div></div>
+    <div class="st" style="left:50%"><div class="box"><span>Лечение</span></div><div class="arm"></div></div>
+    <div class="st" style="left:76%"><div class="box"><span>Блеск</span></div><div class="arm shine"></div></div>
+    <div id="riders"></div>
+    <div class="belt"></div>
+    <svg class="gear" style="left:6%" viewBox="0 0 64 64"><path id="gp" d="M28 2h8l1.5 7.2 5 2 6.2-4 5.6 5.6-4 6.2 2 5L62 28v8l-7.2 1.5-2 5 4 6.2-5.6 5.6-6.2-4-5 2L36 62h-8l-1.5-7.2-5-2-6.2 4-5.6-5.6 4-6.2-2-5L2 36v-8l7.2-1.5 2-5-4-6.2 5.6-5.6 6.2 4 5-2zM32 22a10 10 0 100 20 10 10 0 000-20z"/></svg>
+    <svg class="gear" style="right:6%;animation-direction:reverse" viewBox="0 0 64 64"><use href="#gp"/></svg>
+    <div class="legs"></div>
+  </div>
+</header>
+
+<div class="tk" aria-hidden="true"><div class="t" id="tk"></div></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2 class="rv">Что производит фабрика</h2>
+    <p class="lead rv">Полный цикл: от профилактики до имплантации, включая лечение под микроскопом и скайсы.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band prices" id="prices">
+  <div class="wrap">
+    <h2 class="rv">Цены без мелкого шрифта</h2>
+    <p class="lead rv">Услуги «под ключ»: в цену уже входит всё необходимое на приёме. Наведите на бирку.</p>
+    <div class="tags" id="tags"></div>
+    <p class="note">Цены из витрины клиники на Яндекс Картах. Есть противопоказания, посоветуйтесь с врачом.</p>
+  </div>
+</section>
+
+<section class="band" id="kids">
+  <div class="wrap kids">
+    <div class="kid-art rv" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <g fill="#fff" opacity=".35"><circle class="bubble" cx="60" cy="300" r="10" style="animation-delay:0s"/><circle class="bubble" cx="330" cy="300" r="14" style="animation-delay:2s"/><circle class="bubble" cx="120" cy="300" r="7" style="animation-delay:3.5s"/><circle class="bubble" cx="280" cy="300" r="8" style="animation-delay:1s"/><circle class="bubble" cx="200" cy="300" r="6" style="animation-delay:4.5s"/></g>
+        <ellipse cx="200" cy="262" rx="80" ry="10" fill="#000" opacity=".15"/>
+        <g transform="translate(130 50)">
+          <path d="M8 60C8 26 34 8 60 14c12 3 16 8 18 8s6-5 18-8c26-6 52 12 52 46 0 26-10 40-15 64-5 26-7 60-17 88-5 14-17 14-20 0-5-22-7-50-18-50s-13 28-18 50c-3 14-15 14-20 0C30 184 28 150 23 124 18 100 8 86 8 60z" transform="scale(.78)" fill="#fff"/>
+          <circle cx="40" cy="70" r="6" fill="#4a2a1c"/><circle cx="76" cy="70" r="6" fill="#4a2a1c"/>
+          <path d="M40 92q18 18 36 0" stroke="#4a2a1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="30" cy="86" r="6" fill="#ff9aa0"/><circle cx="86" cy="86" r="6" fill="#ff9aa0"/>
+          <g class="wave"><path d="M112 72c14-6 22-18 24-30" stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="137" cy="38" r="10" fill="#fff"/></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h2 class="rv">Детский цех</h2>
+      <p class="lead rv">Отдельный детский кабинет и врачи, которые умеют договориться с маленьким пациентом. 89% родителей в отзывах довольны детской стоматологией.</p>
+      <ul class="rv"><li>Детская чистка зубов<b>3 000 ₽</b></li><li>Детская пломба под ключ<b>6 000 ₽</b></li><li>Первый осмотр и консультация<b>бесплатно</b></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap scores">
+    <div>
+      <h2 class="rv">Контроль качества</h2>
+      <div class="big"><span id="rate">0</span></div>
+      <div class="stars" id="stars"></div>
+      <p class="lead">497 оценок и 290 отзывов на Яндекс Картах. Справа доля положительных упоминаний по самым частым темам.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Наши цеха</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Что говорят пациенты</h2>
+    <div class="revs" id="revs"></div>
+    <a class="src" href="https://yandex.ru/maps/org/fabrika_ulybok/40446133211/reviews/">Все 290 отзывов на Яндекс Картах →</a>
+  </div>
+</section>
+
+<section class="band" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Проходная</h2>
+    <div class="cgrid">
+      <div class="info">
+        <div><div class="k">Адрес</div><div class="v">Кондратьевский проспект, 51, корпус 4</div><div class="k">Остановка «Площадь Калинина», 156 м · есть парковка</div></div>
+        <div><div class="k">Телефон</div><div class="v"><a href="tel:+79325058677" style="text-decoration:none">+7 (932) 505-86-77</a></div></div>
+        <div><div class="k">Время работы</div><div class="open" id="open"><i></i><span></span></div><div class="hours" id="hours"></div></div>
+        <div><div class="k" style="margin-bottom:8px">Доступная среда</div><div class="acc"><span>Пандус</span><span>Вход для колясок</span><span>Туалет для людей с инвалидностью</span><span>Парковка для людей с инвалидностью</span></div></div>
+        <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.389656%2C59.972595&z=16&oid=40446133211" title="Клиника на карте" loading="lazy"></iframe></div>
+      </div>
+      <form id="book" novalidate>
+        <h3>Записаться на бесплатный приём</h3>
+        <p>Перезвоним и подберём время. Можно записать сразу всю семью.</p>
+        <label for="fn">Имя<input id="fn" autocomplete="name"></label>
+        <label for="fp">Телефон<input id="fp" type="tel" autocomplete="tel" placeholder="+7"></label>
+        <label for="fw">Для кого<select id="fw"><option>Для взрослого</option><option>Для ребёнка</option><option>Для всей семьи</option></select></label>
+        <label for="fs">Услуга<select id="fs"></select></label>
+        <button class="btn" type="submit">Записаться</button>
+        <div class="ok" id="ok">Спасибо! Это демо-версия, заявка никуда не отправлена. На настоящем сайте администратор перезвонит вам.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>«Фабрика Улыбок» · Кондратьевский пр., 51, корп. 4, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* letters pop */
+let k=0;$('#h1').querySelectorAll('span').forEach(s=>{s.innerHTML=[...s.textContent].map(c=>`<span class="ch" style="animation-delay:${.15+(k++)*.05}s">${esc(c)}</span>`).join('')});
+
+/* conveyor riders */
+const tooth=`<svg viewBox="0 0 64 64"><path class="tf" d="M6 22C6 10 15 4 24 6c4 1 6 3 8 3s4-2 8-3c9-2 18 4 18 16 0 9-4 14-5 22-2 9-2 15-5 19-2 3-5 3-6 0-2-6-2-12-6-12s-4 6-6 12c-1 3-4 3-6 0-3-4-3-10-5-19C10 36 6 31 6 22z" stroke="#4a2a1c" stroke-width="2.5"/><circle class="spot" cx="40" cy="20" r="5" fill="#4a2a1c" opacity=".8"/><g class="face" fill="none" stroke="#4a2a1c" stroke-width="2.5" stroke-linecap="round"><path d="M23 22v2M41 22v2"/><path d="M24 31q8 7 16 0"/></g><path class="face" d="M52 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc400"/></svg>`;
+const N=6;$('#riders').innerHTML=Array.from({length:N},(_,i)=>`<div class="rider" style="--d:${-(14/N)*i}s">${tooth}</div>`).join('');
+
+/* smiles counter: ticks each time a tooth leaves the belt */
+let made=37;const mk=$('#made');mk.textContent=made;
+if(!reduce)setInterval(()=>{made++;mk.textContent=made;mk.animate([{transform:'scale(1.5)'},{transform:'none'}],{duration:400})},14000/N);
+
+/* ticker */
+const offers=['Приём бесплатно','Плати частями','Лечение кариеса под ключ от 7 500 ₽','Детские акции','Подарочные сертификаты','Имплантаты All-on-4 и All-on-6','Гарантия на лечение'];
+const ln=offers.map(t=>`<span>${t}</span><i>✦</i>`).join('');$('#tk').innerHTML=ln+ln;
+
+/* services */
+const ic={
+ car:'<path d="M10 18c0-8 6-12 12-11 3 .5 4 2 5 2s2-1.5 5-2c6-1 12 3 12 11 0 6-3 9-3.5 14-1 6-1 11-3.5 16-1 2.5-3.5 2.5-4.2 0-1-4-1.3-9-4.3-9s-3.3 5-4.3 9c-.7 2.5-3.2 2.5-4.2 0C18 43 18 38 17 32c-.6-5-3.5-8-3.5-14z"/>',
+ imp:'<path d="M14 5h20l-3 9H17z"/><path d="M17 14h14M18 19h12M19 24h10M20 29h8l-4 14"/>',
+ cln:'<path d="M8 40l20-20"/><path d="M26 22l9-9 6 6-9 9z"/><path d="M31 9V5M37 11l3-3M39 17h4"/>',
+ ort:'<path d="M4 24h40"/><rect x="7" y="18" width="7" height="12" rx="2"/><rect x="20.5" y="18" width="7" height="12" rx="2"/><rect x="34" y="18" width="7" height="12" rx="2"/>',
+ mic:'<circle cx="20" cy="20" r="10"/><path d="M27 27l13 13M16 17c1-2 3-3 5-3"/>',
+ ven:'<path d="M24 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M37 31l1.5 4.5 4.5 1.5-4.5 1.5L37 43l-1.5-4.5L31 37l4.5-1.5z"/>',
+ crw:'<path d="M9 20l5 5 5-8 5 8 5-8 5 8 5-5-3 12H12z"/><path d="M12 37h24"/>',
+ sur:'<path d="M10 38L32 16l4 4-22 22h-4z"/><path d="M28 12l8 8"/>'
+};
+const svc=[['car','Лечение кариеса','Под ключ от 7 500 ₽: анестезия, пломба и полировка в одной цене.'],['mic','Каналы под микроскопом','Лечение пульпита, периодонтита и кист без лишних удалений.'],['imp','Имплантация','Одиночные импланты и челюсть за один этап: All-on-4 и All-on-6.'],['crw','Протезирование','Коронки и протезы, ортопед и челюстно-лицевой хирург в штате.'],['ort','Брекеты','Ортодонтия для подростков и взрослых, скайсы для блеска улыбки.'],['ven','Эстетика','Виниры, люминиры, реставрация и отбеливание.'],['cln','Гигиена','Профессиональная чистка и лечение дёсен.'],['sur','Удаление','Сложные «восьмёрки» под хорошей анестезией.']];
+$('#svc').innerHTML=svc.map(([k,t,d],i)=>`<article class="sv rv" style="transition-delay:${(i%4)*.07}s"><svg viewBox="0 0 48 48">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+/* price tags */
+const prices=[['Лечение кариеса под ключ',7500,''],['Профессиональная чистка зубов',6000,''],['Удаление зуба',5000,''],['Детская пломба под ключ',6000,'Детям'],['Детская чистка зубов',3000,'Детям'],['Челюсть All-on-4: 4 импланта и протез',150000,'Импланты'],['Имплантация All-on-6 и протез',200000,'Импланты']];
+$('#tags').innerHTML=prices.map(([t,p,g],i)=>`<div class="tag rv" style="transition-delay:${(i%4)*.06}s">${g?`<span class="k">${g}</span>`:''}<h3>${t}</h3><div class="pr">${p.toLocaleString('ru-RU')} ₽</div></div>`).join('')+`<div class="tag rv"><span class="k">Всем</span><h3>Консультация и первый приём</h3><div class="pr">0 ₽</div></div>`;
+document.querySelectorAll('.tag').forEach(t=>t.addEventListener('pointerenter',()=>{if(reduce)return;t.classList.remove('sw');void t.offsetWidth;t.classList.add('sw')}));
+
+/* scores */
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>';
+$('#stars').innerHTML=star.repeat(5);
+const sc=[['Чистота',96,27],['Оборудование',93,15],['Время ожидания',91,55],['Протезирование',91,23],['Анестезия',90,21],['Качество лечения',89,166],['Детская стоматология',89,35],['Импланты',88,16]];
+const pl=n=>n%10==1&&n%100!=11?'отзыв':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'отзыва':'отзывов';
+$('#bars').innerHTML=sc.map(([t,p,n])=>`<div class="bar"><div class="h"><span>${t} <small>· ${n} ${pl(n)}</small></span><span>${p}%</span></div><div class="tr"><i data-w="${p}"></i></div></div>`).join('');
+
+/* gallery */
+const g=[['f3','Кабинет с микроскопом'],['f7','Наш врач'],['f10','Кабинет терапии'],['f13','Хирургический кабинет'],['f14','Светлый кабинет'],['f17','Коридор']];
+$('#gal').innerHTML=g.map(([f,c],i)=>`<figure class="rv" style="transition-delay:${(i%3)*.08}s"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+
+/* reviews */
+const revs=[
+ ['Алиса Дубовая','11 августа','Обратилась для лечения зубов с глубоким кариесом. Приём начался ровно по записи. Внутри чистота и современное оборудование. Лечение прошло без боли, врачи сработали аккуратно и без навязывания лишних услуг. Цены вполне адекватные за такое качество.'],
+ ['Нургюн Нагиева','6 августа','Удаляла сложную «восьмёрку», которая росла горизонтально. Очень боялась идти, но хирург оказался волшебником и справился минут за двадцать. Анестезия действовала отлично. Врач дал чёткие рекомендации, поэтому отёк на следующий день был минимальный.'],
+ ['Амира','6 августа','Наконец-то сняла брекеты и не могу налюбоваться своей новой улыбкой. Лечилась у ортодонта почти два года, врач всегда подробно отвечал на мои вопросы. Удобно, что администраторы заранее напоминают о приёмах. Результат превзошёл все ожидания.']
+];
+$('#revs').innerHTML=revs.map(([n,d,t],i)=>`<article class="rev rv" style="transition-delay:${i*.1}s"><div class="stars" style="margin:0">${star.replace('<svg','<svg style="width:18px;height:18px"').repeat(5)}</div><blockquote>${esc(t)}</blockquote><div class="who"><div class="av">${esc(n[0])}</div><div>${esc(n)}<small>${esc(d)} · Яндекс Карты</small></div></div></article>`).join('');
+
+/* hours */
+const days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const now=new Date(),td=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+$('#hours').innerHTML=days.map((d,i)=>`<span class="${i==td?'today':''}">${d}</span><span class="${i==td?'today':''}">09:00–21:00</span>`).join('');
+const op=$('#open'),isOpen=hr>=9&&hr<21;op.classList.toggle('closed',!isOpen);op.querySelector('span').textContent=isOpen?'Сейчас открыто, до 21:00':'Сейчас закрыто, откроемся в 9:00';
+
+/* form */
+$('#fs').innerHTML=['Бесплатная консультация',...svc.map(s=>s[1])].map(t=>`<option>${t}</option>`).join('');
+$('#book').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn'),p=$('#fp');if(!n.value.trim()){n.focus();return}if(p.value.replace(/\D/g,'').length<10){p.focus();return}$('#ok').classList.add('show')});
+
+/* reveal + counters */
+const countTo=(el,to,dec,D=1500)=>{if(reduce){el.textContent=to.toFixed(dec).replace('.',',');return}const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/D),e=1-(1-q)**3;el.textContent=(to*e).toFixed(dec).replace('.',',');if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('on');if(el.id==='rate')countTo(el,5,1);if(el.id==='bars')el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(el)}),{threshold:.15});
+document.querySelectorAll('.rv,#rate,#bars').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('on')),6000);
+
+/* nav + conveyor speeds up while scrolling */
+const nav=$('#nav');let last=scrollY,boost=0;
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>30);if(reduce)return;boost=Math.min(3,boost+Math.abs(scrollY-last)/120);last=scrollY},{passive:true});
+if(!reduce){const fac=$('#factory');let anims=null,prev=1;const tick=()=>{anims??=fac.getAnimations({subtree:true}).filter(a=>['ride','tint','spot','face','spin','roll'].includes(a.animationName));boost*=.93;const r=Math.round((1+boost)*20)/20;if(r!==prev){anims.forEach(a=>a.playbackRate=r);prev=r}requestAnimationFrame(tick)};requestAnimationFrame(()=>requestAnimationFrame(tick))}
+}
+</script>
+</body>
+</html>
