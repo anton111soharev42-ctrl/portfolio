@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnnLine — бельё ручной работы</title>
+<meta name="claude:search" content="Демо-концепт премиального сайта бренда белья ручной работы AnnLine из Петербурга: заставка с рисующимся логотипом, золотая нить, прошивающая страницу при прокрутке, горизонтальная лента коллекции, каталог с фильтром по оттенку, карточка комплекта с мерками для индивидуального пошива, корзина с выбором доставки, цитата основательницы и этапы пошива. Пудровый, айвори, винный и шоколадный с золотом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE  an intimate Petersburg atelier: tender, confident, made by hand for one woman at a time
+   IDEA   every set is sewn: a single gold thread stitches its way down the page as you read
+   PICTURE the brand's own flat-lays of lace on linen and wood, framed in arches; a signature that writes itself; a thread that follows the scroll
+   COLOUR ivory #f7f1ec, blush #f1d9d6 (the logo), wine #5a1a2b, chocolate #2f201c, gold hairline #b8976a
+   TYPE   Great Vibes (the handwritten AnnLine signature) + Playfair Display italic display + Manrope light text
+   LAYOUT intro signature; hero with arched stack; horizontal collection ribbon; founder quote; atelier steps; catalog with tone filter and quick view; delivery; Instagram; cart drawer */
+:root{color-scheme:light;--iv:#f7f1ec;--iv2:#efe6de;--bl:#f1d9d6;--bl2:#e7c3bf;--wine:#5a1a2b;--choc:#2f201c;--mut:#85736c;--gold:#b8976a;--line:#e3d6cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--iv);color:var(--choc);font:300 17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h2 em,h1 em{font-style:italic;color:var(--wine)}
+.band{padding:clamp(80px,10vw,150px) max(5vw,18px);position:relative}
+.wrap{max-width:1280px;margin:0 auto;position:relative}
+.over{font:500 12px Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+.lead{color:var(--mut);max-width:52ch;font-size:18px;margin:22px 0 0}
+.sig{font-family:"Great Vibes",Georgia,serif;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 34px;border:1px solid var(--choc);background:var(--choc);color:var(--iv);font:500 13px Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;border-radius:999px;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--wine);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn.line{background:transparent;color:var(--choc)}
+.btn.line::before{background:var(--choc)}
+.btn.line:hover{color:var(--iv)}
+:focus-visible{outline:1.5px solid var(--wine);outline-offset:4px}
+
+/* custom cursor (fine pointers only) */
+.cur{opacity:0;position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--wine);pointer-events:none;z-index:90;transition:width .35s,height .35s,margin .35s,background .35s;display:grid;place-items:center;mix-blend-mode:multiply}
+.cur span{font:500 10px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--iv);opacity:0;transition:opacity .3s}
+.cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:rgba(90,26,43,.85);mix-blend-mode:normal}
+.cur.big span{opacity:1}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:var(--bl);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.8,0,.2,1)}
+.intro.out{transform:translateY(-100%)}
+.intro svg{width:min(70vw,560px);overflow:visible}
+.intro text{font:120px "Great Vibes",Georgia,serif;fill:transparent;stroke:var(--choc);stroke-width:1.1;stroke-dasharray:1400;stroke-dashoffset:1400;animation:write 2.2s cubic-bezier(.6,.1,.3,1) .2s forwards,fill .8s ease 1.9s forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes fill{to{fill:var(--choc)}}
+.intro small{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font:500 11px Manrope;letter-spacing:.4em;text-transform:uppercase;color:var(--choc);opacity:0;animation:fd 1s ease 1.2s forwards}
+@keyframes fd{to{opacity:.7}}
+
+/* thread */
+.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0}
+.thread path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+.needle{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--wine);z-index:2;pointer-events:none}
+.thread .stitch{stroke-dasharray:7 9;opacity:.35}
+main,header,footer{position:relative;z-index:1}
+
+nav{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px max(5vw,18px);transition:background .4s,padding .4s}
+nav.solid{background:rgba(247,241,236,.86);backdrop-filter:blur(14px);padding-block:10px;box-shadow:0 1px 0 var(--line)}
+nav .l,nav .r{display:flex;gap:28px;font:500 12px Manrope;letter-spacing:.22em;text-transform:uppercase}
+nav .r{justify-content:flex-end;align-items:center}
+nav a{text-decoration:none}
+nav .l a,nav .r a{position:relative}
+nav .l a::after,nav .r a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+nav .l a:hover::after,nav .r a:hover::after{transform:scaleX(1);transform-origin:left}
+.brand{font:44px/1 "Great Vibes",Georgia,serif;text-decoration:none;text-align:center}
+.bag{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 12px Manrope;letter-spacing:.22em;text-transform:uppercase;padding:0}
+.bag b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--wine);color:var(--iv);font:600 11px Manrope;letter-spacing:0;transition:transform .3s}
+.bag b.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.4)}}
+@media(max-width:860px){nav{grid-template-columns:auto 1fr auto}nav .l{display:none}nav .brand{text-align:left;font-size:38px}nav .r a{display:none}}
+
+/* hero */
+.hero{min-height:100svh;padding:130px max(5vw,18px) 70px;display:grid;align-items:center;overflow:hidden}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px 60px;align-items:center}
+.hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.98}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.ready .hero h1 .ln span{transform:none}
+.hero .sigline{font:clamp(34px,3.6vw,54px)/1 "Great Vibes",Georgia,serif;color:var(--wine);margin:18px 0 0;opacity:0;transform:translateY(14px);transition:1s 1s}
+.ready .hero .sigline{opacity:1;transform:none}
+.hero p.lead{opacity:0;transition:opacity 1s 1.2s}
+.ready .hero p.lead{opacity:1}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;opacity:0;transition:opacity 1s 1.4s}
+.ready .hero .cta{opacity:1}
+.stack{position:relative;height:min(78svh,760px)}
+.arch{position:absolute;overflow:hidden;border-radius:999px 999px 0 0;box-shadow:0 40px 80px -40px rgba(47,32,28,.45);clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+.ready .arch{clip-path:inset(0 0 0 0)}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.ready .arch img{transform:scale(1)}
+.a1{left:18%;top:0;width:58%;height:84%;z-index:2;transition-delay:.2s}
+.a2{left:0;bottom:0;width:36%;height:46%;z-index:3;transition-delay:.5s}
+.a3{right:0;bottom:6%;width:34%;height:42%;z-index:1;transition-delay:.7s}
+.a2 img,.a3 img{transition-delay:.4s}
+.seal{position:absolute;right:6%;top:4%;z-index:4;width:132px;height:132px;animation:spin 22s linear infinite}
+.seal text{font:500 11px Manrope;letter-spacing:.34em;text-transform:uppercase;fill:var(--choc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal-c{position:absolute;right:calc(6% + 46px);top:calc(4% + 40px);z-index:5;font:38px/1 "Great Vibes",Georgia,serif;color:var(--wine)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{height:min(70svh,560px)}.hero{padding-top:110px}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-flex;gap:56px;padding-right:56px;animation:mq 46s linear infinite;font:italic 400 clamp(26px,3vw,40px) "Playfair Display",serif;color:var(--choc)}
+.mq span::after{content:"✿";font-style:normal;font-size:.5em;color:var(--gold);margin-left:56px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* horizontal collection */
+.hz{position:relative;background:var(--choc);color:var(--iv)}
+.hz .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.hz .head{padding:0 max(5vw,18px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hz h2 em{color:var(--bl2)}
+.hz .over{color:var(--gold)}
+.hz .prog{width:min(260px,40vw);height:1px;background:rgba(247,241,236,.2);position:relative}
+.hz .prog i{position:absolute;inset:0;background:var(--bl2);transform-origin:left;transform:scaleX(0)}
+.track{display:flex;gap:28px;padding:0 max(5vw,18px);will-change:transform}
+.it{flex:none;width:clamp(240px,24vw,340px);cursor:pointer;text-decoration:none}
+.it figure{margin:0;aspect-ratio:3/4.2;overflow:hidden;border-radius:200px 200px 0 0;position:relative}
+.it img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.it:hover img{transform:scale(1.07)}
+.it .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:12px}
+.it .cap b{font:italic 400 30px "Playfair Display",serif}
+.it .cap span{font-size:15px;opacity:.75;white-space:nowrap}
+.it.end{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;aspect-ratio:3/4.2;border:1px solid rgba(247,241,236,.25);border-radius:200px 200px 0 0;color:var(--iv);font:500 12px Manrope;letter-spacing:.24em;text-transform:uppercase;transition:background .5s}.it.end .sig{font-size:64px;letter-spacing:0;text-transform:none;color:var(--bl2)}.it.end:hover{background:rgba(247,241,236,.06)}
+.it .no{font:500 11px Manrope;letter-spacing:.3em;opacity:.5}
+@media(max-width:700px){.hz{height:auto!important}.hz .pin{position:relative;height:auto;padding:90px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);transform:none!important;padding-bottom:10px}.it{scroll-snap-align:start;width:72vw}}
+
+/* founder quote */
+.quote{text-align:center}
+.quote blockquote{margin:0 auto;max-width:21em;font:italic 400 clamp(30px,4vw,58px)/1.22 "Playfair Display",serif}
+.quote blockquote .w{opacity:.14;transition:opacity .4s}
+.quote blockquote .w.on{opacity:1}
+.quote cite{display:block;margin-top:40px;font-style:normal}
+.quote cite .sig{font-size:52px;color:var(--wine);display:block;line-height:1}
+.quote cite small{font:500 12px Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+
+/* atelier steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.step{padding:34px 28px 10px 0;position:relative}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step .n{font:italic 400 64px/1 "Playfair Display",serif;color:var(--bl2)}
+.step h3{font-size:26px;margin:16px 0 10px}
+.step p{color:var(--mut);margin:0;font-size:16px}
+.step::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--wine);transition:width 1.2s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+.step.in::before{width:100%}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}.step+.step{border-left:0;padding-left:0}}
+
+/* catalog */
+.cat{background:var(--iv2)}
+.cat .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tones{display:flex;flex-wrap:wrap;gap:10px}
+.tones button{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px 10px 12px;cursor:pointer;font:500 13px Manrope;letter-spacing:.06em;display:inline-flex;align-items:center;gap:10px;transition:border-color .3s,background .3s}
+.tones button i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.tones button[aria-pressed=true]{border-color:var(--choc);background:var(--iv)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 26px;margin-top:56px}
+.pc{cursor:pointer;background:none;border:0;padding:0;text-align:left;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.pc figure{margin:0;aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--bl)}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.pc:hover img{transform:scale(1.06)}
+.pc figure::after{content:"Смотреть";position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);background:var(--iv);padding:9px 18px;border-radius:999px;font:500 11px Manrope;letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:.4s}
+.pc:hover figure::after,.pc:focus-visible figure::after{opacity:1;transform:translate(-50%,0)}
+.pc .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.pc .cap b{font:italic 400 24px "Playfair Display",serif}
+.pc .cap span{font-size:15px;color:var(--mut);white-space:nowrap}
+.pc .tag{position:absolute;left:14px;top:14px;background:var(--wine);color:var(--iv);font:500 10px Manrope;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.pc .cap{flex-direction:column;gap:0}.pc .cap b{font-size:21px}}
+
+/* info */
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px 80px}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows b{font:italic 400 24px "Playfair Display",serif}
+.rows span{color:var(--mut);text-align:right}
+.cert{margin-top:44px;background:var(--bl);padding:34px;border-radius:200px 200px 0 0;text-align:center;position:relative;overflow:hidden}
+.cert .sig{font-size:64px;line-height:1;color:var(--wine)}
+.cert b{display:block;font:italic 400 44px "Playfair Display",serif;margin:6px 0 4px}
+.cert::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:shine 5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+@media(max-width:860px){.info .wrap{grid-template-columns:1fr}}
+
+/* insta */
+.ig{text-align:center;background:var(--bl);overflow:hidden}
+.ig .big{font:clamp(70px,13vw,190px)/1 "Great Vibes",Georgia,serif;color:var(--wine);margin:10px 0}
+.ig .stats{display:flex;justify-content:center;gap:56px;margin:26px 0 40px;flex-wrap:wrap}
+.ig .stats b{display:block;font:italic 400 48px/1 "Playfair Display",serif}
+.ig .stats span{font:500 11px Manrope;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.ig .cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.floaty{position:absolute;width:150px;aspect-ratio:3/4;border-radius:80px 80px 0 0;overflow:hidden;opacity:.9;box-shadow:0 30px 60px -30px rgba(47,32,28,.5)}
+.floaty img{width:100%;height:100%;object-fit:cover}
+.f1{left:6%;top:14%;transform:rotate(-8deg)}.f2{right:7%;top:22%;transform:rotate(7deg)}.f3{left:12%;bottom:8%;transform:rotate(5deg);width:110px}.f4{right:13%;bottom:6%;transform:rotate(-6deg);width:120px}
+@media(max-width:900px){.floaty{display:none}}
+
+footer{background:var(--choc);color:#bfa99f;padding:46px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
+footer .sig{font-size:44px;color:var(--iv)}
+
+/* quick view + cart */
+.scrim{position:fixed;inset:0;background:rgba(47,32,28,.45);backdrop-filter:blur(6px);z-index:60;opacity:0;pointer-events:none;transition:opacity .5s}
+.scrim.on{opacity:1;pointer-events:auto}
+.qv{position:fixed;inset:0;margin:auto;width:min(1040px,calc(100vw - 32px));height:min(680px,calc(100svh - 32px));background:var(--iv);z-index:70;display:grid;grid-template-columns:1fr 1fr;opacity:0;pointer-events:none;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility .6s}
+.qv{visibility:hidden}.qv.on{opacity:1;pointer-events:auto;transform:none;visibility:visible}
+.qv figure{margin:0;overflow:hidden;background:var(--bl)}
+.qv figure img{width:100%;height:100%;object-fit:cover}
+.qv .b{padding:44px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.qv h3{font:italic 400 54px/1 "Playfair Display",serif}
+.qv .pr{font-size:22px}
+.qv p{margin:0;color:var(--mut);font-size:16px}
+.x{position:absolute;right:16px;top:12px;background:var(--iv);border:0;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer;z-index:2}
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meas label{display:grid;gap:4px;font:500 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+input,select{font:400 16px Manrope,sans-serif;color:var(--choc);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;width:100%;border-radius:0}
+input:focus,select:focus{outline:0;border-color:var(--wine)}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px}
+.opt button[aria-pressed=true]{background:var(--choc);color:var(--iv);border-color:var(--choc)}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.qv{grid-template-columns:1fr;height:calc(100svh - 24px);overflow-y:auto}.qv figure{height:46svh}.qv .b{padding:28px 22px}.qv h3{font-size:42px}}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--iv);z-index:70;transform:translateX(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.cart{visibility:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility .7s}.cart.on{transform:none;visibility:visible}
+.cart header{padding:26px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart header h3{font:italic 400 34px "Playfair Display",serif}
+.cart .x{position:static}
+.cart .list{flex:1;overflow-y:auto;padding:10px 28px}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center;animation:rise .5s both}
+.ci img{width:72px;height:92px;object-fit:cover;border-radius:40px 40px 0 0}
+.ci b{font:italic 400 22px "Playfair Display",serif;display:block}
+.ci small{color:var(--mut);font-size:13px}
+.ci button{background:none;border:0;cursor:pointer;color:var(--mut);text-decoration:underline;font-size:13px;padding:0}
+.cart .foot{padding:22px 28px;border-top:1px solid var(--line);display:grid;gap:14px}
+.sum{display:flex;justify-content:space-between;align-items:baseline}
+.sum b{font:italic 400 34px "Playfair Display",serif}
+.empty{text-align:center;color:var(--mut);padding:60px 10px}
+.empty .sig{font-size:48px;color:var(--wine);display:block}
+.done{display:none;background:var(--bl);padding:16px;text-align:center}
+.cart.sent .done{display:block}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.mask.in{clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.mask{opacity:1;transform:none;clip-path:none}.intro{display:none}.hero h1 .ln span,.arch,.arch img{transform:none;clip-path:none}.hero .sigline,.hero p.lead,.hero .cta{opacity:1;transform:none}.quote blockquote .w{opacity:1}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><svg viewBox="0 0 560 170"><text x="280" y="125" text-anchor="middle">AnnLine</text></svg><small>бельё ручной работы · Санкт-Петербург</small></div>
+<div class="cur" id="cur"><span>смотреть</span></div>
+<svg class="thread" id="thread" aria-hidden="true"><path class="stitch" id="th2"/><path id="th"/></svg><i class="needle" id="needle" aria-hidden="true"></i>
+
+<nav id="nav">
+  <div class="l"><a href="#collection">Коллекция</a><a href="#atelier">Ателье</a><a href="#catalog">Каталог</a></div>
+  <a class="brand" href="#top" aria-label="AnnLine, наверх">AnnLine</a>
+  <div class="r"><a href="#info">Доставка</a><button class="bag" id="bagBtn" type="button" aria-label="Корзина">Корзина <b id="bagN">0</b></button></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="over">Санкт-Петербург · с 2020 года</p>
+      <h1><span class="ln"><span>Бельё</span></span><span class="ln"><span style="--d:.12s">для <em>особенной</em></span></span><span class="ln"><span style="--d:.24s">тебя</span></span></h1>
+      <p class="sigline">сшито вручную</p>
+      <p class="lead">Кружево, вышивка и тонкая сетка. Бренд собственного производства из Петербурга: индивидуальный пошив, заказ готов за 7 дней.</p>
+      <div class="cta"><a class="btn" href="#catalog">Выбрать комплект</a><a class="btn line" href="#atelier">Как мы шьём</a></div>
+    </div>
+    <div class="stack" id="stack">
+      <div class="arch a1" data-par="-0.06"><img src="img/a16.jpg" alt="Комплект Blossom: кружево с цветочной вышивкой на белом льне"></div>
+      <div class="arch a2" data-par="0.1"><img src="img/a7.jpg" alt="Пудровый комплект Pink на сером диване"></div>
+      <div class="arch a3" data-par="0.04"><img src="img/a1.jpg" alt="Винный комплект Wine на шёлке"></div>
+      <svg class="seal" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><text><textPath href="#circ">handmade · индивидуальный пошив · </textPath></text></svg>
+      <div class="seal-c" aria-hidden="true">A</div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Кружево</span><span>Вышивка</span><span>Сетка</span><span>Под ваши мерки</span><span>7 дней</span><span>Ручная работа</span></div><div><span>Кружево</span><span>Вышивка</span><span>Сетка</span><span>Под ваши мерки</span><span>7 дней</span><span>Ручная работа</span></div></div>
+
+<main>
+<section class="hz" id="collection">
+  <div class="pin">
+    <div class="head"><div><p class="over">Коллекция</p><h2>Каждый комплект — <em>с именем</em></h2></div><div class="prog"><i id="hzProg"></i></div></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="band quote">
+  <div class="wrap">
+    <p class="over rv">О бренде</p>
+    <blockquote id="quote">Для нас женственность — это гармония силы и нежности, свободы и утончённости. Это вдохновение быть разной и всегда оставаться собой.</blockquote>
+    <cite class="rv"><span class="sig">Анастасия</span><small>основательница AnnLine</small></cite>
+  </div>
+</section>
+
+<section class="band" id="atelier" style="padding-top:0">
+  <div class="wrap">
+    <p class="over rv">Ателье</p>
+    <h2 class="rv">От мерок до коробки — <em>семь дней</em></h2>
+    <p class="lead rv">Мы создаём бельё, в котором каждая женщина чувствует себя красивой, желанной и уверенной — прежде всего для себя.</p>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Мерки</h3><p>Выбираете модель и сверяете размер по нашей сетке или присылаете мерки.</p></div>
+      <div class="step rv" style="--d:.15s"><div class="n">02</div><h3>Материалы</h3><p>Кружево, вышивка и тонкая сетка — для каждого заказа отдельно.</p></div>
+      <div class="step rv" style="--d:.3s"><div class="n">03</div><h3>Пошив</h3><p>Заказ готов за 7 дней. Нужно быстрее — напишите в Telegram или в директ.</p></div>
+      <div class="step rv" style="--d:.45s"><div class="n">04</div><h3>Доставка</h3><p>Присылаем трек-номер на почту. Почта России, СДЭК или курьер до двери.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cat" id="catalog">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="over rv">Каталог</p><h2 class="rv">Найдите <em>свой</em> оттенок</h2></div>
+      <div class="tones rv" id="tones"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band info" id="info">
+  <div class="wrap">
+    <div>
+      <p class="over rv">Покупателям</p>
+      <h2 class="rv">Доставка <em>и обмен</em></h2>
+      <p class="lead rv">Работаем по 100% предоплате, чек приходит на почту. Готовность заказа — 7 дней.</p>
+      <div class="cert rv"><span class="sig">Подарок</span><b>Сертификат</b><span class="small">номинал от 3 000 ₽ · на любой комплект</span></div>
+    </div>
+    <div>
+      <div class="rows rv">
+        <div><b>Почта России</b><span>550 ₽ · 2–5 дней</span></div>
+        <div><b>СДЭК до пункта выдачи</b><span>550 ₽</span></div>
+        <div><b>Курьер до квартиры</b><span>850 ₽</span></div>
+      </div>
+      <p class="lead rv" style="margin-top:34px">Если размер не подошёл, обменяем лиф надлежащего качества на другой размер в течение 7 дней. Трусики по правилам гигиены не возвращаются. При производственном браке обмен за наш счёт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band ig">
+  <div class="floaty f1" data-par="0.12"><img src="img/a17.jpg" alt=""></div>
+  <div class="floaty f2" data-par="-0.1"><img src="img/a13.jpg" alt=""></div>
+  <div class="floaty f3" data-par="0.08"><img src="img/a6.jpg" alt=""></div>
+  <div class="floaty f4" data-par="-0.06"><img src="img/a12.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="over rv">Мы в соцсетях</p>
+    <div class="big rv">@annline__</div>
+    <div class="stats rv"><div><b id="igN" data-to="24600">0</b><span>подписчиц</span></div><div><b>2020</b><span>год основания</span></div><div><b>7</b><span>дней на пошив</span></div></div>
+    <div class="cta rv"><a class="btn" href="https://www.instagram.com/annline__/" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="https://t.me/annline_lin" target="_blank" rel="noopener">Telegram</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="sig">AnnLine</span><span>Бельё ручной работы · Санкт-Петербург</span><span>Демо-концепт сайта. Фото и описания — с annline.ru и из Instagram бренда.</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvT">
+  <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+  <figure><img id="qvImg" alt=""></figure>
+  <div class="b">
+    <p class="over" style="margin:0" id="qvTone"></p>
+    <h3 id="qvT"></h3>
+    <div class="pr" id="qvP"></div>
+    <p id="qvD"></p>
+    <div><p class="over" style="margin:10px 0 10px">Модель</p><div class="opt" id="qvOpt"><button type="button" aria-pressed="true" data-v="на косточках">На косточках</button><button type="button" aria-pressed="false" data-v="без косточек">Без косточек</button></div></div>
+    <div><p class="over" style="margin:10px 0 6px">Ваши мерки, см</p><div class="meas"><label>Под грудью<input inputmode="numeric" id="m1" placeholder="70"></label><label>По груди<input inputmode="numeric" id="m2" placeholder="88"></label><label>Бёдра<input inputmode="numeric" id="m3" placeholder="94"></label></div><p class="small" style="margin-top:8px">Можно оставить пустыми — уточним в переписке.</p></div>
+    <button class="btn" type="button" id="qvAdd" style="margin-top:auto">Добавить в корзину</button>
+  </div>
+</div>
+<aside class="cart" id="cart" aria-label="Корзина" aria-hidden="true">
+  <header><h3>Корзина</h3><button class="x" type="button" data-close aria-label="Закрыть">×</button></header>
+  <div class="list" id="cartList"></div>
+  <div class="foot" id="cartFoot">
+    <div class="opt" id="ship"><button type="button" aria-pressed="true" data-p="550">Почта России · 550 ₽</button><button type="button" aria-pressed="false" data-p="550">СДЭК · 550 ₽</button><button type="button" aria-pressed="false" data-p="850">Курьер · 850 ₽</button></div>
+    <div class="sum"><span class="over" style="margin:0">Итого</span><b id="cartSum">0 ₽</b></div>
+    <button class="btn" type="button" id="checkout">Оформить заказ</button>
+    <div class="done" role="status">Это демо-версия: заказ не отправлен. На настоящем сайте здесь будет оплата.</div>
+  </div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const rub=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
+
+/* products from annline.ru (flat-lay photos only) */
+const TONE={light:['Светлые','#f4ede2'],blush:['Пудровые','#ecc7c3'],dark:['Тёмные','#3a2722'],color:['Цветные','linear-gradient(135deg,#d65a6a,#3f6b5a 50%,#2d4a8a)']};
+const P=[['Blossom','a16',5790,'color','Тонкая сетка с вышитыми цветами — розовыми и зелёными, будто весенний луг.'],['Wine','a1',5790,'dark','Глубокий винный оттенок и прозрачное кружево. Лиф на косточках и стринги.'],['Lotus','a2',5790,'blush','Пудрово-сиреневое кружево с мягким рисунком лепестков.'],['Pink flower','a6',5790,'blush','Нежно-розовая сетка с кружевными цветами и пояс для чулок.'],['Emerald','a13',5790,'color','Изумрудная сетка с кружевной отделкой и чёткой графикой косточек.'],['Angel','a5',5790,'light','Белое кружево и пояс с подвязками — комплект для особенного дня.'],['Muse','a17',5790,'color','Золотистая вышивка по прозрачной сетке, словно гербарий.'],['Chocolate lace','a18',5790,'dark','Шоколадное ресничное кружево и мягкая сетка.'],['Vasilisa','a12',5790,'color','Синяя вышивка по белой основе — почти фарфоровая роспись.'],['Rose','a14',5790,'color','Алая сетка с фестонами по краю. Смело и легко.'],['Soft','a9',5790,'blush','Розовое кружево и прозрачная сетка — самое нежное в коллекции.'],['Black','a8',5790,'dark','Чёрное кружево и пояс с подвязками. Вечная классика.'],['Pink','a7',5590,'blush','Светло-розовая сетка с кружевными вставками.'],['Lily','a24',5790,'blush','Пудровое кружево с цветочным узором и пояс.'],['Pretty','a19',5590,'color','Принт с мелкими розочками и золотистая фурнитура.'],['Grace','a21',5590,'color','Тёмно-зелёное кружево с крупным цветочным рисунком.'],['Yellow','a23',5790,'light','Сливочно-жёлтое кружево — как солнечное утро.'],['Ромашки','a25',5790,'light','Белое кружево с ромашками и пояс с подвязками.'],['Nude','a3',5790,'dark','Графитовое кружево на прозрачной сетке.'],['Burgundy','a11',5590,'dark','Бордовое ресничное кружево с чёткими линиями.'],['Chocolate','a20',5590,'dark','Шоколадное кружево с широкой ресничной каймой.'],['Passion black','a27',5590,'dark','Чёрное кружево с фестонами, лиф и трусики.'],['Будуарный топ','a26',7190,'dark','Кружевной топ на тонких бретелях с поясом для чулок.']];
+
+/* intro: once per session */
+let introSeen=false;try{introSeen=sessionStorage.getItem('ann.intro')==='1'}catch(e){}
+const intro=$('#intro');
+const start=()=>{document.body.classList.add('ready')};
+if(RM||introSeen){intro.remove();start()}
+else{setTimeout(()=>{intro.classList.add('out');start();try{sessionStorage.setItem('ann.intro','1')}catch(e){}},2700);setTimeout(()=>intro.remove(),3900)}
+
+/* nav */
+const nav=$('#nav');
+
+/* horizontal ribbon */
+const track=$('#track'),hz=$('#collection');
+track.innerHTML=P.slice(0,10).map((p,i)=>'<a class="it" href="#catalog" data-open="'+i+'" data-cursor><figure><img src="img/'+p[1]+'.jpg" alt="Комплект '+p[0]+'" loading="lazy"></figure><div class="cap"><b>'+p[0]+'</b><span>'+rub(p[2])+'</span></div><div class="no">'+String(i+1).padStart(2,'0')+' / 10</div></a>').join('')+'<a class="it end" href="#catalog"><span class="sig">ещё '+(P.length-10)+'</span><span>Весь каталог →</span></a>';
+const sizeHz=()=>{if(innerWidth<=700){hz.style.height='';return}hz.style.height=(track.scrollWidth-innerWidth+innerHeight*1.15)+'px'};
+
+/* quote words */
+const q=$('#quote');q.innerHTML=q.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');const qw=$$('#quote .w');
+
+/* gold thread down the page */
+const needle=$('#needle'),th=$('#thread'),thP=$('#th'),thS=$('#th2');let thLen=0;
+function buildThread(){const H=document.documentElement.scrollHeight,W=innerWidth;th.setAttribute('width',W);th.setAttribute('height',H);th.setAttribute('viewBox','0 0 '+W+' '+H);
+ const g=Math.max(W*.05,18),cx=W-g*.55,a=g*.32;let d='M'+cx+' 0',y=0,side=1;const step=Math.max(260,innerHeight*.42);
+ while(y<H){const ny=Math.min(H,y+step);d+=' C'+(cx+a*side)+' '+(y+step*.33)+' '+(cx+a*side)+' '+(y+step*.66)+' '+cx+' '+ny;y=ny;side*=-1}
+ thP.setAttribute('d',d);thS.setAttribute('d',d);thLen=thP.getTotalLength();thP.style.strokeDasharray=thLen;thP.style.strokeDashoffset=thLen;onScroll()}
+
+/* scroll-driven bits */
+const pars=$$('[data-par]');
+function onScroll(){const y=scrollY,vh=innerHeight;
+ nav.classList.toggle('solid',y>40);
+ const max=document.documentElement.scrollHeight-vh;if(thLen){const f=Math.min(1,(y+vh*.6)/(max+vh*.6));thP.style.strokeDashoffset=thLen*(1-f);const pt=thP.getPointAtLength(thLen*f);needle.style.transform='translate('+pt.x+'px,'+(pt.y-y)+'px)'}
+ if(innerWidth>700){const r=hz.getBoundingClientRect(),span=hz.offsetHeight-vh,p=Math.min(1,Math.max(0,-r.top/span));track.style.transform='translateX('+(-p*(track.scrollWidth-innerWidth))+'px)';$('#hzProg').style.transform='scaleX('+p+')'}
+ if(!RM)pars.forEach(el=>{const r=el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2);const k=+el.dataset.par;el.style.translate='0 '+(c*k).toFixed(1)+'px'});
+ const qr=q.getBoundingClientRect(),qp=Math.min(1,Math.max(0,(vh*.85-qr.top)/(qr.height+vh*.35)));const n=Math.round(qp*qw.length);qw.forEach((w,i)=>w.classList.toggle('on',RM||i<n))}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='igN')count(e.target)}}),{threshold:.15});
+$$('.rv,.mask,#igN').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv,.mask').forEach(el=>el.classList.add('in')),7000);
+function count(el){const to=+el.dataset.to,t0=performance.now(),D=RM?0:1800;const st=t=>{const p=D?Math.min(1,(t-t0)/D):1;el.textContent=Math.round(to*(1-(1-p)**4)).toLocaleString('ru-RU').replace(/ /g,' ');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+/* catalog */
+let tone='all';
+$('#tones').innerHTML='<button type="button" aria-pressed="true" data-t="all"><i style="--c:conic-gradient(#f4ede2,#ecc7c3,#3a2722,#d65a6a,#f4ede2)"></i>Все</button>'+Object.entries(TONE).map(([k,v])=>'<button type="button" aria-pressed="false" data-t="'+k+'"><i style="--c:'+v[1]+'"></i>'+v[0]+'</button>').join('');
+function renderGrid(){$('#grid').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>tone==='all'||p[3]===tone).map(([p,i],k)=>'<button class="pc" type="button" data-open="'+i+'" data-cursor style="--d:'+Math.min(k*.06,.6)+'s"><figure><img src="img/'+p[1]+'.jpg" alt="Комплект '+p[0]+'" loading="lazy">'+(p[2]>6000?'<span class="tag">топ</span>':'')+'</figure><div class="cap"><b>'+p[0]+'</b><span>'+rub(p[2])+'</span></div></button>').join('');bindCursor();setTimeout(buildThread,50)}
+$('#tones').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t;$$('#tones button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
+
+/* quick view */
+const qv=$('#qv'),scrim=$('#scrim'),cart=$('#cart');let cur=null,lastFocus=null;
+function openQv(i){const p=P[i];cur=i;lastFocus=document.activeElement;$('#qvImg').src='img/'+p[1]+'.jpg';$('#qvImg').alt='Комплект '+p[0];$('#qvT').textContent=p[0];$('#qvP').textContent=rub(p[2]);$('#qvD').textContent=p[4];$('#qvTone').textContent=TONE[p[3]][0]+' оттенки';
+ const kostOpt=$('#qvOpt');kostOpt.style.display=p[0]==='Будуарный топ'?'none':'';
+ ['m1','m2','m3'].forEach(id=>$('#'+id).value='');qv.classList.add('on');scrim.classList.add('on');setTimeout(()=>$('#qvAdd').focus(),300)}
+function closeAll(){qv.classList.remove('on');cart.classList.remove('on','sent');cart.setAttribute('aria-hidden','true');scrim.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openQv(+o.dataset.open);return}if(e.target.closest('[data-close]')||e.target===scrim)closeAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#qvOpt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#qvOpt button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* cart (demo, this browser) */
+let items=[];try{items=JSON.parse(localStorage.getItem('ann.cart')||'[]')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('ann.cart',JSON.stringify(items))}catch(e){}};
+let ship=550;
+function renderCart(){const n=items.length;$('#bagN').textContent=n;
+ $('#cartList').innerHTML=n?items.map((it,i)=>{const p=P[it.i];return '<div class="ci" style="animation-delay:'+(i*.05)+'s"><img src="img/'+p[1]+'.jpg" alt=""><div><b>'+p[0]+'</b><small>'+it.v+(it.m?' · мерки '+it.m:'')+'</small></div><div style="text-align:right">'+rub(p[2])+'<br><button type="button" data-rm="'+i+'">убрать</button></div></div>'}).join(''):'<div class="empty"><span class="sig">Пока пусто</span>Выберите комплект в каталоге</div>';
+ $('#cartFoot').style.display=n?'':'none';$('#cartSum').textContent=rub(items.reduce((a,it)=>a+P[it.i][2],0)+(n?ship:0))}
+$('#qvAdd').addEventListener('click',()=>{const m=['m1','m2','m3'].map(id=>$('#'+id).value.replace(/\D/g,'')).filter(Boolean).join('/');const v=P[cur][0]==='Будуарный топ'?'топ':$('#qvOpt [aria-pressed=true]').dataset.v;
+ items.push({i:cur,v,m});saveCart();renderCart();const b=$('#bagN');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');qv.classList.remove('on');setTimeout(openCart,250)});
+function openCart(){cart.classList.add('on');cart.classList.remove('sent');cart.setAttribute('aria-hidden','false');scrim.classList.add('on');renderCart()}
+$('#bagBtn').addEventListener('click',()=>{lastFocus=document.activeElement;openCart()});
+$('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;items.splice(+b.dataset.rm,1);saveCart();renderCart()});
+$('#ship').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ship=+b.dataset.p;$$('#ship button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCart()});
+$('#checkout').addEventListener('click',()=>cart.classList.add('sent'));
+
+/* cursor */
+const cu=$('#cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+if(FINE&&!RM){addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cu.style.opacity=1});(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})()}else cu.remove();
+function bindCursor(){if(!FINE)return;$$('[data-cursor]').forEach(el=>{if(el._c)return;el._c=1;el.addEventListener('mouseenter',()=>cu.classList.add('big'));el.addEventListener('mouseleave',()=>cu.classList.remove('big'))})}
+
+renderGrid();renderCart();bindCursor();
+addEventListener('load',()=>{sizeHz();buildThread()});addEventListener('resize',()=>{sizeHz();buildThread()});
+sizeHz();setTimeout(buildThread,300);
+</script>
+</body>
+</html>
