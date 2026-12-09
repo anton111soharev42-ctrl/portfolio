@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L8 Spot — компьютерный клуб 24/7</title>
+<meta name="claude:search" content="Демо-сайт компьютерного клуба L8 Spot на Измайловском бульваре с работающим бронированием ПК и личным кабинетом: вход по номеру телефона с демо-кодом, схема шести комнат SOLO, TRIO и PENTA с занятыми и свободными местами, расчёт стоимости по дневному и вечернему тарифу и ночным пакетам, список броней с отменой и повтором. Тёмный лендинг с медными акцентами и моушен-дизайном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE  a quiet, serious gaming club: no neon circus, gear that respects players, open around the clock
+   IDEA   the club as a live floor plan: six rooms, eighteen PCs, pick yours and it is held
+   PICTURE dark brick-and-steel rooms; a copper-lit blueprint of the rooms where free seats breathe, taken ones are hatched
+   COLOUR near-black #0c0c0d, graphite #17171a, steel grey #8e8e93, copper #c4773f→#e39a5f (the L8 sign)
+   TYPE   Exo 2 800/600 (squared, like the L8 logotype) + Inter
+   LAYOUT hero with big L8 and live counter of free PCs; rooms; booking (when → map → summary); prices; why us; reviews; gallery; contacts; account drawer */
+:root{color-scheme:dark;--bg:#0c0c0d;--bg2:#141416;--card:#1a1a1d;--line:#2a2a2e;--ink:#f1efec;--mut:#9a9893;--cu:#c4773f;--cu2:#e39a5f;--ok:#58c08a;--bad:#e2574c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Exo 2",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px);text-transform:uppercase}
+h3{font-size:22px;font-weight:700}
+.band{padding:clamp(64px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font:600 13px "Exo 2",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--cu2);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--cu),var(--cu2))}
+.lead{color:var(--mut);max-width:58ch;margin:18px 0 0;font-size:17px}
+.cu{background:linear-gradient(100deg,var(--cu),var(--cu2) 60%,#f3c08f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;cursor:pointer;font:700 15px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#140b05;background:linear-gradient(100deg,var(--cu),var(--cu2));clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cu)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13px}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);transition:background .3s,padding .3s}
+nav.solid{background:rgba(12,12,13,.86);backdrop-filter:blur(14px);padding-block:9px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px "Exo 2",sans-serif;letter-spacing:.02em}
+.logo img{width:34px;height:34px;border-radius:4px}
+.logo span{color:var(--mut)}.logo b{color:var(--cu2)}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--ink)}
+.acc{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.acc:hover{border-color:var(--cu)}
+.acc i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cu),var(--cu2));color:#140b05;font:800 12px "Exo 2";font-style:normal}
+@media(max-width:940px){nav .links{display:none}.acc{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,16px) 56px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.85);transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,12,13,.2) 0%,rgba(12,12,13,.35) 45%,var(--bg) 100%),radial-gradient(60% 60% at 80% 30%,rgba(196,119,63,.22),transparent 70%)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.mega{font:800 clamp(120px,22vw,320px)/.78 "Exo 2",sans-serif;letter-spacing:-.04em;position:relative;margin-bottom:18px;display:inline-block}
+.mega span{color:transparent;-webkit-text-stroke:2px rgba(241,239,236,.85)}
+.mega b{position:relative;background:linear-gradient(100deg,var(--cu),var(--cu2) 50%,#f6c99d 60%,var(--cu2) 70%,var(--cu));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hero h1{font-size:clamp(28px,3.4vw,46px);text-transform:uppercase;font-weight:700}
+.hero .sub{color:#c8c5bf;max-width:52ch;margin:16px 0 28px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.live{background:rgba(20,20,22,.78);backdrop-filter:blur(10px);border:1px solid var(--line);padding:22px;display:grid;gap:14px}
+.live .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.live b{font:800 52px/1 "Exo 2";font-variant-numeric:tabular-nums}
+.live small{color:var(--mut);font-size:13px}
+.pulse{display:inline-flex;align-items:center;gap:8px;font:600 12px "Exo 2";letter-spacing:.16em;text-transform:uppercase;color:var(--ok)}
+.pulse::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(88,192,138,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(88,192,138,0)}100%{box-shadow:0 0 0 0 rgba(88,192,138,0)}}
+.bars{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
+.bars i{height:22px;background:var(--line);transition:background .4s}
+.bars i.f{background:linear-gradient(180deg,var(--cu2),var(--cu))}
+.up{opacity:0;transform:translateY(26px);animation:upk .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes upk{to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:100px}}
+
+.ticker{background:linear-gradient(90deg,var(--cu),var(--cu2));color:#140b05;overflow:hidden;white-space:nowrap;padding:12px 0;font:800 18px "Exo 2";letter-spacing:.14em;text-transform:uppercase}
+.ticker div{display:inline-flex;gap:40px;padding-right:40px;animation:tk 30s linear infinite}
+.ticker span::after{content:"◆";margin-left:40px;font-size:11px;vertical-align:middle}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.room{background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.room:hover{border-color:var(--cu);transform:translateY(-4px)}
+.room figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.room:hover img{transform:scale(1.06)}
+.room figure span{position:absolute;left:14px;top:14px;background:rgba(12,12,13,.8);padding:6px 12px;font:700 13px "Exo 2";letter-spacing:.12em}
+.room .b{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.room h3{font-size:30px;font-weight:800;letter-spacing:.04em}
+.room p{margin:0;color:var(--mut);font-size:15px}
+.room .pr{display:flex;gap:18px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.room .pr div{font-size:13px;color:var(--mut)}
+.room .pr b{display:block;font:800 24px "Exo 2";color:var(--ink)}
+@media(max-width:900px){.rooms{grid-template-columns:1fr}}
+
+/* booking */
+.bk{background:var(--bg2);border-block:1px solid var(--line)}
+.bk-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;margin-top:40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);padding:22px}
+.lbl{font:700 12px "Exo 2";letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--bg);border:1px solid var(--line);padding:9px 14px;cursor:pointer;font-size:14px;transition:border-color .2s,background .2s}
+.seg button:hover{border-color:var(--cu)}
+.seg button[aria-pressed=true]{background:linear-gradient(100deg,var(--cu),var(--cu2));color:#140b05;border-color:transparent;font-weight:600}
+.seg button small{display:block;font-size:11px;opacity:.75}
+.when{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.when>div{display:grid;gap:10px;align-content:start}
+select,input{font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:11px 12px;width:100%}
+select:focus,input:focus{outline:0;border-color:var(--cu)}
+.mode{display:flex;gap:6px;margin-bottom:6px}
+@media(max-width:700px){.when{grid-template-columns:1fr}}
+
+.plan{margin-top:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.rm{grid-column:span 2;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px),var(--bg);border:1px solid var(--line);padding:14px;position:relative}
+.rm.solo{grid-column:span 1}
+.rm.penta{grid-column:span 3}
+.rm header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.rm header b{font:800 15px "Exo 2";letter-spacing:.1em}
+.rm header button{background:none;border:0;color:var(--cu2);font-size:12px;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.seats{display:flex;flex-wrap:wrap;gap:8px}
+.seat{width:58px;height:58px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;position:relative;display:grid;place-items:center;font:700 13px "Exo 2";transition:border-color .2s,background .2s,transform .15s;padding:0}
+.seat::before{content:"";position:absolute;top:9px;left:50%;width:26px;height:16px;margin-left:-13px;border:1.5px solid currentColor;border-radius:2px;opacity:.55}
+.seat span{position:absolute;bottom:6px}
+.seat.free{color:var(--ink);animation:breathe 3s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes breathe{50%{border-color:rgba(196,119,63,.55)}}
+.seat.free:hover{border-color:var(--cu2);transform:translateY(-2px)}
+.seat.busy{color:#56555a;cursor:not-allowed;background:repeating-linear-gradient(135deg,#1b1b1e 0 6px,#121214 6px 12px)}
+.seat.mine{color:var(--cu2);cursor:not-allowed;border-color:rgba(227,154,95,.5)}
+.seat.sel{background:linear-gradient(135deg,var(--cu),var(--cu2));color:#140b05;border-color:transparent;animation:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);vertical-align:-2px;margin-right:6px;background:var(--card)}
+.legend .l2{background:linear-gradient(135deg,var(--cu),var(--cu2));border-color:transparent}
+.legend .l3{background:repeating-linear-gradient(135deg,#2a2a2e 0 3px,#121214 3px 6px)}
+.legend .l4{border-color:var(--cu2)}
+@media(max-width:900px){.bk-grid{grid-template-columns:1fr}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.rm,.rm.solo{grid-column:span 1}.rm.penta{grid-column:span 2}}
+@media(max-width:420px){.seat{width:52px;height:52px}}
+
+.sum{position:sticky;top:84px;display:grid;gap:14px}
+.sum .line{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.sum .line span:first-child{color:var(--mut)}
+.sum .line span:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font:800 40px "Exo 2";font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border:1px solid var(--cu);color:var(--cu2);padding:3px 9px;font:700 12px "Exo 2";letter-spacing:.06em}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.warn{font-size:13px;color:var(--bad);margin:0}
+
+/* prices */
+.ptab{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.ptab th,.ptab td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:right}
+.ptab th:first-child,.ptab td:first-child{text-align:left}
+.ptab th{font:700 12px "Exo 2";letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ptab th small{display:block;letter-spacing:.04em;text-transform:none;font:500 12px Inter;color:var(--cu2)}
+.ptab td{font:700 22px "Exo 2";font-variant-numeric:tabular-nums}
+.ptab td:first-child{font:800 20px "Exo 2";letter-spacing:.08em}
+.ptab td:first-child small{display:block;font:400 13px Inter;letter-spacing:0;color:var(--mut)}
+.ptab tbody tr{transition:background .2s}.ptab tbody tr:hover{background:var(--card)}
+.tw{overflow-x:auto}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.extra div{background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.extra b{font:800 22px "Exo 2";display:block;margin-top:4px}
+.extra span{color:var(--mut);font-size:14px}
+@media(max-width:800px){.extra{grid-template-columns:1fr}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.feat div{background:var(--bg);padding:26px 22px;transition:background .3s}
+.feat div:hover{background:var(--card)}
+.feat b{display:block;font:800 30px "Exo 2";margin-bottom:6px}
+.feat span{color:var(--mut);font-size:15px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.rev{background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:16px;position:relative}
+.rev::before{content:"“";position:absolute;right:18px;top:-6px;font:800 80px/1 "Exo 2";color:var(--cu);opacity:.35}
+.rev q{quotes:none;font-size:16px;line-height:1.55}
+.rev p{margin:auto 0 0;color:var(--mut);font-size:14px}
+.rev p b{color:var(--ink)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px;margin-top:44px}
+.gal figure{margin:0;overflow:hidden;position:relative}
+.gal .t{grid-row:span 2}.gal .w{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s,filter .6s;filter:brightness(.88)}
+.gal figure:hover img{transform:scale(1.05);filter:brightness(1)}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}}
+
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px}
+.k{font:700 12px "Exo 2";letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:24px 0 6px}
+.big{font:800 clamp(26px,3vw,38px) "Exo 2";text-decoration:none}
+.map{border:1px solid var(--line);min-height:380px;height:100%;filter:grayscale(.6) contrast(1.05)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.m{display:inline-flex;align-items:center;gap:8px}
+.m i{width:22px;height:22px;border-radius:50%;background:#d6262e;color:#fff;font:700 12px/22px "Exo 2";text-align:center;font-style:normal}
+@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:26px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+/* modal + drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+dialog.auth{z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:30px;width:min(420px,calc(100vw - 32px));max-height:calc(100svh - 32px)}
+dialog.auth::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+dialog.auth[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.auth h3{font-size:28px;text-transform:uppercase;margin-bottom:8px}
+.auth p{color:var(--mut);margin:0 0 18px;font-size:15px}
+.auth form{display:grid;gap:12px}
+.auth .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mut)}
+.code{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.code input{text-align:center;font:800 28px "Exo 2";padding:12px 0}
+.demo{background:rgba(196,119,63,.12);border:1px solid rgba(196,119,63,.4);padding:10px 12px;font-size:14px;color:#f0c9a6}
+.demo b{font:800 18px "Exo 2";letter-spacing:.2em;color:var(--cu2)}
+.link{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px;justify-self:start;padding:0}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--bg2);border-left:1px solid var(--line);z-index:45;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;align-items:center;gap:14px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer header .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cu),var(--cu2));color:#140b05;display:grid;place-items:center;font:800 20px "Exo 2"}
+.drawer header b{font:700 20px "Exo 2";display:block}
+.drawer header small{color:var(--mut)}
+.drawer header .x{margin-left:auto;background:none;border:0;font-size:26px;cursor:pointer;color:var(--mut)}
+.drawer .body{padding:20px 24px;overflow-y:auto;flex:1;display:grid;gap:22px;align-content:start}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--mut);font:600 14px Inter;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--cu2)}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat3 div{background:var(--card);border:1px solid var(--line);padding:12px}
+.stat3 b{font:800 24px "Exo 2";display:block}
+.stat3 span{font-size:12px;color:var(--mut)}
+.bkc{background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:8px;animation:pop .4s both}
+.bkc .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.bkc .top b{font:800 18px "Exo 2";letter-spacing:.04em}
+.bkc .st{font:700 11px "Exo 2";letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap}
+.st.soon{color:var(--cu2)}.st.now{color:var(--ok)}.st.done{color:var(--mut)}.st.cancel{color:var(--bad)}
+.bkc .meta{color:var(--mut);font-size:14px}
+.bkc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.empty{color:var(--mut);text-align:center;padding:28px 10px;border:1px dashed var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:60;background:var(--card);border:1px solid var(--cu);padding:14px 20px;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s;max-width:calc(100vw - 32px);font-size:15px;opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast b{color:var(--cu2)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top"><img src="img/logo.jpg" alt=""><span>L8</span><b>SPOT</b></a>
+  <div class="links"><a href="#rooms">Комнаты</a><a href="#book">Бронь</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></div>
+  <button class="acc" id="accBtn" type="button"><i>→</i><span>Войти</span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg"><img src="img/p17.jpg" alt=""></div>
+  <div class="wrap">
+    <div>
+      <div class="mega up"><span>L</span><b>8</b></div>
+      <h1 class="up" style="--d:.15s">Компьютерный клуб <span class="cu">24/7</span> на&nbsp;Измайловском</h1>
+      <p class="sub up" style="--d:.3s">Отдельные комнаты на одного, троих и пятерых. Мониторы Zowie до 360 Гц, интернет 1 Гбит/с, кондиционер в каждой комнате. Выберите ПК на схеме — бронь займёт минуту.</p>
+      <div class="cta up" style="--d:.45s"><a class="btn" href="#book">Забронировать ПК</a><a class="btn ghost" href="#prices">Цены</a></div>
+    </div>
+    <aside class="live up" style="--d:.5s" aria-live="polite">
+      <div class="pulse">Сейчас в клубе</div>
+      <div class="row"><div><b id="freeNow">–</b> <small>из 18 ПК свободно</small></div><small id="tariffNow"></small></div>
+      <div class="bars" id="liveBars"></div>
+      <div class="row"><small>Рейтинг 5,0 · 45 оценок</small><small>Хорошее место 2026</small></div>
+    </aside>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>Круглосуточно</span><span>SOLO · TRIO · PENTA</span><span>Zowie 360 Гц</span><span>1 Гбит/с</span><span>Своя периферия</span><span>Можно с собакой</span></div><div><span>Круглосуточно</span><span>SOLO · TRIO · PENTA</span><span>Zowie 360 Гц</span><span>1 Гбит/с</span><span>Своя периферия</span><span>Можно с собакой</span></div></div>
+
+<section class="band" id="rooms">
+  <div class="wrap">
+    <p class="eyebrow rv">Комнаты</p>
+    <h2 class="rv">Никакого общего зала</h2>
+    <p class="lead rv">Шесть закрытых комнат под размер компании. В каждой — свой кондиционер и регулируемый свет.</p>
+    <div class="rooms">
+      <article class="room rv"><figure><img src="img/p13.jpg" alt="Комната SOLO: игровое место с монитором в тёмной комнате" loading="lazy"><span>1 ПК · 2 комнаты</span></figure><div class="b"><h3>SOLO</h3><p>Для тех, кто хочет полностью сфокусироваться на игре. Два вида беспроводных мышек и клавиатур на выбор, беспроводные наушники, Zowie XL2546X на кронштейне, контроль доступа в комнату.</p><div class="pr"><div><b>300 ₽</b>04:00–15:00</div><div><b>380 ₽</b>15:00–04:00</div></div></div></article>
+      <article class="room rv" style="--d:.1s"><figure><img src="img/p25.jpg" alt="Комната TRIO с игровыми креслами" loading="lazy"><span>3 ПК · 2 комнаты</span></figure><div class="b"><h3>TRIO</h3><p>Для компании из трёх человек. Беспроводные мышки и наушники премиум-класса, оптические клавиатуры с Silver-свичами, мониторы Zowie XL2566K на 360 Гц.</p><div class="pr"><div><b>250 ₽</b>04:00–15:00</div><div><b>330 ₽</b>15:00–04:00</div></div></div></article>
+      <article class="room rv" style="--d:.2s"><figure><img src="img/p24.jpg" alt="Вход в буткемп PENTA 2" loading="lazy"><span>5 ПК · 2 буткемпа</span></figure><div class="b"><h3>PENTA</h3><p>Полноценный буткемп на пятерых. Легко подключить свою периферию, XL2546X на кронштейнах, XXL-ковры со Speed-покрытием. Можно арендовать целиком под турнир.</p><div class="pr"><div><b>200 ₽</b>04:00–15:00</div><div><b>280 ₽</b>15:00–04:00</div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band bk" id="book">
+  <div class="wrap">
+    <p class="eyebrow rv">Онлайн-бронь</p>
+    <h2 class="rv">Выберите время и место</h2>
+    <p class="lead rv">Свободные ПК подсвечены, занятые заштрихованы. Можно взять одно место или всю комнату.</p>
+    <div class="bk-grid">
+      <div>
+        <div class="panel when">
+          <div>
+            <p class="lbl">Дата</p>
+            <div class="seg" id="dates"></div>
+          </div>
+          <div>
+            <p class="lbl">Время</p>
+            <div class="seg mode" id="mode"><button type="button" aria-pressed="true" data-m="h">По часам</button><button type="button" aria-pressed="false" data-m="midnight">Полуночник<small>6 ч</small></button><button type="button" aria-pressed="false" data-m="night">Ночь<small>10 ч</small></button></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label><span class="lbl" style="display:block;margin:0 0 6px">Начало</span><select id="start" aria-label="Время начала"></select></label>
+              <label><span class="lbl" style="display:block;margin:0 0 6px">Часов</span><select id="hours" aria-label="Длительность"></select></label>
+            </div>
+          </div>
+        </div>
+        <div class="plan" id="plan"></div>
+        <div class="legend"><span><i></i>Свободно</span><span><i class="l2"></i>Ваш выбор</span><span><i class="l3"></i>Занято</span><span><i class="l4"></i>Ваша бронь</span></div>
+      </div>
+      <aside class="panel sum" id="sum" aria-live="polite">
+        <p class="lbl" style="margin:0">Ваша бронь</p>
+        <div class="line"><span>Когда</span><span id="sWhen">—</span></div>
+        <div class="line"><span>Тариф</span><span id="sTar">—</span></div>
+        <div><p class="lbl" style="margin:0 0 8px">Места</p><div class="chips" id="sSeats"><span style="border-color:var(--line);color:var(--mut)">не выбраны</span></div></div>
+        <div class="total"><span class="lbl" style="margin:0">Итого</span><b id="sTotal">0 ₽</b></div>
+        <p class="warn" id="sWarn" hidden></p>
+        <button class="btn" id="doBook" type="button" disabled>Забронировать</button>
+        <p class="hint">Оплата в клубе: картой, наличными, по QR-коду или СБП. Демо-версия: бронь хранится только в этом браузере.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <p class="eyebrow rv">Цены</p>
+    <h2 class="rv">Поминутка и пакеты</h2>
+    <div class="tw rv"><table class="ptab">
+      <thead><tr><th>Комната</th><th>Час<small>04:00–15:00</small></th><th>Час<small>15:00–04:00</small></th><th>Полуночник<small>старт 00–04, 6 ч</small></th><th>Ночь<small>старт 23–02, 10 ч</small></th></tr></thead>
+      <tbody>
+        <tr><td>PENTA<small>буткемп на 5</small></td><td>200 ₽</td><td>280 ₽</td><td>800 ₽</td><td>1 000 ₽</td></tr>
+        <tr><td>TRIO<small>комната на 3</small></td><td>250 ₽</td><td>330 ₽</td><td>1 000 ₽</td><td>1 200 ₽</td></tr>
+        <tr><td>SOLO<small>комната на 1</small></td><td>300 ₽</td><td>380 ₽</td><td>1 200 ₽</td><td>1 400 ₽</td></tr>
+      </tbody></table></div>
+    <div class="extra">
+      <div class="rv"><span>Буткемп под турнир</span><b>5 000 ₽</b><span>до конца вашего участия + час до старта</span></div>
+      <div class="rv" style="--d:.1s"><span>Чайник листового чая</span><b>300 ₽</b><span>от таёжного с пуэром до черничного пирога</span></div>
+      <div class="rv" style="--d:.2s"><span>Печать и сканирование</span><b>от 5 ₽</b><span>ч/б А4 — 20 ₽, цвет — 50 ₽, скан — 5 ₽</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Почему L8</p>
+    <h2 class="rv">Сдержанно. Удобно. Без доплат</h2>
+    <div class="feat rv">
+      <div><b>24/7</b><span>Открыто круглосуточно, ночные пакеты для марафонов</span></div>
+      <div><b>1 Гбит</b><span>Стабильный интернет и мощное железо</span></div>
+      <div><b>Своя еда</b><span>Можно приносить еду и напитки без доплат</span></div>
+      <div><b>С собакой</b><span>Пускаем гостей с собаками</span></div>
+      <div><b>Парковка</b><span>Бесплатная, есть места для людей с инвалидностью</span></div>
+      <div><b>Доступно</b><span>Вход и зал доступны на коляске, есть кнопка вызова</span></div>
+      <div><b>Аккаунты</b><span>Игры по подписке и аренда аккаунта</span></div>
+      <div><b>Ноутбук</b><span>Можно со своим ноутбуком и периферией</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Отзывы · 5,0</p>
+    <h2 class="rv">Что говорят игроки</h2>
+    <div class="revs">
+      <article class="rev rv"><q>Удобно, что есть комнаты под разные компании — на 1, 3 и 5 человек. Сдержанный лаконичный дизайн без вычурных неоновых подсветок, приятно находиться долгое время.</q><p><b>Елена</b> · 23 апреля</p></article>
+      <article class="rev rv" style="--d:.1s"><q>Компы — вышка, сразу видно, что хозяин разбирается в требованиях геймеров. Отдельный респект за наушники и настроенную картинку мониторов — глаз радуется и не устаёт.</q><p><b>Максим</b> · 15 апреля</p></article>
+      <article class="rev rv" style="--d:.2s"><q>Приятные админы, в клубе чисто. Выбор игр широкий. Если хотите с друзьями провести время за игрой — здесь это можно сделать.</q><p><b>Олег</b> · 13 августа</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Клуб</p>
+    <h2 class="rv">Кирпич, сталь и тишина</h2>
+    <div class="gal">
+      <figure class="t rv"><img src="img/p15.jpg" alt="Коридор с кирпичными колоннами" loading="lazy"></figure>
+      <figure class="w rv" style="--d:.1s"><img src="img/p4.jpg" alt="Игровое место с монитором и креслом" loading="lazy"></figure>
+      <figure class="t rv" style="--d:.2s"><img src="img/p10.jpg" alt="Подсвеченная клавиатура и монитор" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p12.jpg" alt="Монитор с игрой и механическая клавиатура" loading="lazy"></figure>
+      <figure class="rv" style="--d:.1s"><img src="img/p11.jpg" alt="Холодильник с напитками" loading="lazy"></figure>
+      <figure class="w rv"><img src="img/p18.jpg" alt="Фасад клуба на Измайловском бульваре" loading="lazy"></figure>
+      <figure class="w rv" style="--d:.1s"><img src="img/p16.jpg" alt="Двери в игровые комнаты" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band ct" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Контакты</p>
+      <h2 class="rv">Измайловский бульвар, 4к1</h2>
+      <div class="k">Телефон администратора</div><a class="big" href="tel:+79214041818">+7 (921) 404-18-18</a>
+      <div class="k">Вход</div><div>Отдельный вход рядом с шестой парадной, со стороны бульвара</div>
+      <div class="k">Метро</div><div class="m"><i>М</i>Балтийская — 900 м</div>
+      <div class="k">Режим</div><div><b>Круглосуточно</b>, без выходных</div>
+      <div class="k">Оплата</div><div>Карта, наличные, QR-код, СБП, постоплата</div>
+      <p style="margin-top:22px"><a href="https://yandex.ru/maps/org/181404141064" target="_blank" rel="noopener" style="color:var(--cu2)">Открыть в Яндекс Картах →</a></p>
+    </div>
+    <div class="map rv"><iframe title="L8 Spot на карте" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=30.2977%2C59.9005%2C30.3157%2C59.9070&amp;layer=mapnik&amp;marker=59.903755%2C30.306731"></iframe></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>L8 Spot · компьютерный клуб · Измайловский бул., 4, корп. 1, Санкт-Петербург</span><span>Демо-концепт сайта. Данные и фото из карточки на Яндекс Картах. Бронь и вход работают в демо-режиме.</span></div></footer>
+
+<!-- auth -->
+<dialog class="auth" id="auth" aria-labelledby="authT">
+  <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+  <div id="a1">
+    <h3 id="authT">Вход</h3>
+    <p>По номеру телефона. Если вы у нас впервые — аккаунт создастся сам.</p>
+    <form id="fPhone" novalidate>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон" required>
+      <p class="warn" id="phErr" hidden>Введите номер полностью</p>
+      <button class="btn" type="submit">Получить код</button>
+    </form>
+  </div>
+  <div id="a2" hidden>
+    <h3>Код из SMS</h3>
+    <p>Отправили на <b id="phShow"></b></p>
+    <div class="demo">Демо-режим: SMS не отправляется. Ваш код — <b id="demoCode"></b></div>
+    <form id="fCode" novalidate style="margin-top:14px">
+      <div class="code" id="codeBox"><input inputmode="numeric" maxlength="1" aria-label="Цифра 1"><input inputmode="numeric" maxlength="1" aria-label="Цифра 2"><input inputmode="numeric" maxlength="1" aria-label="Цифра 3"><input inputmode="numeric" maxlength="1" aria-label="Цифра 4"></div>
+      <p class="warn" id="cErr" hidden>Неверный код</p>
+      <button class="btn" type="submit">Войти</button>
+      <button class="link" type="button" id="back">Изменить номер</button>
+    </form>
+  </div>
+  <div id="a3" hidden>
+    <h3>Как вас зовут?</h3>
+    <p>Имя увидит администратор при встрече.</p>
+    <form id="fName" novalidate>
+      <input id="nm" autocomplete="given-name" placeholder="Имя или ник" aria-label="Имя" required maxlength="30">
+      <button class="btn" type="submit">Готово</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- account drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Личный кабинет" aria-hidden="true">
+  <header><div class="av" id="av">?</div><div><b id="uName"></b><small id="uPhone"></small></div><button class="x" type="button" id="dClose" aria-label="Закрыть">×</button></header>
+  <div class="body">
+    <div class="stat3"><div><b id="stCount">0</b><span>броней</span></div><div><b id="stHours">0</b><span>часов игры</span></div><div><b id="stFav">—</b><span>любимая комната</span></div></div>
+    <div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="up">Предстоящие</button><button role="tab" aria-selected="false" data-t="past">История</button><button role="tab" aria-selected="false" data-t="prof">Профиль</button></div>
+      <div id="tabBody" style="display:grid;gap:12px;margin-top:16px"></div>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- storage (demo: this browser only) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('l8.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('l8.'+k,JSON.stringify(v))}catch(e){}}};
+let mem={users:store.get('users',{}),bookings:store.get('bookings',[]),me:store.get('me',null)};
+const save=()=>{store.set('users',mem.users);store.set('bookings',mem.bookings);store.set('me',mem.me)};
+
+/* ---------- club model ---------- */
+const ROOMS=[{id:'S1',t:'solo',n:'SOLO 1',k:1},{id:'S2',t:'solo',n:'SOLO 2',k:1},{id:'T1',t:'trio',n:'TRIO 1',k:3},{id:'T2',t:'trio',n:'TRIO 2',k:3},{id:'P1',t:'penta',n:'PENTA 1',k:5},{id:'P2',t:'penta',n:'PENTA 2',k:5}];
+const SEATS=ROOMS.flatMap(r=>Array.from({length:r.k},(_,i)=>({id:r.id+'-'+(i+1),room:r,no:i+1})));
+const RATE={solo:[300,380],trio:[250,330],penta:[200,280]};/* [04–15, 15–04] per hour per PC */
+const PKG={midnight:{name:'Полуночник',h:6,starts:[0,1,2,3,4],price:{solo:1200,trio:1000,penta:800}},night:{name:'Ночь',h:10,starts:[23,0,1,2],price:{solo:1400,trio:1200,penta:1000}}};
+const H=36e5,MSK=180;
+/* Moscow wall-clock helpers: we store absolute ms; display in MSK */
+const mskNow=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+MSK)*6e4);
+const mskMidnight=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const toAbs=w=>w.getTime()-(new Date().getTimezoneOffset()+MSK)*6e4;/* msk wall Date -> real ms */
+const toWall=ms=>new Date(ms+(new Date().getTimezoneOffset()+MSK)*6e4);
+const DOW=['вс','пн','вт','ср','чт','пт','сб'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const pad=n=>String(n).padStart(2,'0');
+const fmtT=w=>pad(w.getHours())+':'+pad(w.getMinutes());
+const fmtD=w=>w.getDate()+' '+MON[w.getMonth()]+', '+DOW[w.getDay()];
+const rub=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
+const isDay=h=>h>=4&&h<15;
+/* simulated other guests, deterministic per seat+hour so the map is stable */
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295};
+const simBusy=(seat,absMs)=>{const w=toWall(absMs),hr=w.getHours();const p=hr>=18||hr<2?.42:hr>=14?.3:hr<9?.12:.2;
+ /* group whole room for trio/penta sometimes, so companies look real */
+ const key=seat.room.t==='solo'?seat.id:(hash(seat.room.id+Math.floor(absMs/H/3))<.5?seat.room.id:seat.id);
+ return hash(key+'|'+Math.floor(absMs/H/2))<p};
+const overlaps=(a0,a1,b0,b1)=>a0<b1&&b0<a1;
+function seatState(seat,t0,t1){
+ const mine=mem.me&&mem.bookings.some(b=>b.status!=='cancel'&&b.phone===mem.me&&b.seats.includes(seat.id)&&overlaps(t0,t1,b.t0,b.t1));
+ if(mine)return 'mine';
+ if(mem.bookings.some(b=>b.status!=='cancel'&&b.seats.includes(seat.id)&&overlaps(t0,t1,b.t0,b.t1)))return 'busy';
+ for(let t=Math.floor(t0/H)*H;t<t1;t+=H)if(simBusy(seat,t))return 'busy';
+ return 'free'}
+
+/* ---------- live hero widget ---------- */
+function live(){const now=Date.now(),st=SEATS.map(s=>seatState(s,now,now+1));const free=st.filter(x=>x==='free').length;
+ $('#freeNow').textContent=free;$('#liveBars').innerHTML=st.map(x=>'<i class="'+(x==='free'?'f':'')+'"></i>').join('');
+ $('#tariffNow').textContent=isDay(mskNow().getHours())?'дневной тариф':'вечерний тариф'}
+live();setInterval(live,60000);
+
+/* ---------- booking state ---------- */
+const S={day:0,mode:'h',start:null,hours:2,sel:new Set()};
+const days=()=>{const base=mskMidnight(mskNow());return Array.from({length:7},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return d})};
+function renderDates(){$('#dates').innerHTML=days().map((d,i)=>'<button type="button" aria-pressed="'+(i===S.day)+'" data-i="'+i+'">'+(i===0?'Сегодня':i===1?'Завтра':DOW[d.getDay()].replace(/^./,c=>c.toUpperCase()))+'<small>'+d.getDate()+' '+MON[d.getMonth()]+'</small></button>').join('')}
+function startOptions(){const d=days()[S.day],now=mskNow();let hrs;
+ if(S.mode==='h')hrs=Array.from({length:24},(_,h)=>h);else hrs=PKG[S.mode].starts;
+ /* packages are "tonight": starts after midnight fall on the next calendar day */
+ const opts=hrs.map(h=>{const w=new Date(d);if(S.mode!=='h'&&h<12)w.setDate(w.getDate()+1);w.setHours(h);return w}).filter(w=>w.getTime()+H>now.getTime());
+ return opts}
+function renderStart(){const opts=startOptions(),sel=$('#start');
+ if(!opts.length){sel.innerHTML='<option value="">нет слотов</option>';S.start=null;return}
+ const keep=opts.find(w=>S.start&&w.getTime()===S.start.getTime());
+ /* for today, first slot = next full hour */
+ const d0=days()[S.day].getDate();
+ sel.innerHTML=opts.map(w=>'<option value="'+w.getTime()+'">'+fmtT(w)+(w.getDate()!==d0?' (ночью)':'')+'</option>').join('');
+ S.start=keep||opts[0];sel.value=S.start.getTime()}
+function renderHours(){const sel=$('#hours');
+ if(S.mode==='h'){sel.disabled=false;sel.innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' ч</option>').join('');sel.value=S.hours}
+ else{sel.disabled=true;sel.innerHTML='<option>'+PKG[S.mode].h+' ч</option>'}}
+const range=()=>{if(!S.start)return null;const w0=new Date(S.start),h=S.mode==='h'?S.hours:PKG[S.mode].h;const w1=new Date(w0.getTime()+h*H);return{w0,w1,t0:toAbs(w0),t1:toAbs(w1),h}};
+function renderPlan(){const r=range();
+ $('#plan').innerHTML=ROOMS.map(rm=>{const seats=SEATS.filter(s=>s.room===rm);
+  return '<div class="rm '+rm.t+'"><header><b>'+rm.n+'</b>'+(rm.k>1?'<button type="button" data-room="'+rm.id+'">вся комната</button>':'')+'</header><div class="seats">'+seats.map((s,i)=>{const st=r?seatState(s,r.t0,r.t1):'busy';if(st!=='free')S.sel.delete(s.id);
+   const cls=S.sel.has(s.id)?'sel':st;return '<button type="button" class="seat '+cls+'" data-seat="'+s.id+'" style="--dl:'+(i*.3)+'s" aria-pressed="'+S.sel.has(s.id)+'" aria-label="'+rm.n+', место '+s.no+(st==='busy'?', занято':st==='mine'?', ваша бронь':'')+'"'+(st!=='free'?' aria-disabled="true"':'')+'><span>'+s.no+'</span></button>'}).join('')+'</div></div>'}).join('');
+ renderSum()}
+function price(){const r=range();if(!r)return 0;let sum=0;
+ S.sel.forEach(id=>{const s=SEATS.find(x=>x.id===id);
+  if(S.mode!=='h'){sum+=PKG[S.mode].price[s.room.t];return}
+  for(let i=0;i<r.h;i++){const hr=new Date(r.w0.getTime()+i*H).getHours();sum+=RATE[s.room.t][isDay(hr)?0:1]}});
+ return sum}
+function renderSum(){const r=range();
+ $('#sWhen').textContent=r?fmtD(r.w0)+' · '+fmtT(r.w0)+'–'+fmtT(r.w1):'—';
+ if(r&&S.mode==='h'){let d=0;for(let i=0;i<r.h;i++)if(isDay(new Date(r.w0.getTime()+i*H).getHours()))d++;$('#sTar').textContent=d===r.h?'дневной':d===0?'вечерний':d+' ч дневн. + '+(r.h-d)+' ч вечерн.'}
+ else $('#sTar').textContent=r?'пакет «'+PKG[S.mode].name+'»':'—';
+ $('#sSeats').innerHTML=S.sel.size?[...S.sel].map(id=>{const s=SEATS.find(x=>x.id===id);return '<span>'+s.room.n+' · '+s.no+'</span>'}).join(''):'<span style="border-color:var(--line);color:var(--mut)">не выбраны</span>';
+ const tot=price();animNum($('#sTotal'),tot);
+ $('#doBook').disabled=!S.sel.size||!r;
+ $('#doBook').textContent=mem.me?'Забронировать':'Войти и забронировать'}
+let anT=0;function animNum(el,to){const from=+(el.dataset.v||0);el.dataset.v=to;if(RM||from===to){el.textContent=rub(to);return}const t0=performance.now(),id=++anT;
+ const step=t=>{if(id!==anT)return;const p=Math.min(1,(t-t0)/400);el.textContent=rub(Math.round(from+(to-from)*(1-(1-p)**3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+$('#dates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.day=+b.dataset.i;renderDates();renderStart();renderPlan()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHours();renderStart();renderPlan()});
+$('#start').addEventListener('change',e=>{S.start=e.target.value?new Date(+e.target.value):null;renderPlan()});
+$('#hours').addEventListener('change',e=>{S.hours=+e.target.value;renderPlan()});
+$('#plan').addEventListener('click',e=>{const rb=e.target.closest('[data-room]');const r=range();if(!r)return;
+ if(rb){const seats=SEATS.filter(s=>s.room.id===rb.dataset.room);const free=seats.filter(s=>seatState(s,r.t0,r.t1)==='free');
+  if(free.length<seats.length){toast('В '+seats[0].room.n+' есть занятые места — выберите свободные вручную');free.forEach(s=>S.sel.add(s.id))}
+  else{const all=seats.every(s=>S.sel.has(s.id));seats.forEach(s=>all?S.sel.delete(s.id):S.sel.add(s.id))}
+  renderPlan();return}
+ const b=e.target.closest('[data-seat]');if(!b||!b.classList.contains('free')&&!b.classList.contains('sel'))return;
+ const id=b.dataset.seat;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);renderPlan();
+ const nb=$('[data-seat="'+id+'"]');nb&&nb.focus()});
+$('#doBook').addEventListener('click',()=>{if(!mem.me){openAuth(book);return}book()});
+function book(){const r=range();if(!r||!S.sel.size)return;
+ const clash=[...S.sel].filter(id=>seatState(SEATS.find(s=>s.id===id),r.t0,r.t1)!=='free');
+ if(clash.length){toast('Пока вы выбирали, место заняли. Обновили схему.');renderPlan();return}
+ const code='L8-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const b={id:code,phone:mem.me,seats:[...S.sel],t0:r.t0,t1:r.t1,h:r.h,mode:S.mode,price:price(),status:'ok',created:Date.now()};
+ mem.bookings.push(b);save();S.sel.clear();renderPlan();live();
+ toast('Готово! Бронь <b>'+code+'</b> · '+fmtD(r.w0)+', '+fmtT(r.w0));setTimeout(()=>openDrawer('up'),900)}
+
+/* ---------- auth ---------- */
+const dlg=$('#auth');let after=null,pendingPhone='',pendingCode='';
+const showStep=n=>['a1','a2','a3'].forEach((id,i)=>$('#'+id).hidden=i!==n-1);
+function openAuth(cb){after=cb||null;showStep(1);$('#phErr').hidden=true;dlg.showModal();setTimeout(()=>$('#phone').focus(),50)}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+const digits=v=>v.replace(/\D/g,'').replace(/^8/,'7').replace(/^([^7])/,'7$1').slice(0,11);
+const fmtPhone=d=>{const x=d.slice(1);let s='+7';if(x.length)s+=' ('+x.slice(0,3);if(x.length>=3)s+=')';if(x.length>3)s+=' '+x.slice(3,6);if(x.length>6)s+='-'+x.slice(6,8);if(x.length>8)s+='-'+x.slice(8,10);return s};
+$('#phone').addEventListener('input',e=>{const d=digits(e.target.value);e.target.value=d.length?fmtPhone(d):''});
+$('#fPhone').addEventListener('submit',e=>{e.preventDefault();const d=digits($('#phone').value);if(d.length!==11){$('#phErr').hidden=false;return}
+ pendingPhone=d;pendingCode=String(Math.floor(1000+Math.random()*9000));$('#phShow').textContent=fmtPhone(d);$('#demoCode').textContent=pendingCode;
+ $$('#codeBox input').forEach(i=>i.value='');$('#cErr').hidden=true;showStep(2);setTimeout(()=>$('#codeBox input').focus(),50)});
+$('#back').addEventListener('click',()=>showStep(1));
+const cbx=$$('#codeBox input');
+cbx.forEach((inp,i)=>{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&i<3)cbx[i+1].focus();if(cbx.every(x=>x.value))$('#fCode').requestSubmit()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0)cbx[i-1].focus()});
+ inp.addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(t.length){e.preventDefault();t.split('').forEach((c,j)=>cbx[j]&&(cbx[j].value=c));$('#fCode').requestSubmit()}})});
+$('#fCode').addEventListener('submit',e=>{e.preventDefault();const v=cbx.map(x=>x.value).join('');
+ if(v!==pendingCode){$('#cErr').hidden=false;cbx.forEach(x=>x.value='');cbx[0].focus();$('#codeBox').animate?.([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});return}
+ if(!mem.users[pendingPhone]){showStep(3);setTimeout(()=>$('#nm').focus(),50);return}
+ login(pendingPhone)});
+$('#fName').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}mem.users[pendingPhone]={name:n,since:Date.now()};login(pendingPhone)});
+function login(p){mem.me=p;save();dlg.close();renderAcc();renderPlan();toast('Привет, <b>'+mem.users[p].name+'</b>!');const cb=after;after=null;cb&&cb()}
+function logout(){mem.me=null;save();closeDrawer();renderAcc();renderPlan();toast('Вы вышли из аккаунта')}
+
+/* ---------- account ---------- */
+function renderAcc(){const b=$('#accBtn');if(mem.me){const u=mem.users[mem.me];b.innerHTML='<i>'+u.name[0].toUpperCase()+'</i><span>Кабинет</span>'}else b.innerHTML='<i>→</i><span>Войти</span>'}
+$('#accBtn').addEventListener('click',()=>mem.me?openDrawer('up'):openAuth(()=>openDrawer('up')));
+let tab='up';
+function openDrawer(t){tab=t||tab;const u=mem.users[mem.me];if(!u)return;$('#av').textContent=u.name[0].toUpperCase();$('#uName').textContent=u.name;$('#uPhone').textContent=fmtPhone(mem.me);
+ renderTab();$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');history.replaceState(null,'','#cabinet');setTimeout(()=>$('#dClose').focus(),100)}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');if(location.hash==='#cabinet')history.replaceState(null,'',' ')}
+$('#dClose').addEventListener('click',closeDrawer);$('#scrim').addEventListener('click',closeDrawer);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('on'))closeDrawer()});
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderTab()});
+const mine=()=>mem.bookings.filter(b=>b.phone===mem.me);
+const status=b=>b.status==='cancel'?['cancel','отменена']:Date.now()>=b.t1?['done','завершена']:Date.now()>=b.t0?['now','идёт сейчас']:['soon','через '+left(b.t0-Date.now())];
+const left=ms=>{const m=Math.round(ms/6e4);if(m<60)return m+' мин';const h=Math.floor(m/60);if(h<48)return h+' ч'+(m%60?' '+m%60+' мин':'');return Math.floor(h/24)+' дн'};
+function card(b,i){const w0=toWall(b.t0),w1=toWall(b.t1),[cls,txt]=status(b);const seats=b.seats.map(id=>{const s=SEATS.find(x=>x.id===id);return s.room.n+'·'+s.no}).join(', ');
+ return '<div class="bkc" style="animation-delay:'+(i*.06)+'s"><div class="top"><div><b>'+fmtD(w0)+'</b><div class="meta">'+fmtT(w0)+'–'+fmtT(w1)+' · '+b.h+' ч'+(b.mode!=='h'?' · «'+PKG[b.mode].name+'»':'')+'</div></div><span class="st '+cls+'">'+txt+'</span></div><div class="meta">'+seats+'</div><div class="meta">Код брони <b style="color:var(--ink)">'+b.id+'</b> · '+rub(b.price)+'</div>'+
+ '<div class="acts">'+(cls==='soon'?'<button class="btn sm ghost" data-cancel="'+b.id+'">Отменить</button>':'')+(cls==='done'||cls==='cancel'?'<button class="btn sm ghost" data-repeat="'+b.id+'">Повторить</button>':'')+'</div></div>'}
+function renderTab(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));const list=mine(),ok=list.filter(b=>b.status!=='cancel');
+ $('#stCount').textContent=ok.length;$('#stHours').textContent=ok.reduce((a,b)=>a+b.h,0);
+ const cnt={};ok.forEach(b=>b.seats.forEach(id=>{const t=SEATS.find(s=>s.id===id).room.t.toUpperCase();cnt[t]=(cnt[t]||0)+1}));$('#stFav').textContent=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'—';
+ const tb=$('#tabBody');
+ if(tab==='prof'){const u=mem.users[mem.me];tb.innerHTML='<label><span class="lbl" style="display:block;margin:0 0 6px">Имя</span><input id="pName" value="'+u.name.replace(/"/g,'&quot;')+'" maxlength="30"></label><label><span class="lbl" style="display:block;margin:0 0 6px">Телефон</span><input value="'+fmtPhone(mem.me)+'" disabled></label><button class="btn sm" id="pSave">Сохранить</button><p class="hint">С нами с '+toWall(u.since).toLocaleDateString('ru-RU')+'. Данные хранятся только в этом браузере.</p><button class="btn sm ghost" id="pOut">Выйти</button>';return}
+ const up=list.filter(b=>b.status!=='cancel'&&Date.now()<b.t1).sort((a,b)=>a.t0-b.t0),past=list.filter(b=>b.status==='cancel'||Date.now()>=b.t1).sort((a,b)=>b.t0-a.t0);
+ const arr=tab==='up'?up:past;
+ tb.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">'+(tab==='up'?'Предстоящих броней нет.<br><a href="#book" data-go style="color:var(--cu2)">Выбрать ПК →</a>':'История пока пустая')+'</div>'}
+$('#tabBody').addEventListener('click',e=>{
+ const c=e.target.closest('[data-cancel]');if(c){const b=mem.bookings.find(x=>x.id===c.dataset.cancel);if(b&&confirm('Отменить бронь '+b.id+'?')){b.status='cancel';save();renderTab();renderPlan();live();toast('Бронь '+b.id+' отменена')}return}
+ const r=e.target.closest('[data-repeat]');if(r){const b=mem.bookings.find(x=>x.id===r.dataset.repeat);S.mode=b.mode;S.hours=b.h;S.sel=new Set();$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===b.mode));renderHours();
+  const want=toWall(b.t0).getHours();S.start=null;renderStart();const opt=[...$('#start').options].find(o=>new Date(+o.value).getHours()===want);if(opt){$('#start').value=opt.value;S.start=new Date(+opt.value)}
+  const rr=range();b.seats.forEach(id=>{const s=SEATS.find(x=>x.id===id);if(rr&&seatState(s,rr.t0,rr.t1)==='free')S.sel.add(id)});renderPlan();closeDrawer();location.hash='#book';toast('Подставили места и время прошлой брони');return}
+ if(e.target.closest('[data-go]')){closeDrawer()}
+ if(e.target.id==='pSave'){const n=$('#pName').value.trim();if(n){mem.users[mem.me].name=n;save();renderAcc();openDrawer('prof');toast('Сохранено')}}
+ if(e.target.id==='pOut')logout()});
+
+/* ---------- misc ---------- */
+let tt;function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),6000);
+
+renderDates();renderHours();renderStart();renderPlan();renderAcc();
+if(location.hash==='#cabinet'&&mem.me)openDrawer('up');
+/* keep the map honest as the hour rolls over */
+setInterval(()=>{renderStart();renderPlan()},5*60000);
+</script>
+</body>
+</html>
